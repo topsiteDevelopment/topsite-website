@@ -1,0 +1,53 @@
+# Topsite Website
+
+Monorepo for the Topsite marketing site: a Next.js frontend and a standalone Sanity Studio,
+managed with pnpm workspaces and Turborepo.
+
+```
+.
+├── web/                 Next.js app (localhost:3000)
+├── studio/              Sanity Studio, standalone (localhost:3333)
+└── packages/
+    └── tsconfig/        Shared TypeScript configs (@topsite/tsconfig)
+```
+
+Sanity project `gn40jzoy`, dataset `production`.
+
+## Getting started
+
+```bash
+pnpm install
+cp web/.env.example web/.env.local
+pnpm dev            # web + studio together
+```
+
+## Commands (run from the repo root)
+
+| Command                                      | What it does                                                   |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| `pnpm dev`                                   | Run web and studio dev servers                                 |
+| `pnpm dev:web` / `pnpm dev:studio`           | Run one app                                                    |
+| `pnpm build`                                 | Build everything (cached by Turborepo)                         |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` | Checks across all packages                                     |
+| `pnpm typegen`                               | Extract the Studio schema and regenerate `web/sanity.types.ts` |
+| `pnpm format`                                | Prettier across the repo                                       |
+
+Target a single package with `--filter`, for example `pnpm --filter web storybook`.
+
+## Sharing between packages
+
+- **Dependency versions** live in the `catalog:` section of `pnpm-workspace.yaml`. Use
+  `"catalog:"` as the version in a `package.json` to share one.
+- **TypeScript** settings extend `@topsite/tsconfig/{nextjs,sanity-studio}.json`.
+- **Formatting** uses the single root `.prettierrc`.
+- **Content types**: the Studio schema is the source of truth. After changing a schema in
+  `studio/schemaTypes` or a query in `web/sanity/queries.ts`, run `pnpm typegen`, and deploy
+  the schema with `pnpm --filter studio exec sanity schemas deploy`.
+
+## Content model
+
+| Type       | Route              | Notes                                |
+| ---------- | ------------------ | ------------------------------------ |
+| `homePage` | `/`                | Singleton (fixed ID `homePage`)      |
+| `service`  | `/services/[slug]` | All services share one template      |
+| `post`     | `/blog/[slug]`     | Blog posts, with `author` references |

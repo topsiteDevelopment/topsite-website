@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "next-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "next-devtools-mcp@latest"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "react-aria": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@react-aria/mcp@latest"
+      ],
+      "env": {}
+    }
+  }
+}

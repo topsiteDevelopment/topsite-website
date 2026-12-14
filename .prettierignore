@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+**/.next
+**/dist
+**/coverage
+**/storybook-static
+**/.sanity
+**/schema.json
+**/sanity.types.ts
+**/.agents
+**/.claude

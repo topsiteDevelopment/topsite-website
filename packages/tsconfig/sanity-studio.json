@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "Topsite Sanity Studio",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "module": "Preserve",
+    "jsx": "preserve",
+    "noUncheckedSideEffectImports": false
+  }
+}

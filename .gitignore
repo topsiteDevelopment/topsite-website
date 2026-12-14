@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output (Turbopack writes loader caches at the workspace root)
+.next/
+
+# Turborepo
+.turbo/
+
+# Env files (never commit secrets)
+.env*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log

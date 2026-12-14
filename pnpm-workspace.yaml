@@ -1,0 +1,48 @@
+packages:
+  - studio
+  - web
+  - packages/*
+
+# Shared dependency versions. Reference with "catalog:" in any package.json.
+catalog:
+  react: 19.3.1
+  react-dom: 19.3.1
+  "@types/react": ^19.2.14
+  "@types/react-dom": ^19
+  "@types/node": ^20
+  typescript: ~6.0
+  eslint: ^10.8.1
+  prettier: ^3.5
+  next-sanity: ^13.5.2
+  "@sanity/client": ^8.18.0
+  "@sanity/image-url": ^2.2.0
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  esbuild: true
+  "@parcel/watcher": true
+
+permissions:
+  chrome-devtools-mcp:
+    skills:
+      [
+        a11y-debugging,
+        chrome-devtools,
+        chrome-devtools-cli,
+        cookie-debugging,
+        debug-optimize-lcp,
+        inspect-in-devtools,
+        memory-leak-debugging,
+        troubleshooting,
+      ]
+
+skills:
+  dirs:
+    - web/.agents/skills
+    - web/.claude/skills
+
+# vitest's optional jsdom peer otherwise resolves twice (jsdom 26 from jest in
+# web, jsdom 31 pulled in via sanity), producing two incompatible vitest copies.
+overrides:
+  "vitest>jsdom": 26.1.0

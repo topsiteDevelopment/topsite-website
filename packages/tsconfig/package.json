@@ -1,0 +1,14 @@
+{
+  "name": "@topsite/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "*.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./nextjs.json": "./nextjs.json",
+    "./sanity-studio.json": "./sanity-studio.json"
+  }
+}
