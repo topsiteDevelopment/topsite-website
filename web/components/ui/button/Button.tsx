@@ -8,9 +8,7 @@ import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import { buttonStyles, type ButtonSize, type ButtonVariant } from "@/lib/styles";
 
 export type ButtonProps = AriaButtonProps & {
-  /** Colour of the button. Defaults to "primary". */
   variant?: ButtonVariant;
-  /** Height, padding and text size. Defaults to "md". */
   size?: ButtonSize;
 };
 

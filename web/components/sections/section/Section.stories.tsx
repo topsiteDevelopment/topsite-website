@@ -4,6 +4,8 @@ import Section from "./Section";
 
 const meta = preview.meta({
   component: Section,
+  // Sections run edge to edge on the page, so show them without the canvas padding.
+  parameters: { layout: "fullscreen" },
   args: {
     children: (
       <div className="grid items-center gap-10 md:grid-cols-2">

@@ -30,6 +30,9 @@ export default definePreview({
     ),
   ],
   parameters: {
+    // Components render at their natural size in the middle of the canvas.
+    // Full-width pieces (sections, page layouts) set layout: 'fullscreen' in their own meta.
+    layout: 'centered',
     controls: {
       matchers: {
        color: /(background|color)$/i,

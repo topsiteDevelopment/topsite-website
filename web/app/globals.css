@@ -8,7 +8,7 @@
   --color-navy: #1d3557;
   --color-steel: #477c9e;
   --color-powder: #a8dadc;
-  --color-crimson: #e63a47;
+  --color-crimson: #e32634; /* darkened from #e63a47 so white text passes WCAG AA (4.57:1) */
   --color-cream: #f2f8ee;
   --color-silver: #aeaeae;
 }
