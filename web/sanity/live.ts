@@ -1,20 +1,73 @@
-import { defineLive, type StrictDefinedFetchType } from "next-sanity/live";
+import {
+  defineLive,
+  type LivePerspective,
+  type StrictDefinedFetchType,
+  resolvePerspectiveFromCookies,
+} from "next-sanity/live";
 import { client } from "./client";
+import { token } from "./token";
+import { cookies, draftMode } from "next/headers";
+import type { QueryParams } from "next-sanity";
 
-// The production dataset is public, so published content needs no token.
-// Add a server-only SANITY_API_READ_TOKEN here when draft mode / Visual Editing
-// is set up. Never expose it through a NEXT_PUBLIC_* variable.
 export const { sanityFetch, SanityLive } = defineLive({
   client,
-  serverToken: false,
-  browserToken: false,
+  serverToken: token,
+  browserToken: token,
   strict: true,
 });
 
-// The app's single shared 'use cache' boundary for Sanity fetches.
-// sanityFetch tags the cache entry so <SanityLive /> can invalidate it when
-// content changes.
+// The app's single shared 'use cache' boundary for Sanity fetches. Pages pass
+// perspective/stega from getDynamicFetchOptions() in, so drafts and published
+// content get separate cache entries.
 export const cachedSanity: StrictDefinedFetchType = async (options) => {
   "use cache";
   return sanityFetch(options);
 };
+
+export interface DynamicFetchOptions {
+  perspective: LivePerspective;
+  stega: boolean;
+}
+
+export async function getDynamicFetchOptions(): Promise<DynamicFetchOptions> {
+  const { isEnabled: isDraftMode } = await draftMode();
+  if (!isDraftMode) {
+    return {
+      perspective: "published",
+      stega: false,
+    };
+  }
+  const jar = await cookies();
+  const perspective = await resolvePerspectiveFromCookies({ cookies: jar });
+
+  return {
+    perspective: perspective ?? "drafts",
+    stega: true,
+  };
+}
+
+export async function sanityFetchStaticParams<const QueryString extends string>({
+  query,
+  params = {},
+}: {
+  query: QueryString;
+  params?: QueryParams;
+}) {
+  "use cache";
+  const { data } = await sanityFetch({ query, params, perspective: "published", stega: false });
+  return { data };
+}
+
+export async function sanityFetchMetadata<const QueryString extends string>({
+  query,
+  params = {},
+  perspective,
+}: {
+  query: QueryString;
+  params?: QueryParams;
+  perspective: LivePerspective;
+}) {
+  "use cache";
+  const { data } = await sanityFetch({ query, params, perspective, stega: false });
+  return { data };
+}

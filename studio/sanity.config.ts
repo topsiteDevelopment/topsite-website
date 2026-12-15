@@ -1,6 +1,8 @@
 import { defineConfig, defineSingleton } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
+import { presentationTool } from "sanity/presentation";
+import { resolve } from "./presentation/resolve";
 import { schemaTypes } from "./schemaTypes";
 import { structure } from "./structure";
 
@@ -16,7 +18,17 @@ export default defineConfig({
   projectId: "gn40jzoy",
   dataset: "production",
 
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins: [
+    structureTool({ structure }),
+    presentationTool({
+      resolve,
+      previewUrl: {
+        initial: process.env.SANITY_STUDIO_PREVIEW_URL || "http://localhost:3000",
+        previewMode: { enable: "/api/draft-mode/enable" },
+      },
+    }),
+    visionTool(),
+  ],
 
   schema: {
     types: schemaTypes,

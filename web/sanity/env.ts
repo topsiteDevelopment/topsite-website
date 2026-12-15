@@ -8,6 +8,10 @@ export const dataset = assertValue(
   "Missing environment variable: NEXT_PUBLIC_SANITY_DATASET",
 );
 
+
+// Where Visual Editing overlays link "edit" clicks back to.
+export const studioUrl = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "http://localhost:3333";
+
 // Hard-coded on purpose: bump deliberately when adopting newer API behavior.
 export const apiVersion = "2026-12-14";
 
