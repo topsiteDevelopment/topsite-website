@@ -18,22 +18,7 @@ export const homePage = defineType({
       group: "content",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "hero",
-      type: "object",
-      group: "content",
-      fields: [
-        defineField({ name: "heading", type: "string", validation: (rule) => rule.required() }),
-        defineField({ name: "subheading", type: "text", rows: 2 }),
-        defineField({ name: "image", type: "accessibleImage" }),
-        defineField({
-          name: "callsToAction",
-          type: "array",
-          of: [defineArrayMember({ type: "callToAction" })],
-          validation: (rule) => rule.max(2),
-        }),
-      ],
-    }),
+    defineField({ name: "hero", type: "hero", group: "content" }),
     defineField({ name: "intro", type: "blockContent", group: "content" }),
     defineField({
       name: "featuredServices",

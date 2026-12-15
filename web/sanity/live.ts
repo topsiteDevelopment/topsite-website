@@ -16,9 +16,7 @@ export const { sanityFetch, SanityLive } = defineLive({
   strict: true,
 });
 
-// The app's single shared 'use cache' boundary for Sanity fetches. Pages pass
-// perspective/stega from getDynamicFetchOptions() in, so drafts and published
-// content get separate cache entries.
+
 export const cachedSanity: StrictDefinedFetchType = async (options) => {
   "use cache";
   return sanityFetch(options);

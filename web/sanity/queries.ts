@@ -9,9 +9,9 @@ const imageFields = `
   alt
 `;
 
-const linkFields = `
-  _key,
-  label,
+// Turns a link's destination (see linkTargetFields in the Studio) into one URL.
+// Keep the routes in sync with studio/presentation/resolve.ts and web/app/.
+const hrefField = `
   "href": select(
     linkType == "external" => url,
     internalLink->_type == "homePage" => "/",
@@ -20,13 +20,37 @@ const linkFields = `
   )
 `;
 
-const blockContentFields = `
-  ...,
-  _type == "accessibleImage" => { ${imageFields} }
+// Button links (the `link` object).
+const linkFields = `
+  _key,
+  label,
+  variant,
+  ${hrefField}
 `;
 
+// Rich text: images get their fields; link annotations get a resolved href so
+// <PortableText /> can render them as normal <a href> links.
+const blockContentFields = `
+  ...,
+  _type == "accessibleImage" => { ${imageFields} },
+  _type == "block" => {
+    markDefs[]{
+      ...,
+      _type == "link" => { _key, _type, ${hrefField} }
+    }
+  }
+`;
+
+// Shared by every page type. Each SEO value is an optional override: when it's
+// empty, fall back to the page's own content. A type without one of these
+// fields (e.g. a post has no "summary") just skips to the next fallback.
 const seoFields = `
-  seo { title, description, image, noIndex }
+  "seo": {
+    "title": coalesce(seo.title, title),
+    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),
+    "image": coalesce(seo.image, hero.image, mainImage){ ${imageFields} },
+    "noIndex": seo.noIndex == true
+  }
 `;
 
 const serviceCardFields = `
@@ -34,7 +58,7 @@ const serviceCardFields = `
   title,
   "slug": slug.current,
   summary,
-  heroImage { ${imageFields} }
+  "image": hero.image { ${imageFields} }
 `;
 
 const postCardFields = `
@@ -47,6 +71,24 @@ const postCardFields = `
   author->{ name, role, image { ${imageFields} } }
 `;
 
+
+const heroFields = `
+  title,
+  subtitle,
+  eyebrow,
+  image { ${imageFields} },
+  links[] { ${linkFields} }
+`;
+
+/* ------------------------------------------------------------------ */
+/* Static params (any type with a slug)                               */
+/* ------------------------------------------------------------------ */
+
+// For generateStaticParams: pass $type ("service", "post", ...).
+export const SLUGS_BY_TYPE_QUERY = defineQuery(`
+  *[_type == $type && defined(slug.current)]{ "slug": slug.current }
+`);
+
 /* ------------------------------------------------------------------ */
 /* Home page                                                          */
 /* ------------------------------------------------------------------ */
@@ -54,10 +96,7 @@ const postCardFields = `
 export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     title,
     hero {
-      heading,
-      subheading,
-      image { ${imageFields} },
-      callsToAction[] { ${linkFields} }
+      ${heroFields}
     },
     intro[] { ${blockContentFields} },
     "featuredServices": featuredServices[]->{ ${serviceCardFields} },
@@ -77,18 +116,16 @@ export const SERVICES_QUERY = defineQuery(
   `*[_type == "service" && defined(slug.current)] | order(title asc){ ${serviceCardFields} }`,
 );
 
-export const SERVICE_SLUGS_QUERY = defineQuery(`
-  *[_type == "service" && defined(slug.current)]{ "slug": slug.current }
-`);
-
 export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current == $slug][0]{
     _id,
     title,
     "slug": slug.current,
     summary,
-    heroImage { ${imageFields} },
+    hero {
+      ${heroFields}
+    },
     body[] { ${blockContentFields} },
-    callToAction { ${linkFields} },
+    links[] { ${linkFields} },
     ${seoFields}
   }`);
 
@@ -98,10 +135,6 @@ export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current =
 
 export const POSTS_QUERY = defineQuery(`
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc){ ${postCardFields} }
-`);
-
-export const POST_SLUGS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)]{ "slug": slug.current }
 `);
 
 export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{

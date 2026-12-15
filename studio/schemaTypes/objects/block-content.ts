@@ -1,4 +1,5 @@
 import { defineArrayMember, defineType } from "sanity";
+import { linkTargetFields } from "./link";
 
 /** Rich text shared by service pages, blog posts and the home page. */
 export const blockContent = defineType({
@@ -20,15 +21,7 @@ export const blockContent = defineType({
             name: "link",
             type: "object",
             title: "Link",
-            fields: [
-              {
-                name: "href",
-                type: "url",
-                title: "URL",
-                validation: (rule) =>
-                  rule.uri({ allowRelative: true, scheme: ["http", "https", "mailto", "tel"] }),
-              },
-            ],
+            fields: linkTargetFields,
           },
         ],
       },

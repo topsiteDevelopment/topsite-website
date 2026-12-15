@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
   // Sanity Live invalidates cached fetches by tag, so cache entries can live long.
   cacheLife: {
     default: sanity,

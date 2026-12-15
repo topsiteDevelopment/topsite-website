@@ -57,12 +57,26 @@ export type PostReference = {
   [internalGroqTypeReferenceTo]?: "post";
 };
 
-export type CallToAction = {
-  _type: "callToAction";
+export type Link = {
+  _type: "link";
   label?: string;
   linkType?: "internal" | "external";
   internalLink?: HomePageReference | ServiceReference | PostReference;
   url?: string;
+  variant?: "primary" | "secondary" | "accent";
+};
+
+export type Hero = {
+  _type: "hero";
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  image?: AccessibleImage;
+  links?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
 };
 
 export type BlockContent = Array<
@@ -76,7 +90,9 @@ export type BlockContent = Array<
       style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
       listItem?: "bullet" | "number";
       markDefs?: Array<{
-        href?: string;
+        linkType?: "internal" | "external";
+        internalLink?: HomePageReference | ServiceReference | PostReference;
+        url?: string;
         _type: "link";
         _key: string;
       }>;
@@ -96,6 +112,47 @@ export type AccessibleImage = {
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt?: string;
+};
+
+export type HomePage = {
+  _id: string;
+  _type: "homePage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  hero?: Hero;
+  intro?: BlockContent;
+  featuredServices?: Array<
+    {
+      _key: string;
+    } & ServiceReference
+  >;
+  featuredPosts?: Array<
+    {
+      _key: string;
+    } & PostReference
+  >;
+  seo?: Seo;
+};
+
+export type Service = {
+  _id: string;
+  _type: "service";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: Hero;
+  title?: string;
+  slug?: Slug;
+  summary?: string;
+  body?: BlockContent;
+  links?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
+  seo?: Seo;
 };
 
 export type AuthorReference = {
@@ -126,6 +183,22 @@ export type Post = {
   seo?: Seo;
 };
 
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
 export type Author = {
   _id: string;
   _type: "author";
@@ -142,68 +215,6 @@ export type Slug = {
   _type: "slug";
   current?: string;
   source?: string;
-};
-
-export type Service = {
-  _id: string;
-  _type: "service";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  slug?: Slug;
-  summary?: string;
-  heroImage?: AccessibleImage;
-  body?: BlockContent;
-  callToAction?: CallToAction;
-  seo?: Seo;
-};
-
-export type HomePage = {
-  _id: string;
-  _type: "homePage";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  hero?: {
-    heading?: string;
-    subheading?: string;
-    image?: AccessibleImage;
-    callsToAction?: Array<
-      {
-        _key: string;
-      } & CallToAction
-    >;
-  };
-  intro?: BlockContent;
-  featuredServices?: Array<
-    {
-      _key: string;
-    } & ServiceReference
-  >;
-  featuredPosts?: Array<
-    {
-      _key: string;
-    } & PostReference
-  >;
-  seo?: Seo;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
 };
 
 export type SanityReleaseMetadata = {
@@ -347,17 +358,18 @@ export type AllSanitySchemaTypes =
   | HomePageReference
   | ServiceReference
   | PostReference
-  | CallToAction
+  | Link
+  | Hero
   | BlockContent
   | AccessibleImage
+  | HomePage
+  | Service
   | AuthorReference
   | Post
-  | Author
-  | Slug
-  | Service
-  | HomePage
   | SanityImageCrop
   | SanityImageHotspot
+  | Author
+  | Slug
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -370,14 +382,22 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: ../web/sanity/queries.ts
+// Variable: SLUGS_BY_TYPE_QUERY
+// Query: *[_type == $type && defined(slug.current)]{ "slug": slug.current }
+export type SLUGS_BY_TYPE_QUERY_RESULT = Array<{
+  slug: string;
+}>;
+
+// Source: ../web/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_id == "homePage"][0]{    title,    hero {      heading,      subheading,      image {   _type,  asset,  hotspot,  crop,  alt },      callsToAction[] {   _key,  label,  "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    },    intro[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt } },    "featuredServices": featuredServices[]->{   _id,  title,  "slug": slug.current,  summary,  heroImage {   _type,  asset,  hotspot,  crop,  alt } },    "featuredPosts": coalesce(      featuredPosts[]->{   _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  mainImage {   _type,  asset,  hotspot,  crop,  alt },  author->{ name, role, image {   _type,  asset,  hotspot,  crop,  alt } } },      *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{   _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  mainImage {   _type,  asset,  hotspot,  crop,  alt },  author->{ name, role, image {   _type,  asset,  hotspot,  crop,  alt } } }    ),      seo { title, description, image, noIndex }  }
+// Query: *[_id == "homePage"][0]{    title,    hero {        title,  subtitle,  eyebrow,  image {   _type,  asset,  hotspot,  crop,  alt },  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    },    intro[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    }  } },    "featuredServices": featuredServices[]->{   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt } },    "featuredPosts": coalesce(      featuredPosts[]->{   _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  mainImage {   _type,  asset,  hotspot,  crop,  alt },  author->{ name, role, image {   _type,  asset,  hotspot,  crop,  alt } } },      *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{   _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  mainImage {   _type,  asset,  hotspot,  crop,  alt },  author->{ name, role, image {   _type,  asset,  hotspot,  crop,  alt } } }    ),      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),    "image": coalesce(seo.image, hero.image, mainImage){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
 export type HOME_PAGE_QUERY_RESULT =
   | {
       title: string | null;
       hero: {
-        heading: string | null;
-        subheading: string | null;
+        title: string | null;
+        subtitle: string | null;
+        eyebrow: string | null;
         image: {
           _type: "accessibleImage";
           asset: SanityImageAssetReference | null;
@@ -385,9 +405,10 @@ export type HOME_PAGE_QUERY_RESULT =
           crop: SanityImageCrop | null;
           alt: string | null;
         } | null;
-        callsToAction: Array<{
+        links: Array<{
           _key: string;
           label: string | null;
+          variant: "accent" | "primary" | "secondary" | null;
           href: string | "/" | null;
         }> | null;
       } | null;
@@ -410,11 +431,14 @@ export type HOME_PAGE_QUERY_RESULT =
             }>;
             style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
             listItem?: "bullet" | "number";
-            markDefs?: Array<{
-              href?: string;
+            markDefs: Array<{
+              linkType?: "external" | "internal";
+              internalLink?: HomePageReference | PostReference | ServiceReference;
+              url?: string;
               _type: "link";
               _key: string;
-            }>;
+              href: string | "/" | null;
+            }> | null;
             level?: number;
             _type: "block";
             _key: string;
@@ -425,7 +449,7 @@ export type HOME_PAGE_QUERY_RESULT =
         title: string | null;
         slug: string | null;
         summary: string | null;
-        heroImage: {
+        image: {
           _type: "accessibleImage";
           asset: SanityImageAssetReference | null;
           hotspot: SanityImageHotspot | null;
@@ -487,15 +511,24 @@ export type HOME_PAGE_QUERY_RESULT =
       seo: {
         title: string | null;
         description: string | null;
-        image: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
-        } | null;
-        noIndex: boolean | null;
-      } | null;
+        image:
+          | {
+              _type: "accessibleImage";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+            }
+          | {
+              _type: "image";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: null;
+            }
+          | null;
+        noIndex: boolean | false;
+      };
     }
   | {
       title: null;
@@ -527,7 +560,12 @@ export type HOME_PAGE_QUERY_RESULT =
           } | null;
         } | null;
       }>;
-      seo: null;
+      seo: {
+        title: null;
+        description: null;
+        image: null;
+        noIndex: false;
+      };
     }
   | {
       title: string | null;
@@ -559,7 +597,12 @@ export type HOME_PAGE_QUERY_RESULT =
           } | null;
         } | null;
       }>;
-      seo: null;
+      seo: {
+        title: string | null;
+        description: null;
+        image: null;
+        noIndex: false;
+      };
     }
   | {
       title: string | null;
@@ -594,27 +637,105 @@ export type HOME_PAGE_QUERY_RESULT =
       seo: {
         title: string | null;
         description: string | null;
+        image:
+          | {
+              _type: "accessibleImage";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+            }
+          | {
+              _type: "image";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: null;
+            }
+          | null;
+        noIndex: boolean | false;
+      };
+    }
+  | {
+      title: string | null;
+      hero: {
+        title: string | null;
+        subtitle: string | null;
+        eyebrow: string | null;
         image: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
         } | null;
-        noIndex: boolean | null;
+        links: Array<{
+          _key: string;
+          label: string | null;
+          variant: "accent" | "primary" | "secondary" | null;
+          href: string | "/" | null;
+        }> | null;
       } | null;
+      intro: null;
+      featuredServices: null;
+      featuredPosts: Array<{
+        _id: string;
+        title: string | null;
+        slug: string;
+        publishedAt: string | null;
+        excerpt: string | null;
+        mainImage: {
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+        } | null;
+        author: {
+          name: string | null;
+          role: string | null;
+          image: {
+            _type: "accessibleImage";
+            asset: SanityImageAssetReference | null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            alt: string | null;
+          } | null;
+        } | null;
+      }>;
+      seo: {
+        title: string | null;
+        description: string | null;
+        image:
+          | {
+              _type: "accessibleImage";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+            }
+          | {
+              _type: "image";
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: null;
+            }
+          | null;
+        noIndex: boolean | false;
+      };
     }
   | null;
 
 // Source: ../web/sanity/queries.ts
 // Variable: SERVICES_QUERY
-// Query: *[_type == "service" && defined(slug.current)] | order(title asc){   _id,  title,  "slug": slug.current,  summary,  heroImage {   _type,  asset,  hotspot,  crop,  alt } }
+// Query: *[_type == "service" && defined(slug.current)] | order(title asc){   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt } }
 export type SERVICES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: string;
   summary: string | null;
-  heroImage: {
+  image: {
     _type: "accessibleImage";
     asset: SanityImageAssetReference | null;
     hotspot: SanityImageHotspot | null;
@@ -624,26 +745,30 @@ export type SERVICES_QUERY_RESULT = Array<{
 }>;
 
 // Source: ../web/sanity/queries.ts
-// Variable: SERVICE_SLUGS_QUERY
-// Query: *[_type == "service" && defined(slug.current)]{ "slug": slug.current }
-export type SERVICE_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-}>;
-
-// Source: ../web/sanity/queries.ts
 // Variable: SERVICE_QUERY
-// Query: *[_type == "service" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    summary,    heroImage {   _type,  asset,  hotspot,  crop,  alt },    body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt } },    callToAction {   _key,  label,  "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) },      seo { title, description, image, noIndex }  }
+// Query: *[_type == "service" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    summary,    hero {        title,  subtitle,  eyebrow,  image {   _type,  asset,  hotspot,  crop,  alt },  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    },    body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    }  } },    links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) },      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),    "image": coalesce(seo.image, hero.image, mainImage){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
 export type SERVICE_QUERY_RESULT = {
   _id: string;
   title: string | null;
   slug: string | null;
   summary: string | null;
-  heroImage: {
-    _type: "accessibleImage";
-    asset: SanityImageAssetReference | null;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-    alt: string | null;
+  hero: {
+    title: string | null;
+    subtitle: string | null;
+    eyebrow: string | null;
+    image: {
+      _type: "accessibleImage";
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string | null;
+    } | null;
+    links: Array<{
+      _key: string;
+      label: string | null;
+      variant: "accent" | "primary" | "secondary" | null;
+      href: string | "/" | null;
+    }> | null;
   } | null;
   body: Array<
     | {
@@ -664,33 +789,46 @@ export type SERVICE_QUERY_RESULT = {
         }>;
         style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
         listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
+        markDefs: Array<{
+          linkType?: "external" | "internal";
+          internalLink?: HomePageReference | PostReference | ServiceReference;
+          url?: string;
           _type: "link";
           _key: string;
-        }>;
+          href: string | "/" | null;
+        }> | null;
         level?: number;
         _type: "block";
         _key: string;
       }
   > | null;
-  callToAction: {
-    _key: null;
+  links: Array<{
+    _key: string;
     label: string | null;
+    variant: "accent" | "primary" | "secondary" | null;
     href: string | "/" | null;
-  } | null;
+  }> | null;
   seo: {
     title: string | null;
     description: string | null;
-    image: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-    noIndex: boolean | null;
-  } | null;
+    image:
+      | {
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+        }
+      | {
+          _type: "image";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: null;
+        }
+      | null;
+    noIndex: boolean | false;
+  };
 } | null;
 
 // Source: ../web/sanity/queries.ts
@@ -723,15 +861,8 @@ export type POSTS_QUERY_RESULT = Array<{
 }>;
 
 // Source: ../web/sanity/queries.ts
-// Variable: POST_SLUGS_QUERY
-// Query: *[_type == "post" && defined(slug.current)]{ "slug": slug.current }
-export type POST_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-}>;
-
-// Source: ../web/sanity/queries.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    publishedAt,    excerpt,    mainImage {   _type,  asset,  hotspot,  crop,  alt },    author->{ name, role, bio, image {   _type,  asset,  hotspot,  crop,  alt } },    "relatedServices": relatedServices[]->{   _id,  title,  "slug": slug.current,  summary,  heroImage {   _type,  asset,  hotspot,  crop,  alt } },    body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt } },      seo { title, description, image, noIndex }  }
+// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    publishedAt,    excerpt,    mainImage {   _type,  asset,  hotspot,  crop,  alt },    author->{ name, role, bio, image {   _type,  asset,  hotspot,  crop,  alt } },    "relatedServices": relatedServices[]->{   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt } },    body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,    internalLink->_type == "homePage" => "/",    internalLink->_type == "service" => "/services/" + internalLink->slug.current,    internalLink->_type == "post" => "/blog/" + internalLink->slug.current  ) }    }  } },      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),    "image": coalesce(seo.image, hero.image, mainImage){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
 export type POST_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -762,7 +893,7 @@ export type POST_QUERY_RESULT = {
     title: string | null;
     slug: string | null;
     summary: string | null;
-    heroImage: {
+    image: {
       _type: "accessibleImage";
       asset: SanityImageAssetReference | null;
       hotspot: SanityImageHotspot | null;
@@ -789,11 +920,14 @@ export type POST_QUERY_RESULT = {
         }>;
         style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
         listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
+        markDefs: Array<{
+          linkType?: "external" | "internal";
+          internalLink?: HomePageReference | PostReference | ServiceReference;
+          url?: string;
           _type: "link";
           _key: string;
-        }>;
+          href: string | "/" | null;
+        }> | null;
         level?: number;
         _type: "block";
         _key: string;
@@ -802,27 +936,35 @@ export type POST_QUERY_RESULT = {
   seo: {
     title: string | null;
     description: string | null;
-    image: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-    noIndex: boolean | null;
-  } | null;
+    image:
+      | {
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+        }
+      | {
+          _type: "image";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: null;
+        }
+      | null;
+    noIndex: boolean | false;
+  };
 } | null;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "homePage"][0]{\n    title,\n    hero {\n      heading,\n      subheading,\n      image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n      callsToAction[] { \n  _key,\n  label,\n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n }\n    },\n    intro[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    "featuredServices": featuredServices[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  heroImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    "featuredPosts": coalesce(\n      featuredPosts[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  author->{ name, role, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n },\n      *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{ \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  author->{ name, role, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n }\n    ),\n    \n  seo { title, description, image, noIndex }\n\n  }\n': HOME_PAGE_QUERY_RESULT;
-    '*[_type == "service" && defined(slug.current)] | order(title asc){ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  heroImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n }': SERVICES_QUERY_RESULT;
-    '\n  *[_type == "service" && defined(slug.current)]{ "slug": slug.current }\n': SERVICE_SLUGS_QUERY_RESULT;
-    '*[_type == "service" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    heroImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    callToAction { \n  _key,\n  label,\n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n },\n    \n  seo { title, description, image, noIndex }\n\n  }': SERVICE_QUERY_RESULT;
+    '\n  *[_type == $type && defined(slug.current)]{ "slug": slug.current }\n': SLUGS_BY_TYPE_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n    title,\n    hero {\n      \n  title,\n  subtitle,\n  eyebrow,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n\n }\n\n    },\n    intro[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n }\n    }\n  }\n },\n    "featuredServices": featuredServices[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    "featuredPosts": coalesce(\n      featuredPosts[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  author->{ name, role, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n },\n      *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{ \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  author->{ name, role, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n }\n    ),\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),\n    "image": coalesce(seo.image, hero.image, mainImage){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '*[_type == "service" && defined(slug.current)] | order(title asc){ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n }': SERVICES_QUERY_RESULT;
+    '*[_type == "service" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    hero {\n      \n  title,\n  subtitle,\n  eyebrow,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n\n }\n\n    },\n    body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n }\n    }\n  }\n },\n    links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n\n },\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),\n    "image": coalesce(seo.image, hero.image, mainImage){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': SERVICE_QUERY_RESULT;
     '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc){ \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  author->{ name, role, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n }\n': POSTS_QUERY_RESULT;
-    '\n  *[_type == "post" && defined(slug.current)]{ "slug": slug.current }\n': POST_SLUGS_QUERY_RESULT;
-    '*[_type == "post" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    author->{ name, role, bio, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } },\n    "relatedServices": relatedServices[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  heroImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    \n  seo { title, description, image, noIndex }\n\n  }\n': POST_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    mainImage { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    author->{ name, role, bio, image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } },\n    "relatedServices": relatedServices[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    internalLink->_type == "homePage" => "/",\n    internalLink->_type == "service" => "/services/" + internalLink->slug.current,\n    internalLink->_type == "post" => "/blog/" + internalLink->slug.current\n  )\n }\n    }\n  }\n },\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),\n    "image": coalesce(seo.image, hero.image, mainImage){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }\n': POST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

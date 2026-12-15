@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { CaseIcon } from "@sanity/icons/Case";
 
 /** Every service page shares one template on the site. */
@@ -24,7 +24,16 @@ export const service = defineType({
       options: { source: "title", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
-    defineField({
+    defineField({ name: "hero", type: "hero", group: "content" }),
+    defineField({ name: "seo", type: "seo", group: "seo" }),
+  ],
+  preview: {
+    select: { title: "title", subtitle: "slug.current", media: "hero.image" },
+  },
+});
+
+/*
+ * defineField({
       name: "summary",
       type: "text",
       rows: 3,
@@ -32,12 +41,13 @@ export const service = defineType({
       group: "content",
       validation: (rule) => rule.max(200).warning("Keep it under 200 characters"),
     }),
-    defineField({ name: "heroImage", type: "accessibleImage", group: "content" }),
     defineField({ name: "body", type: "blockContent", group: "content" }),
-    defineField({ name: "callToAction", type: "callToAction", group: "content" }),
-    defineField({ name: "seo", type: "seo", group: "seo" }),
-  ],
-  preview: {
-    select: { title: "title", subtitle: "slug.current", media: "heroImage" },
-  },
-});
+    defineField({
+      name: "links",
+      description: "Buttons shown at the end of the page.",
+      type: "array",
+      group: "content",
+      of: [defineArrayMember({ type: "link" })],
+      validation: (rule) => rule.max(2),
+    }),
+ */

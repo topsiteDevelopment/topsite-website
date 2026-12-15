@@ -11,12 +11,15 @@ export const seo = defineType({
     defineField({
       name: "title",
       type: "string",
-      description: "Overrides the page title in search results and social shares.",
+      description:
+        "Leave empty to use the page title. Fill in only to show something different in search results and social shares. The site name is added automatically.",
       validation: (rule) => rule.max(60).warning("Keep it under 60 characters"),
     }),
     defineField({
       name: "description",
       type: "text",
+      description:
+        "Leave empty to use the page's summary (or excerpt / hero subtitle). Fill in only to override it.",
       rows: 3,
       validation: (rule) => rule.max(160).warning("Keep it under 160 characters"),
     }),
@@ -24,6 +27,7 @@ export const seo = defineType({
       name: "image",
       title: "Social share image",
       type: "image",
+      description: "Leave empty to use the page's main image. Best at 1200 × 630.",
     }),
     defineField({
       name: "noIndex",
