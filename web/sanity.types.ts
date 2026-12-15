@@ -136,25 +136,6 @@ export type HomePage = {
   seo?: Seo;
 };
 
-export type Service = {
-  _id: string;
-  _type: "service";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  hero?: Hero;
-  title?: string;
-  slug?: Slug;
-  summary?: string;
-  body?: BlockContent;
-  links?: Array<
-    {
-      _key: string;
-    } & Link
-  >;
-  seo?: Seo;
-};
-
 export type AuthorReference = {
   _ref: string;
   _type: "reference";
@@ -183,22 +164,6 @@ export type Post = {
   seo?: Seo;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
 export type Author = {
   _id: string;
   _type: "author";
@@ -215,6 +180,34 @@ export type Slug = {
   _type: "slug";
   current?: string;
   source?: string;
+};
+
+export type Service = {
+  _id: string;
+  _type: "service";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  hero?: Hero;
+  seo?: Seo;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
 };
 
 export type SanityReleaseMetadata = {
@@ -363,13 +356,13 @@ export type AllSanitySchemaTypes =
   | BlockContent
   | AccessibleImage
   | HomePage
-  | Service
   | AuthorReference
   | Post
-  | SanityImageCrop
-  | SanityImageHotspot
   | Author
   | Slug
+  | Service
+  | SanityImageCrop
+  | SanityImageHotspot
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -448,7 +441,7 @@ export type HOME_PAGE_QUERY_RESULT =
         _id: string;
         title: string | null;
         slug: string | null;
-        summary: string | null;
+        summary: null;
         image: {
           _type: "accessibleImage";
           asset: SanityImageAssetReference | null;
@@ -734,7 +727,7 @@ export type SERVICES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: string;
-  summary: string | null;
+  summary: null;
   image: {
     _type: "accessibleImage";
     asset: SanityImageAssetReference | null;
@@ -751,7 +744,7 @@ export type SERVICE_QUERY_RESULT = {
   _id: string;
   title: string | null;
   slug: string | null;
-  summary: string | null;
+  summary: null;
   hero: {
     title: string | null;
     subtitle: string | null;
@@ -770,44 +763,8 @@ export type SERVICE_QUERY_RESULT = {
       href: string | "/" | null;
     }> | null;
   } | null;
-  body: Array<
-    | {
-        _key: string;
-        _type: "accessibleImage";
-        asset: SanityImageAssetReference | null;
-        media?: unknown;
-        hotspot: SanityImageHotspot | null;
-        crop: SanityImageCrop | null;
-        alt: string | null;
-      }
-    | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs: Array<{
-          linkType?: "external" | "internal";
-          internalLink?: HomePageReference | PostReference | ServiceReference;
-          url?: string;
-          _type: "link";
-          _key: string;
-          href: string | "/" | null;
-        }> | null;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }
-  > | null;
-  links: Array<{
-    _key: string;
-    label: string | null;
-    variant: "accent" | "primary" | "secondary" | null;
-    href: string | "/" | null;
-  }> | null;
+  body: null;
+  links: null;
   seo: {
     title: string | null;
     description: string | null;
@@ -892,7 +849,7 @@ export type POST_QUERY_RESULT = {
     _id: string;
     title: string | null;
     slug: string | null;
-    summary: string | null;
+    summary: null;
     image: {
       _type: "accessibleImage";
       asset: SanityImageAssetReference | null;

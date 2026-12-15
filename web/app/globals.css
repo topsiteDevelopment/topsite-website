@@ -72,3 +72,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+h2{
+  font-family: var(--font-poppins);
+  font-weight: bold;
+  font-size: 2rem; /* Adjust as needed */
+}

@@ -74,7 +74,7 @@ export default function Section({
       {top && <Curve path={TOP_PATH} direction={top} fill={colour.fill} className="-mb-px" />}
 
       <div className={colour.bg}>
-        <div className={`mx-auto max-w-6xl px-6 py-12 lg:py-16 ${className}`}>{children}</div>
+        <div className={`mx-auto max-w-7xl px-6 py-12 lg:py-16 ${className}`}>{children}</div>
       </div>
 
       {bottom && (

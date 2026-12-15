@@ -13,8 +13,7 @@ import {
 } from "@/sanity/live";
 import { buildMetadata } from "@/sanity/metadata";
 import { SERVICE_QUERY, SLUGS_BY_TYPE_QUERY } from "@/sanity/queries";
-
-
+import Section from "@/components/sections/section/Section";
 
 export async function generateStaticParams() {
   const { data } = await sanityFetchStaticParams({
@@ -28,7 +27,11 @@ export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const [{ slug }, { perspective }] = await Promise.all([params, getDynamicFetchOptions()]);
-  const { data } = await sanityFetchMetadata({ query: SERVICE_QUERY, params: { slug }, perspective });
+  const { data } = await sanityFetchMetadata({
+    query: SERVICE_QUERY,
+    params: { slug },
+    perspective,
+  });
   return buildMetadata(data?.seo);
 }
 
@@ -43,7 +46,7 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
   const { data } = await cachedSanity({ query: SERVICE_QUERY, params: { slug }, ...options });
   if (!data) notFound();
 
-  const { title, summary, hero, body, links } = data;
+  const { title, summary, hero, } = data;
 
   return (
     <main>
@@ -59,28 +62,9 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
         }}
       />
 
-      {body?.length ? (
-        <div className="prose mx-auto max-w-3xl p-8">
-          <PortableText value={body} />
-        </div>
-      ) : null}
-
-      {links?.length ? (
-        <div className="flex justify-center gap-4 p-8">
-          {links.map((link) =>
-            link.href ? (
-              <Link
-                key={link._key}
-                href={link.href}
-                variant={stegaClean(link.variant) ?? "primary"}
-                size="lg"
-              >
-                {link.label}
-              </Link>
-            ) : null,
-          )}
-        </div>
-      ) : null}
+      <Section background="primary">
+        <h2>klsjfdlkjl</h2>
+      </Section>
     </main>
   );
 }

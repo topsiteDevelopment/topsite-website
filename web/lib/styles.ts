@@ -91,7 +91,7 @@ export type ButtonSize = NonNullable<ButtonStyleProps["size"]>;
  * for something clickable use `Link` or `Button`.
  */
 export const chipStyles = tv({
-  base: "inline-flex w-fit items-center rounded-full border px-3 py-0.5 text-xs font-medium whitespace-nowrap",
+  base: "inline-flex w-fit items-center rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap",
   variants: {
     variant: {
       outline: "border-primary bg-transparent text-primary",

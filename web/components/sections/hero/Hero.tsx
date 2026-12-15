@@ -21,9 +21,14 @@ export default function Hero({ hero, chip }: HeroProps) {
 
   return (
     <Section top={false} bottom={false} background="background">
-      <div className="flex flex-col items-center gap-20 justify-between md:flex-row">
-        <div className="flex flex-col gap-8 md:w-1/2">
-          {chip && <Chip>{chip}</Chip>}
+      {/* Two equal columns on desktop; the text is centred vertically against the image. */}
+      <div className="grid items-center gap-16 md:grid-cols-2 md:gap-16">
+        <div className="flex flex-col gap-8">
+          {chip && (
+            <Chip className="mb-6" variant="outline">
+              {chip}
+            </Chip>
+          )}
           <div className="flex flex-col gap-4">
             {eyebrow && <p className="text-sm font-semibold text-highlight">{eyebrow}</p>}
             {title && <h1 className="text-4xl font-bold">{title}</h1>}
@@ -46,13 +51,15 @@ export default function Hero({ hero, chip }: HeroProps) {
           ) : null}
         </div>
         {image?.asset && (
-          <div className="md:w-1/3">
+          // Height comes from the width (aspect-square), so `fill` has a real box to cover.
+          <div className="relative aspect-square w-full max-w-120 md:justify-self-end">
             <Image
-              className="rounded-xl  w-auto aspect-square object-cover"
-              src={urlFor(image).width(800).height(600).url()}
+              className="rounded-xl object-cover"
+              // Same shape as the box; Sanity crops around the editor's hotspot.
+              src={urlFor(image).width(1200).height(1200).url()}
               alt={image.alt ?? ""}
-              width={800}
-              height={600}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
               preload
             />
           </div>
