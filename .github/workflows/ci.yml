@@ -38,8 +38,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Run Chromatic
         uses: chromaui/action@latest
-        # Storybook is built here, and components that import @/sanity/env
-        # throw at load time without these (.env.local isn't in the repo).
         env:
           NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
           NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
