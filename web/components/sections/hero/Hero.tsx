@@ -11,7 +11,6 @@ export type HeroData = HeroQueryResult | StegaBranded<HeroQueryResult>;
 
 export interface HeroProps {
   hero: HeroData;
-  /** Small label above the heading, e.g. the service name. Not part of the hero object. */
   chip?: string | null;
 }
 

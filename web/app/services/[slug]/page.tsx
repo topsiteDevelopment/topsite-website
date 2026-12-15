@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PortableText, stegaClean } from "next-sanity";
+import { PageBuilder } from "@/components/page-builder/PageBuilder";
 import Hero from "@/components/sections/hero/Hero";
-import { Link } from "@/components/ui/link/Link";
 import { renderWithDraftMode } from "@/sanity/draft";
 import {
   cachedSanity,
@@ -13,7 +12,6 @@ import {
 } from "@/sanity/live";
 import { buildMetadata } from "@/sanity/metadata";
 import { SERVICE_QUERY, SLUGS_BY_TYPE_QUERY } from "@/sanity/queries";
-import Section from "@/components/sections/section/Section";
 
 export async function generateStaticParams() {
   const { data } = await sanityFetchStaticParams({
@@ -46,11 +44,10 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
   const { data } = await cachedSanity({ query: SERVICE_QUERY, params: { slug }, ...options });
   if (!data) notFound();
 
-  const { title, summary, hero, } = data;
+  const { title, summary, hero, sections } = data;
 
   return (
     <main>
-      {/* Falls back to the service's title and summary where the hero is empty. */}
       <Hero
         chip={title}
         hero={{
@@ -62,9 +59,7 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
         }}
       />
 
-      <Section background="primary">
-        <h2>klsjfdlkjl</h2>
-      </Section>
+      <PageBuilder sections={sections} />
     </main>
   );
 }

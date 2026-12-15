@@ -81,6 +81,30 @@ const heroFields = `
 `;
 
 /* ------------------------------------------------------------------ */
+/* Page builder                                                       */
+/* ------------------------------------------------------------------ */
+
+// One projection per block type (see studio/schemaTypes/objects/blocks).
+const mediaTextFields = `
+  image { ${imageFields} },
+  imagePosition,
+  heading,
+  body[] { ${blockContentFields} },
+  links[] { ${linkFields} }
+`;
+
+// The `sections` array. Settings are projected once for every block; each
+// block type adds its own fields. New block: add one `_type == ...` line here.
+const sectionsFields = `
+  sections[]{
+    _key,
+    _type,
+    settings { background, top, bottom },
+    _type == "mediaText" => { ${mediaTextFields} }
+  }
+`;
+
+/* ------------------------------------------------------------------ */
 /* Static params (any type with a slug)                               */
 /* ------------------------------------------------------------------ */
 
@@ -124,8 +148,7 @@ export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current =
     hero {
       ${heroFields}
     },
-    body[] { ${blockContentFields} },
-    links[] { ${linkFields} },
+    ${sectionsFields},
     ${seoFields}
   }`);
 

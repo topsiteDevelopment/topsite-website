@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { CaseIcon } from "@sanity/icons/Case";
+import { defineSectionsField } from "../objects/blocks";
 
 /** Every service page shares one template on the site. */
 export const service = defineType({
@@ -25,6 +26,7 @@ export const service = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "hero", type: "hero", group: "content" }),
+    defineSectionsField({ group: "content" }),
     defineField({ name: "seo", type: "seo", group: "seo" }),
   ],
   preview: {
