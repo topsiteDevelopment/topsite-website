@@ -11,7 +11,8 @@
     "build-storybook": "storybook build",
     "test": "jest",
     "test:watch": "jest --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "chromatic": "npx chromatic --project-token=chpt_b3821ed06d2f006"
   },
   "dependencies": {
     "@sanity/client": "catalog:",
@@ -21,7 +22,9 @@
     "next-sanity": "catalog:",
     "react": "catalog:",
     "react-aria-components": "^1.23.0",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^4.1.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
@@ -42,6 +45,7 @@
     "@types/react-dom": "catalog:",
     "@vitest/browser-playwright": "^4",
     "@vitest/coverage-v8": "^4",
+    "chromatic": "^18.19.1",
     "eslint": "catalog:",
     "eslint-config-next": "16.5.1",
     "eslint-plugin-storybook": "^11.0.5",

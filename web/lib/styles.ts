@@ -1,0 +1,87 @@
+import { tv, type VariantProps } from "tailwind-variants";
+
+/**
+ * Surfaces: each background paired with the text colour meant to sit on it, so
+ * anything painted in a brand colour (a section, a card, a banner) stays readable
+ * without extra props. `fill` is for SVG shapes in the same colour, and `ring`
+ * sets the focus-ring colour for focusable things inside the surface, so the ring
+ * contrasts with the background it sits on.
+ */
+export const surfaces = {
+  primary: {
+    bg: "bg-primary",
+    fill: "fill-primary",
+    text: "text-primary-foreground",
+    ring: "[--ring:var(--primary-foreground)]",
+  },
+  secondary: {
+    bg: "bg-secondary",
+    fill: "fill-secondary",
+    text: "text-secondary-foreground",
+    ring: "[--ring:var(--secondary-foreground)]",
+  },
+  accent: {
+    bg: "bg-accent",
+    fill: "fill-accent",
+    text: "text-accent-foreground",
+    ring: "[--ring:var(--accent-foreground)]",
+  },
+  muted: { bg: "bg-muted", fill: "fill-muted", text: "text-foreground", ring: "" },
+  background: { bg: "bg-background", fill: "fill-background", text: "text-foreground", ring: "" },
+} as const;
+
+export type Surface = keyof typeof surfaces;
+
+/** Text colours that can override a surface's default foreground. */
+export const textColours = {
+  foreground: "text-foreground",
+  "primary-foreground": "text-primary-foreground",
+  primary: "text-primary",
+  secondary: "text-secondary",
+  accent: "text-accent",
+} as const;
+
+export type TextColour = keyof typeof textColours;
+
+/**
+ * Keyboard focus ring shared by every interactive element. React Aria sets
+ * `data-focus-visible` only for keyboard focus, so mouse clicks don't show it.
+ * The colour comes from `--ring`, which surfaces override (see `surfaces`).
+ */
+export const focusRing = tv({
+  base: "outline-hidden data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-solid data-focus-visible:outline-ring",
+});
+
+/** Text link inside running copy. Takes the colour of the text around it. */
+export const linkStyles = tv({
+  extend: focusRing,
+  base: "rounded-xs font-medium underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] data-hovered:decoration-2 data-disabled:cursor-not-allowed data-disabled:no-underline data-disabled:opacity-50",
+});
+
+/**
+ * Pill button. Used by `Button` (actions) and by `Link` with a button variant
+ * (navigation that should look like a button).
+ */
+export const buttonStyles = tv({
+  extend: focusRing,
+  // The inset shadow darkens the background on hover/press without touching the
+  // text, so one rule works for every variant.
+  base: "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-shadow data-hovered:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] data-pressed:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.2)] data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  variants: {
+    variant: {
+      primary: [surfaces.primary.bg, surfaces.primary.text],
+      secondary: [surfaces.secondary.bg, surfaces.secondary.text],
+      accent: [surfaces.accent.bg, surfaces.accent.text],
+    },
+    size: {
+      sm: "h-9 px-5 text-sm",
+      md: "h-11 px-7 text-base",
+      lg: "h-13 px-9 text-lg",
+    },
+  },
+  defaultVariants: { variant: "primary", size: "md" },
+});
+
+export type ButtonStyleProps = VariantProps<typeof buttonStyles>;
+export type ButtonVariant = NonNullable<ButtonStyleProps["variant"]>;
+export type ButtonSize = NonNullable<ButtonStyleProps["size"]>;

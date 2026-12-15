@@ -1,7 +1,7 @@
 import { defineQuery } from "next-sanity";
 
 // Shared projections. TypeGen resolves these constants inside the queries below.
-const imageFields = /* groq */ `
+const imageFields = `
   _type,
   asset,
   hotspot,
@@ -9,7 +9,7 @@ const imageFields = /* groq */ `
   alt
 `;
 
-const linkFields = /* groq */ `
+const linkFields = `
   _key,
   label,
   "href": select(
@@ -20,16 +20,16 @@ const linkFields = /* groq */ `
   )
 `;
 
-const blockContentFields = /* groq */ `
+const blockContentFields = `
   ...,
   _type == "accessibleImage" => { ${imageFields} }
 `;
 
-const seoFields = /* groq */ `
+const seoFields = `
   seo { title, description, image, noIndex }
 `;
 
-const serviceCardFields = /* groq */ `
+const serviceCardFields = `
   _id,
   title,
   "slug": slug.current,
@@ -37,7 +37,7 @@ const serviceCardFields = /* groq */ `
   heroImage { ${imageFields} }
 `;
 
-const postCardFields = /* groq */ `
+const postCardFields = `
   _id,
   title,
   "slug": slug.current,
@@ -51,8 +51,7 @@ const postCardFields = /* groq */ `
 /* Home page                                                          */
 /* ------------------------------------------------------------------ */
 
-export const HOME_PAGE_QUERY = defineQuery(`
-  *[_id == "homePage"][0]{
+export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     title,
     hero {
       heading,
@@ -74,16 +73,15 @@ export const HOME_PAGE_QUERY = defineQuery(`
 /* Services (one shared template)                                     */
 /* ------------------------------------------------------------------ */
 
-export const SERVICES_QUERY = defineQuery(`
-  *[_type == "service" && defined(slug.current)] | order(title asc){ ${serviceCardFields} }
-`);
+export const SERVICES_QUERY = defineQuery(
+  `*[_type == "service" && defined(slug.current)] | order(title asc){ ${serviceCardFields} }`,
+);
 
 export const SERVICE_SLUGS_QUERY = defineQuery(`
   *[_type == "service" && defined(slug.current)]{ "slug": slug.current }
 `);
 
-export const SERVICE_QUERY = defineQuery(`
-  *[_type == "service" && slug.current == $slug][0]{
+export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current == $slug][0]{
     _id,
     title,
     "slug": slug.current,
@@ -92,8 +90,7 @@ export const SERVICE_QUERY = defineQuery(`
     body[] { ${blockContentFields} },
     callToAction { ${linkFields} },
     ${seoFields}
-  }
-`);
+  }`);
 
 /* ------------------------------------------------------------------ */
 /* Blog                                                               */
@@ -107,9 +104,13 @@ export const POST_SLUGS_QUERY = defineQuery(`
   *[_type == "post" && defined(slug.current)]{ "slug": slug.current }
 `);
 
-export const POST_QUERY = defineQuery(`
-  *[_type == "post" && slug.current == $slug][0]{
-    ${postCardFields},
+export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    publishedAt,
+    excerpt,
+    mainImage { ${imageFields} },
     author->{ name, role, bio, image { ${imageFields} } },
     "relatedServices": relatedServices[]->{ ${serviceCardFields} },
     body[] { ${blockContentFields} },

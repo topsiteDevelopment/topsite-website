@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
+/*
+ * 1. Brand palette: the raw colours, named for what they look like.
+ *    Use these when you need a specific brand colour: bg-navy, text-crimson, border-silver.
+ */
+@theme {
+  --color-navy: #1d3557;
+  --color-steel: #477c9e;
+  --color-powder: #a8dadc;
+  --color-crimson: #e63a47;
+  --color-cream: #f2f8ee;
+  --color-silver: #aeaeae;
+}
+
+/*
+ * 2. Semantic tokens: what each colour is for.
+ *    Components should prefer these (bg-primary, text-primary-foreground), so a
+ *    rebrand or a dark theme means changing this block, not every component.
+ */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --primary: var(--color-navy);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--color-steel);
+  --secondary-foreground: #ffffff;
+
+  --accent: var(--color-crimson);
+  --accent-foreground: #ffffff;
+
+  --muted: var(--color-cream);
+  --border: var(--color-silver);
+
+  /* Focus-ring colour. Coloured surfaces override it so the ring stays visible on them. */
+  --ring: var(--primary);
 }
 
+/* 3. Expose the semantic tokens to Tailwind as utilities. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Poppins (set by next/font in layout.tsx) becomes the default font-sans. */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-background text-foreground;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

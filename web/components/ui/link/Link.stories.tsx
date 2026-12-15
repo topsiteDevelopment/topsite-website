@@ -1,4 +1,4 @@
-import preview from "../../.storybook/preview";
+import preview from "../../../.storybook/preview";
 import { expect, fn } from "storybook/test";
 import { Link } from "./Link";
 
@@ -57,5 +57,44 @@ export const Disabled = meta.story({
   play: async ({ canvas }) => {
     const link = canvas.getByRole("link", { name: "About us" });
     await expect(link).toHaveAttribute("aria-disabled", "true");
+  },
+});
+
+// Navigation that should look like a button: still a real <a>, styled as a button.
+export const AsButton = meta.story({
+  args: { href: "/contact", variant: "accent", children: "Contact for Pricing" },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Contact for Pricing" });
+    await expect(link.tagName).toBe("A");
+    await expect(link).toHaveClass("rounded-full", "bg-accent");
+    await expect(link).not.toHaveClass("underline");
+  },
+});
+
+export const AsSecondaryButton = meta.story({
+  args: { href: "/packages", variant: "secondary", children: "Social Advertising Packages" },
+});
+
+export const AsLargeButton = meta.story({
+  args: { href: "/contact", variant: "primary", size: "lg", children: "Get Started" },
+});
+
+// Inline links take the colour of the surrounding text, so they work on dark surfaces.
+export const InlineOnDarkSurface = meta.story({
+  render: (args) => (
+    <p className="bg-primary p-6 text-primary-foreground">
+      Read more <Link {...args} /> before you get in touch.
+    </p>
+  ),
+  args: { href: "/about" },
+});
+
+export const KeyboardFocus = meta.story({
+  args: { href: "/about" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const link = canvas.getByRole("link", { name: "About us" });
+    await expect(link).toHaveFocus();
+    await expect(getComputedStyle(link).outlineStyle).toBe("solid");
   },
 });
