@@ -9,7 +9,7 @@ const meta = preview.meta({
   args: {
     children: (
       <div className="grid items-center gap-10 md:grid-cols-2">
-        <div className="aspect-[5/3] rounded-2xl bg-white/15" />
+        <div className="aspect-5/3 rounded-2xl bg-white/15" />
         <div>
           <h2 className="mb-4 text-3xl font-semibold">What is Social Advertising?</h2>
           <p className="text-sm leading-relaxed opacity-90">
