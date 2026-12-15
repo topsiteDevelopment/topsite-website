@@ -11,6 +11,7 @@
   --color-crimson: #e32634; /* darkened from #e63a47 so white text passes WCAG AA (4.57:1) */
   --color-cream: #f2f8ee;
   --color-silver: #aeaeae;
+  --color-marigold: #ffc65c; /* 1.56:1 on white: fine as a fill behind navy text, too light for text on white */
 }
 
 /*
@@ -32,6 +33,10 @@
   --accent-foreground: #ffffff;
 
   --muted: var(--color-cream);
+
+  /* Warm highlight: eyebrows and highlight chips. */
+  --highlight: var(--color-marigold);
+  --highlight-foreground: var(--color-navy);
   --border: var(--color-silver);
 
   /* Focus-ring colour. Coloured surfaces override it so the ring stays visible on them. */
@@ -53,6 +58,8 @@
   --color-accent-foreground: var(--accent-foreground);
 
   --color-muted: var(--muted);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
 

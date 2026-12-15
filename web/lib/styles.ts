@@ -85,3 +85,25 @@ export const buttonStyles = tv({
 export type ButtonStyleProps = VariantProps<typeof buttonStyles>;
 export type ButtonVariant = NonNullable<ButtonStyleProps["variant"]>;
 export type ButtonSize = NonNullable<ButtonStyleProps["size"]>;
+
+/**
+ * Small pill label: a page or category name, a tag, a status. Not interactive;
+ * for something clickable use `Link` or `Button`.
+ */
+export const chipStyles = tv({
+  base: "inline-flex w-fit items-center rounded-full border px-3 py-0.5 text-xs font-medium whitespace-nowrap",
+  variants: {
+    variant: {
+      outline: "border-primary bg-transparent text-primary",
+      primary: ["border-transparent", surfaces.primary.bg, surfaces.primary.text],
+      secondary: ["border-transparent", surfaces.secondary.bg, surfaces.secondary.text],
+      accent: ["border-transparent", surfaces.accent.bg, surfaces.accent.text],
+      highlight: "border-transparent bg-highlight text-highlight-foreground",
+      muted: ["border-transparent", surfaces.muted.bg, surfaces.muted.text],
+    },
+  },
+  defaultVariants: { variant: "outline" },
+});
+
+export type ChipStyleProps = VariantProps<typeof chipStyles>;
+export type ChipVariant = NonNullable<ChipStyleProps["variant"]>;

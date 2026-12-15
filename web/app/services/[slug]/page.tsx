@@ -49,6 +49,7 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
     <main>
       {/* Falls back to the service's title and summary where the hero is empty. */}
       <Hero
+        chip={title}
         hero={{
           eyebrow: hero?.eyebrow ?? null,
           title: hero?.title ?? title,

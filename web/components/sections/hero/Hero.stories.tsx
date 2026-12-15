@@ -51,6 +51,14 @@ export const Default = meta.story({
   },
 });
 
+export const WithChip = meta.story({
+  // Service pages pass the service name as the chip.
+  args: { chip: "Social Advertising" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Social Advertising", { selector: "span" })).toBeVisible();
+  },
+});
+
 export const WithImage = meta.story({
   args: { hero: { ...baseHero, image: sanityImage } },
   play: async ({ canvas }) => {
@@ -97,4 +105,16 @@ export const LinkWithoutDestination = meta.story({
     await expect(canvas.getByRole("link", { name: "Contact for pricing" })).toBeVisible();
     await expect(canvas.queryByText("Unfinished link")).not.toBeInTheDocument();
   },
+});
+
+export const NarrowWithWrappedButtons = meta.story({
+  name: "Narrow (buttons wrap)",
+  // On a phone the two buttons stack; they should sit close together, not 48px apart.
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
 });
