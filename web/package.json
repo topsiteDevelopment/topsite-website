@@ -18,6 +18,8 @@
     "@sanity/client": "catalog:",
     "@sanity/image-url": "catalog:",
     "chrome-devtools-mcp": "^1.16.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "next": "16.5.1",
     "next-sanity": "catalog:",
     "react": "catalog:",

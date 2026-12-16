@@ -1,9 +1,12 @@
 import { defineArrayMember, defineField } from "sanity";
 import { iconCardGrid } from "./icon-card-grid";
+import { imageGallery } from "./image-gallery";
 import { mediaText } from "./media-text";
+import { mediaTextList } from "./media-text-list";
+import { textBlock } from "./text-block";
 
 /** Every page-builder block type. Spread into schemaTypes in schemaTypes/index.ts. */
-export const sectionBlocks = [mediaText, iconCardGrid];
+export const sectionBlocks = [mediaText, mediaTextList, textBlock, iconCardGrid, imageGallery];
 
 /**
  * The `sections` field: an ordered list of blocks, each its own band on the

@@ -17,6 +17,13 @@ export interface SectionProps {
   bottom?: CurveDirection | false;
   /** Background colour. Defaults to "primary". */
   background?: SectionColour;
+  /**
+   * The colour of the section above, painted behind the top curve so the wave
+   * sits on it (e.g. a steel blue wave over navy). Defaults to transparent: the page shows.
+   */
+  topBackdrop?: SectionColour;
+  /** The colour of the section below, painted behind the bottom curve. Defaults to transparent. */
+  bottomBackdrop?: SectionColour;
   /** Text colour. Defaults to the foreground that matches `background`. */
   foreground?: SectionForeground;
   /** Extra classes for the content area (padding, layout). */
@@ -61,6 +68,8 @@ export default function Section({
   top = "left",
   bottom = "left",
   background = "primary",
+  topBackdrop,
+  bottomBackdrop,
   foreground,
   className = "",
   children,
@@ -71,14 +80,26 @@ export default function Section({
   return (
     <section className={`relative ${text} ${colour.ring}`}>
       {/* -mb-px / -mt-px overlap the content by a pixel to hide sub-pixel seams. */}
-      {top && <Curve path={TOP_PATH} direction={top} fill={colour.fill} className="-mb-px" />}
+      {top && (
+        <Curve
+          path={TOP_PATH}
+          direction={top}
+          fill={colour.fill}
+          className={`-mb-px ${topBackdrop ? surfaces[topBackdrop].bg : ""}`}
+        />
+      )}
 
       <div className={colour.bg}>
         <div className={`mx-auto max-w-7xl px-6 py-12 lg:py-16 ${className}`}>{children}</div>
       </div>
 
       {bottom && (
-        <Curve path={BOTTOM_PATH} direction={bottom} fill={colour.fill} className="-mt-px" />
+        <Curve
+          path={BOTTOM_PATH}
+          direction={bottom}
+          fill={colour.fill}
+          className={`-mt-px ${bottomBackdrop ? surfaces[bottomBackdrop].bg : ""}`}
+        />
       )}
     </section>
   );

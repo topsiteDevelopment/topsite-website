@@ -31,6 +31,22 @@ export const ImageRight = meta.story({
   args: { block: { ...sampleMediaText, imagePosition: "right" } },
 });
 
+export const LargeImage = meta.story({
+  // A wide 2:1 image taking about 60% of the row.
+  args: { block: { ...sampleMediaText, imageSize: "large" } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("img").closest(".aspect-2\\/1")).not.toBeNull();
+  },
+});
+
+export const SmallImage = meta.story({
+  // A square image taking about a third of the row.
+  args: { block: { ...sampleMediaText, imageSize: "small", imagePosition: "right" } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("img").closest(".aspect-square")).not.toBeNull();
+  },
+});
+
 export const WithButtons = meta.story({
   args: {
     block: {

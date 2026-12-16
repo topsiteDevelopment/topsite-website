@@ -260,6 +260,10 @@ pick the background and waves, and check it in **Presentation**.
   to `surfaces` first, then to the `background` options in `section-settings.ts`.
 - A wave is drawn **in the block's own colour**, above (top) or below (bottom) it. So the navy
   band draws the waves into the white around it; white bands stay flat.
+- The wave sits on its neighbour: `PageBuilder` passes the previous and next blocks'
+  backgrounds to `Section` (`topBackdrop` / `bottomBackdrop`), which paints them behind the
+  curve. So a steel blue band with a top wave, right after a navy one, curves over the navy
+  rather than showing white. The first and last blocks have no neighbour, so the page shows.
 - Studio stores `"none"`; `PageBuilder` turns it into `false` for `Section`. Settings are cleaned
   with `stegaClean` before use.
 - The Studio list preview shows each block's settings, e.g. `Image + text · primary · ↑left

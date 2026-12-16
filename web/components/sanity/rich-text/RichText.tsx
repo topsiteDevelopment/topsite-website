@@ -9,12 +9,7 @@ export type RichTextValue = ComponentProps<typeof PortableText>["value"];
 
 export interface RichTextProps {
   value: RichTextValue;
-  /**
-   * Centred text: list markers move inside the lines so they stay next to the
-   * text. Set it when the text is centred (`text-center` on it or a parent).
-   */
   centered?: boolean;
-  /** Type size, colour or alignment from the caller, e.g. `text-sm`. */
   className?: string;
 }
 

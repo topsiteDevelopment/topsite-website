@@ -1,7 +1,10 @@
 import type { ComponentType } from "react";
 import { stegaClean } from "@sanity/client/stega";
 import { IconCardGrid } from "@/components/blocks/icon-card-grid/IconCardGrid";
+import { ImageGallery } from "@/components/blocks/image-gallery/ImageGallery";
 import { MediaText } from "@/components/blocks/media-text/MediaText";
+import { MediaTextList } from "@/components/blocks/media-text-list/MediaTextList";
+import { TextBlock } from "@/components/blocks/text-block/TextBlock";
 import Section, { type CurveDirection } from "@/components/sections/section/Section";
 import type { BlockOf, SectionBlock, SectionBlockType } from "./types";
 
@@ -11,7 +14,10 @@ import type { BlockOf, SectionBlock, SectionBlockType } from "./types";
  */
 const blockComponents: { [T in SectionBlockType]: ComponentType<{ block: BlockOf<T> }> } = {
   mediaText: MediaText,
+  mediaTextList: MediaTextList,
+  textBlock: TextBlock,
   iconCardGrid: IconCardGrid,
+  imageGallery: ImageGallery,
 };
 
 /** Studio stores "none" | "left" | "right"; Section takes `false` for a flat edge. */
@@ -29,12 +35,16 @@ export function PageBuilder({ sections }: PageBuilderProps) {
 
   return (
     <>
-      {sections.map((block) => {
+      {sections.map((block, i) => {
         // Narrowing a union in a map doesn't carry into the lookup, so widen once here;
         // the map's type above already guarantees each component matches its block.
         const Block = blockComponents[block._type] as ComponentType<{ block: SectionBlock }>;
         // Layout values: clean stega characters before handing them to Section.
         const settings = stegaClean(block.settings);
+        // A wave sits on its neighbour: paint the neighbour's colour behind it,
+        // so e.g. a steel blue top wave runs over the navy band above, not white.
+        const above = stegaClean(sections[i - 1]?.settings?.background) ?? undefined;
+        const below = stegaClean(sections[i + 1]?.settings?.background) ?? undefined;
 
         return (
           <Section
@@ -42,6 +52,8 @@ export function PageBuilder({ sections }: PageBuilderProps) {
             background={settings?.background ?? "background"}
             top={toCurve(settings?.top)}
             bottom={toCurve(settings?.bottom)}
+            topBackdrop={above}
+            bottomBackdrop={below}
           >
             <Block block={block} />
           </Section>
