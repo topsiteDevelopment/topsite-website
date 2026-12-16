@@ -142,7 +142,9 @@ export const LinkWithoutDestination = meta.story({
   // A link not finished in Studio (no page or URL yet) renders as plain text.
   args: { value: [withLink("draft", "Read more about ", "our packages", null)] },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("our packages")).toBeVisible();
+    // The label is a bare text node now (no <a> around it), so match the whole
+    // paragraph: getByText only matches elements, by their full text.
+    await expect(canvas.getByText("Read more about our packages.")).toBeVisible();
     await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
   },
 });
