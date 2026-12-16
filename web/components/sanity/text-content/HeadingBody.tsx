@@ -33,7 +33,7 @@ const levels = {
   2: {
     stack: "gap-6",
     heading: "text-2xl font-semibold md:text-3xl",
-    body: "text-sm leading-relaxed opacity-90 md:text-base",
+    body: "text-sm leading-relaxed opacity-(--body-opacity) md:text-base",
   },
 } as const;
 
@@ -71,7 +71,7 @@ export function HeadingBody({
       {before}
       {(eyebrow || heading) && (
         <div className="flex flex-col gap-4">
-          {eyebrow && <p className="text-sm font-semibold text-highlight">{eyebrow}</p>}
+          {eyebrow && <p className="text-sm font-semibold text-secondary">{eyebrow}</p>}
           {heading && <Heading className={level.heading}>{heading}</Heading>}
         </div>
       )}

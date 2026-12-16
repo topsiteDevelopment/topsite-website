@@ -134,20 +134,28 @@ export function Carousel({
           )}
 
           {showDots && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {Array.from({ length: snapCount }, (_, index) => (
+                // The button is the 24×24px tap target WCAG asks for; the
+                // visible dot inside stays small. Buttons sit edge to edge, so
+                // dots keep roughly their old spacing.
                 <button
                   key={index}
                   type="button"
                   aria-label={`Go to slide ${index + 1}`}
                   aria-current={index === selectedIndex ? "true" : undefined}
                   onClick={() => goTo(index)}
-                  className={`h-2.5 rounded-full bg-current transition-all ${
-                    index === selectedIndex
-                      ? "w-6 opacity-100"
-                      : "w-2.5 opacity-40 hover:opacity-70"
-                  }`}
-                />
+                  className="group flex h-6 min-w-6 cursor-pointer items-center justify-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2.5 rounded-full bg-current transition-all ${
+                      index === selectedIndex
+                        ? "w-6 opacity-100"
+                        : "w-2.5 opacity-40 group-hover:opacity-70"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           )}

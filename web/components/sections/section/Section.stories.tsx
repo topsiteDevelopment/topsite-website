@@ -13,7 +13,7 @@ const meta = preview.meta({
         <div className="aspect-5/3 rounded-2xl bg-white/15" />
         <div>
           <h2 className="mb-4 text-3xl font-semibold">What is Social Advertising?</h2>
-          <p className="text-sm leading-relaxed opacity-90">
+          <p className="text-sm leading-relaxed opacity-(--body-opacity)">
             Social advertising is paid advertising on Facebook and Instagram. We run it for
             awareness, which means putting your business in front of more people.
           </p>
