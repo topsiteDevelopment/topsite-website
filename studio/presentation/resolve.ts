@@ -8,6 +8,21 @@ export const resolve: PresentationPluginOptions["resolve"] = {
       message: "This document is the home page",
       locations: [{ title: "Home", href: "/" }],
     }),
+    // Shown on every page, so point at the home page as a representative one.
+    siteSettings: defineLocations({
+      message: "Used on every page",
+      locations: [{ title: "Home", href: "/" }],
+    }),
+    menus: defineLocations({
+      message: "The header and footer on every page",
+      locations: [{ title: "Home", href: "/" }],
+    }),
+    page: defineLocations({
+      select: { title: "title", slug: "slug.current" },
+      resolve: (doc) => ({
+        locations: doc?.slug ? [{ title: doc.title || "Untitled", href: `/${doc.slug}` }] : [],
+      }),
+    }),
     service: defineLocations({
       select: { title: "title", slug: "slug.current" },
       resolve: (doc) => ({
@@ -34,6 +49,7 @@ export const resolve: PresentationPluginOptions["resolve"] = {
   // Clicking a link inside the preview opens the matching document.
   mainDocuments: [
     { route: "/", filter: `_id == "homePage"` },
+    { route: "/:slug", filter: `_type == "page" && slug.current == $slug` },
     { route: "/services/:slug", filter: `_type == "service" && slug.current == $slug` },
     { route: "/blog/:slug", filter: `_type == "post" && slug.current == $slug` },
   ],

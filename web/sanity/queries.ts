@@ -15,6 +15,7 @@ const hrefField = `
   "href": select(
     linkType == "external" => url,
     internalLink->_type == "homePage" => "/",
+    internalLink->_type == "page" => "/" + internalLink->slug.current,
     internalLink->_type == "service" => "/services/" + internalLink->slug.current,
     internalLink->_type == "post" => "/blog/" + internalLink->slug.current
   )
@@ -71,7 +72,6 @@ const postCardFields = `
   author->{ name, role, image { ${imageFields} } }
 `;
 
-
 const heroFields = `
   title,
   subtitle,
@@ -114,6 +114,46 @@ export const SLUGS_BY_TYPE_QUERY = defineQuery(`
 `);
 
 /* ------------------------------------------------------------------ */
+/* Site Settings                                                      */
+/* ------------------------------------------------------------------ */
+
+export const SITE_SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
+  title,
+  description,
+  logo { ${imageFields} }
+}`);
+
+/* ------------------------------------------------------------------ */
+/* Menus                                                              */
+/* ------------------------------------------------------------------ */
+
+// A menu item (navLink in the Studio): label and resolved href.
+const navLinkFields = `
+  _key,
+  _type,
+  label,
+  ${hrefField}
+`;
+
+// Header items are links or groups (dropdowns); footer columns are groups.
+export const MENUS_QUERY = defineQuery(`*[_id == "menus"][0]{
+  header {
+    items[] {
+      _key,
+      _type,
+      label,
+      _type == "navLink" => { ${hrefField} },
+      _type == "navGroup" => { links[] { ${navLinkFields} } }
+    },
+    cta { ${linkFields} }
+  },
+  footer {
+    columns[] { _key, label, links[] { ${navLinkFields} } },
+    legal[] { ${navLinkFields} }
+  }
+}`);
+
+/* ------------------------------------------------------------------ */
 /* Home page                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -131,6 +171,17 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     ${seoFields}
   }
 `);
+
+/* ------------------------------------------------------------------ */
+/* Pages (About, Contact, ...)                                        */
+/* ------------------------------------------------------------------ */
+
+export const PAGE_QUERY = defineQuery(`*[_type == "page" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    ${seoFields}
+  }`);
 
 /* ------------------------------------------------------------------ */
 /* Services (one shared template)                                     */

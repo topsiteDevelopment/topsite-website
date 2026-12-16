@@ -6,14 +6,21 @@ import {
   type LinkProps as AriaLinkProps,
 } from "react-aria-components/Link";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
-import { buttonStyles, linkStyles, type ButtonSize, type ButtonVariant } from "@/lib/styles";
+import {
+  buttonStyles,
+  linkStyles,
+  navLinkStyles,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@/lib/styles";
 
 /** `next/link` navigation options passed through to Next.js. */
 type NextNavigationProps = Pick<NextLinkProps, "prefetch" | "replace" | "scroll">;
 
 export type LinkProps = AriaLinkProps &
   NextNavigationProps & {
-    variant?: "inline" | ButtonVariant;
+    /** "inline" for links in running text, "nav" for menu items, or a button variant. */
+    variant?: "inline" | "nav" | ButtonVariant;
     /** Button size. Only applies when `variant` is a button variant. Defaults to "md". */
     size?: ButtonSize;
   };
@@ -46,7 +53,9 @@ export function Link({
       className={composeRenderProps(props.className, (className) =>
         variant === "inline"
           ? linkStyles({ className })
-          : buttonStyles({ variant, size, className }),
+          : variant === "nav"
+            ? navLinkStyles({ className })
+            : buttonStyles({ variant, size, className }),
       )}
     />
   );

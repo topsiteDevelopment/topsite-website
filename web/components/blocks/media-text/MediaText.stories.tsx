@@ -1,8 +1,8 @@
 import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
-import { paragraph, sampleMediaText } from "@/components/page-builder/fixtures";
 import Section from "@/components/sections/section/Section";
 import { MediaText } from "./MediaText";
+import { paragraph, sampleMediaText } from "@/components/sanity/page-builder/fixtures";
 
 const meta = preview.meta({
   component: MediaText,

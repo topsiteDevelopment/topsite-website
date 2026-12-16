@@ -29,7 +29,7 @@ export const linkTargetFields = [
     name: "internalLink",
     title: "Page",
     type: "reference",
-    to: [{ type: "homePage" }, { type: "service" }, { type: "post" }],
+    to: [{ type: "homePage" }, { type: "page" }, { type: "service" }, { type: "post" }],
     hidden: ({ parent }) => (parent as LinkParent)?.linkType !== "internal",
     validation: (rule) =>
       rule.custom((value, { parent }) =>

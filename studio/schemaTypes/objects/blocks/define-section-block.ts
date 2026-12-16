@@ -6,15 +6,14 @@ import { defineField, defineType, type FieldDefinition } from "sanity";
  * `settings` field (background and waves, see `sectionSettings`). Use it for
  * every block so the section settings are written once.
  *
- * After adding a block: register it in schemaTypes/index.ts, add it to
- * `pageSections` in ./index.ts, and give it a projection in web/sanity/queries.ts.
+ * Adding a block: follow docs/page-builder.md (schema, `sectionBlocks` in
+ * ./index.ts, query projection, typegen, component, PageBuilder map, stories).
  */
 export function defineSectionBlock(config: {
   name: string;
   title: string;
   icon?: ComponentType;
   fields: FieldDefinition[];
-  /** Fields the list preview shows; `settings.*` values are added automatically. */
   preview: { title: string; media?: string };
 }) {
   return defineType({

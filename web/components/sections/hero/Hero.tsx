@@ -24,7 +24,7 @@ export default function Hero({ hero, chip }: HeroProps) {
       <div className="grid items-center gap-16 md:grid-cols-2 md:gap-16">
         <div className="flex flex-col gap-8">
           {chip && (
-            <Chip className="mb-6" variant="outline">
+            <Chip className="mb-2" variant="outline">
               {chip}
             </Chip>
           )}

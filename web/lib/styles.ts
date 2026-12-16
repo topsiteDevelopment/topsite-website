@@ -59,14 +59,25 @@ export const linkStyles = tv({
 });
 
 /**
+ * Menu item in the header or footer: no underline until hovered, and the link
+ * for the current page (`aria-current="page"`) keeps one.
+ */
+export const navLinkStyles = tv({
+  extend: focusRing,
+  base: "rounded-xs font-medium decoration-2 underline-offset-8 data-hovered:underline aria-[current=page]:underline",
+});
+
+/**
  * Pill button. Used by `Button` (actions) and by `Link` with a button variant
  * (navigation that should look like a button).
  */
 export const buttonStyles = tv({
   extend: focusRing,
   // The inset shadow darkens the background on hover/press without touching the
-  // text, so one rule works for every variant.
-  base: "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-shadow data-hovered:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] data-pressed:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.2)] data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  // text, so one rule works for every variant. The button also grows slightly on
+  // hover/press (data-pressed covers touch, where there's no hover), unless the
+  // visitor prefers reduced motion. React Aria sets neither on disabled buttons.
+  base: "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[box-shadow,scale] data-hovered:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] data-pressed:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.2)] motion-safe:data-hovered:scale-105 motion-safe:data-pressed:scale-105 data-disabled:cursor-not-allowed data-disabled:opacity-50",
   variants: {
     variant: {
       primary: [surfaces.primary.bg, surfaces.primary.text],

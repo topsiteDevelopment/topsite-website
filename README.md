@@ -51,3 +51,10 @@ Target a single package with `--filter`, for example `pnpm --filter web storyboo
 | `homePage` | `/`                | Singleton (fixed ID `homePage`)      |
 | `service`  | `/services/[slug]` | All services share one template      |
 | `post`     | `/blog/[slug]`     | Blog posts, with `author` references |
+
+## Page builder
+
+Pages are a fixed hero followed by a `sections` list of blocks (image + text, …), each its own
+band with a background and optional waves. To add a new kind of block, follow
+[docs/page-builder.md](docs/page-builder.md): it covers the schema, query, types, component,
+stories and deploy, with a checklist.

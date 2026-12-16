@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { PortableText } from "next-sanity";
 import { stegaClean } from "@sanity/client/stega";
-import type { BlockOf } from "@/components/page-builder/types";
 import { Link } from "@/components/ui/link/Link";
 import { urlFor } from "@/sanity/image";
+import { BlockOf } from "@/components/sanity/page-builder/types";
 
 export interface MediaTextProps {
   block: BlockOf<"mediaText">;

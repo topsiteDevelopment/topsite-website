@@ -46,3 +46,18 @@ skills:
 # web, jsdom 31 pulled in via sanity), producing two incompatible vitest copies.
 overrides:
   "vitest>jsdom": 26.1.0
+
+minimumReleaseAgeExclude:
+  - "@sanity/access-ui@7.1.0"
+  - "@sanity/cli-build@7.7.5"
+  - "@sanity/cli-core@3.19.1"
+  - "@sanity/cli@8.42.0"
+  - "@sanity/diff@7.1.0"
+  - "@sanity/mutator@7.1.0"
+  - "@sanity/schema@7.1.0"
+  - "@sanity/types@7.1.0"
+  - "@sanity/util@7.1.0"
+  - "@sanity/validation@7.1.0"
+  - "@sanity/vision@7.1.0"
+  - "@sanity/workbench-cli@2.24.1"
+  - sanity@7.1.0
