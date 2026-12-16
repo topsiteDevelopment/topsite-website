@@ -122,8 +122,7 @@ export const MobileOnlyOnDesktop = meta.story({
   globals: { viewport: { value: "desktop", isRotated: false } },
   args: { mobileOnly: true, showDots: true, slideClassName: "basis-[80%] md:basis-1/3" },
   play: async ({ canvas }) => {
-    for (const dot of canvas.getAllByRole("button", { name: /Go to slide/, hidden: true })) {
-      await expect(dot).not.toBeVisible();
-    }
+    // Not shown (or not rendered) once the carousel switches off.
+    await expect(canvas.queryAllByRole("button", { name: /Go to slide/ })).toHaveLength(0);
   },
 });

@@ -31,9 +31,8 @@ export const Default = meta.story({
       }),
     ).toBeVisible();
     await expect(canvas.getAllByRole("img")).toHaveLength(3);
-    for (const dot of canvas.getAllByRole("button", { name: /Go to slide/, hidden: true })) {
-      await expect(dot).not.toBeVisible();
-    }
+    // Not shown (or not rendered) once the carousel switches off.
+    await expect(canvas.queryAllByRole("button", { name: /Go to slide/ })).toHaveLength(0);
   },
 });
 
@@ -162,8 +161,6 @@ export const CarouselAlwaysOnMobile = meta.story({
   args: { block: { ...sampleImageGallery, layout: "carousel" } },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(3);
-    await expect(
-      canvas.getByRole("button", { name: "Next slide", hidden: true }),
-    ).not.toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Next slide" })).not.toBeInTheDocument();
   },
 });
