@@ -1,8 +1,8 @@
 import Section from "@/components/sections/section/Section";
 
-/** A grey bar standing in for text or a button while it loads. */
+/** A light blue bar standing in for text or a button while it loads. */
 function Bar({ className }: { className: string }) {
-  return <div className={`rounded-full bg-muted motion-safe:animate-pulse ${className}`} />;
+  return <div className={`rounded-full bg-powder/40 motion-safe:animate-pulse ${className}`} />;
 }
 
 /**
@@ -32,7 +32,7 @@ export default function HeroSkeleton() {
         </div>
         <div
           aria-hidden="true"
-          className="aspect-square w-full max-w-120 rounded-xl bg-muted motion-safe:animate-pulse md:justify-self-end"
+          className="aspect-square w-full max-w-120 rounded-xl bg-powder/40 motion-safe:animate-pulse md:justify-self-end"
         />
       </div>
     </Section>

@@ -2,6 +2,8 @@ import { defineMain } from '@storybook/nextjs-vite/node';
 
 export default defineMain({
   "stories": [
+    // Docs pages (e.g. components/Introduction.mdx) come first in the sidebar.
+    "../components/**/*.mdx",
     "../app/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../components/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],

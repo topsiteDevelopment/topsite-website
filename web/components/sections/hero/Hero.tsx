@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { stegaClean, type StegaBranded } from "@sanity/client/stega";
+import type { StegaBranded } from "@sanity/client/stega";
 import Section from "@/components/sections/section/Section";
 import { Chip } from "@/components/ui/chip/Chip";
-import { Link } from "@/components/ui/link/Link";
+import { TextContent } from "@/components/sanity/text-content/TextContent";
 import { urlFor } from "@/sanity/image";
 import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
 
@@ -14,41 +14,26 @@ export interface HeroProps {
   chip?: string | null;
 }
 
-/** Top-of-page section: chip, eyebrow, title, subtitle, up to two buttons and an image. */
+/** Top-of-page section: chip, eyebrow, heading, rich text, up to two buttons and an image. */
 export default function Hero({ hero, chip }: HeroProps) {
-  const { eyebrow, title, subtitle, image, links } = hero;
+  const { image } = hero;
 
   return (
     <Section top={false} bottom={false} background="background">
       {/* Two equal columns on desktop; the text is centred vertically against the image. */}
       <div className="grid items-center gap-16 md:grid-cols-2 md:gap-16">
-        <div className="flex flex-col gap-8">
-          {chip && (
-            <Chip className="mb-2" variant="outline">
-              {chip}
-            </Chip>
-          )}
-          <div className="flex flex-col gap-4">
-            {eyebrow && <p className="text-sm font-semibold text-highlight">{eyebrow}</p>}
-            {title && <h1 className="text-4xl font-bold">{title}</h1>}
-          </div>
-          {subtitle && <p className="">{subtitle}</p>}
-          {links?.length ? (
-            <div className="flex flex-wrap gap-x-8 gap-y-3">
-              {links.map((link) =>
-                link.href ? (
-                  <Link
-                    key={link._key}
-                    href={link.href}
-                    variant={stegaClean(link.variant) ?? "primary"}
-                  >
-                    {link.label}
-                  </Link>
-                ) : null,
-              )}
-            </div>
-          ) : null}
-        </div>
+        <TextContent
+          content={hero}
+          headingLevel={1}
+          eyebrow={hero.eyebrow}
+          before={
+            chip && (
+              <Chip className="mb-2" variant="outline">
+                {chip}
+              </Chip>
+            )
+          }
+        />
         {image?.asset && (
           // Height comes from the width (aspect-square), so `fill` has a real box to cover.
           <div className="relative aspect-square w-full max-w-120 md:justify-self-end">
@@ -58,7 +43,7 @@ export default function Hero({ hero, chip }: HeroProps) {
               src={urlFor(image).width(1200).height(1200).url()}
               alt={image.alt ?? ""}
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 768px) 480px, 100vw"
               preload
             />
           </div>

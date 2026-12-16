@@ -57,7 +57,7 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
   const { data } = await cachedSanity({ query: SERVICE_QUERY, params: { slug }, ...options });
   if (!data) notFound();
 
-  const { title, summary, hero, sections } = data;
+  const { title, hero, sections } = data;
 
   return (
     <>
@@ -65,8 +65,9 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
         chip={title}
         hero={{
           eyebrow: hero?.eyebrow ?? null,
-          title: hero?.title ?? title,
-          subtitle: hero?.subtitle ?? summary,
+          heading: hero?.heading ?? title,
+          body: hero?.body ?? null,
+          align: hero?.align ?? null,
           image: hero?.image ?? null,
           links: hero?.links ?? null,
         }}

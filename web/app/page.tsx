@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PortableText } from "next-sanity";
 import Hero from "@/components/sections/hero/Hero";
+import { RichText } from "@/components/sanity/rich-text/RichText";
 import { buildMetadata } from "@/sanity/metadata";
 import { renderWithDraftMode } from "@/sanity/draft";
 import {
@@ -35,17 +35,16 @@ async function HomeContent(options: DynamicFetchOptions) {
       <Hero
         hero={{
           eyebrow: hero?.eyebrow ?? null,
-          title: hero?.title ?? data.title,
-          subtitle: hero?.subtitle ?? null,
+          heading: hero?.heading ?? data.title,
+          body: hero?.body ?? null,
+          align: hero?.align ?? null,
           image: hero?.image ?? null,
           links: hero?.links ?? null,
         }}
       />
 
       {intro?.length ? (
-        <div className="prose mx-auto max-w-3xl p-8">
-          <PortableText value={intro} />
-        </div>
+        <RichText value={intro} className="mx-auto max-w-3xl p-8" />
       ) : null}
 
       {featuredServices?.length ? (

@@ -49,6 +49,22 @@ export const WithButtons = meta.story({
   },
 });
 
+export const Centered = meta.story({
+  // Text alignment: Centre. The heading, text and buttons centre in their column.
+  args: {
+    block: {
+      ...sampleMediaText,
+      align: "center",
+      links: [
+        { _key: "contact", label: "Contact for Pricing", variant: "accent", href: "/contact" },
+      ],
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { level: 2 }).closest(".text-center")).not.toBeNull();
+  },
+});
+
 export const SeveralParagraphs = meta.story({
   args: {
     block: {

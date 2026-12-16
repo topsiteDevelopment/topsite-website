@@ -4,6 +4,7 @@ import { Chip } from "./Chip";
 
 const meta = preview.meta({
   component: Chip,
+  tags: ["autodocs"],
   args: { children: "Social Advertising" },
   argTypes: {
     variant: {

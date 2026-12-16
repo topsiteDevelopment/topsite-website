@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { stegaClean } from "@sanity/client/stega";
+import { IconCardGrid } from "@/components/blocks/icon-card-grid/IconCardGrid";
 import { MediaText } from "@/components/blocks/media-text/MediaText";
 import Section, { type CurveDirection } from "@/components/sections/section/Section";
 import type { BlockOf, SectionBlock, SectionBlockType } from "./types";
@@ -10,6 +11,7 @@ import type { BlockOf, SectionBlock, SectionBlockType } from "./types";
  */
 const blockComponents: { [T in SectionBlockType]: ComponentType<{ block: BlockOf<T> }> } = {
   mediaText: MediaText,
+  iconCardGrid: IconCardGrid,
 };
 
 /** Studio stores "none" | "left" | "right"; Section takes `false` for a flat edge. */
