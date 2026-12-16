@@ -48,7 +48,7 @@ const blockContentFields = `
 const seoFields = `
   "seo": {
     "title": coalesce(seo.title, title),
-    "description": coalesce(seo.description, summary, excerpt, hero.subtitle),
+    "description": coalesce(seo.description, summary, excerpt, pt::text(hero.body)),
     "image": coalesce(seo.image, hero.image, mainImage){ ${imageFields} },
     "noIndex": seo.noIndex == true
   }
@@ -72,12 +72,24 @@ const postCardFields = `
   author->{ name, role, image { ${imageFields} } }
 `;
 
-const heroFields = `
-  title,
-  subtitle,
-  eyebrow,
-  image { ${imageFields} },
+// Shared text fields (see studio/schemaTypes/objects/text-content.ts).
+// Heading, rich text and alignment: rendered by <HeadingBody />.
+const headingBodyFields = `
+  heading,
+  body[] { ${blockContentFields} },
+  align
+`;
+
+// The same plus buttons: rendered by <TextContent />.
+const textContentFields = `
+  ${headingBodyFields},
   links[] { ${linkFields} }
+`;
+
+const heroFields = `
+  eyebrow,
+  ${textContentFields},
+  image { ${imageFields} }
 `;
 
 /* ------------------------------------------------------------------ */
@@ -88,9 +100,19 @@ const heroFields = `
 const mediaTextFields = `
   image { ${imageFields} },
   imagePosition,
-  heading,
-  body[] { ${blockContentFields} },
-  links[] { ${linkFields} }
+  ${textContentFields}
+`;
+
+const iconCardGridFields = `
+  ${headingBodyFields},
+  cards[] {
+    _key,
+    icon { ${imageFields} },
+    title,
+    description
+  },
+  columns,
+  footer { ${headingBodyFields} }
 `;
 
 // The `sections` array. Settings are projected once for every block; each
@@ -100,7 +122,8 @@ const sectionsFields = `
     _key,
     _type,
     settings { background, top, bottom },
-    _type == "mediaText" => { ${mediaTextFields} }
+    _type == "mediaText" => { ${mediaTextFields} },
+    _type == "iconCardGrid" => { ${iconCardGridFields} }
   }
 `;
 

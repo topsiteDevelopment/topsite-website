@@ -1,0 +1,97 @@
+import { Meta, Title, Subtitle, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+
+<Meta title="Get started" />
+
+<Title>Topsite website components</Title>
+
+<Subtitle>The building blocks of the Topsite marketing site, and how they fit together.</Subtitle>
+
+Every component the site renders has stories here. Content comes from Sanity: editors build a
+page from a fixed **hero** and an ordered list of **blocks**, and each block is a component in
+this Storybook. Use these stories to check a component in every state before it reaches a page.
+
+## Run it
+
+From the repo root:
+
+```sh
+pnpm install
+pnpm dev:web          # Next.js on localhost:3000 and Storybook on localhost:6006
+```
+
+| Command                                   | What it does                                     |
+| ----------------------------------------- | ------------------------------------------------ |
+| `npx storybook tools test run --changed`  | Test the stories your changes affect (in `web/`) |
+| `npx storybook tools test run [files...]` | Test every story, or these story files           |
+| `pnpm typegen`                            | Regenerate types after a Studio schema change    |
+| `pnpm typecheck` / `pnpm lint`            | Checks across web and studio                     |
+
+## How the components are organised
+
+| Folder                | What lives there                                                            | Example                                                           |
+| --------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `components/ui`       | Primitives with no Sanity data: buttons, links, chips                       | [Link](?path=/docs/ui-link--docs)                                 |
+| `components/sections` | Full-width bands: `Section` (background and waves) and the page `Hero`      | [Hero](?path=/story/sections-hero--default)                       |
+| `components/blocks`   | Page-builder blocks editors add under **Sections**. Content only            | [MediaText](?path=/story/blocks-media-text-mediatext--image-left) |
+| `components/sanity`   | Pieces that render Sanity data: the page builder and the shared text column | [TextContent](?path=/docs/sanity-text-content-textcontent--docs)  |
+| `components/layout`   | Site header and footer                                                      | [SiteHeader](?path=/story/layout-header-siteheader--default)      |
+
+## Building a page section
+
+- **Blocks are content only.** `PageBuilder` wraps each one in a `Section`, which sets the
+  background, waves, width and padding. Don't set any of those inside a block.
+- **Text inherits its colour** from the `Section` it sits on, so the same block reads on navy and
+  on white. Stories show both.
+- **Heading and text?** Use the shared text column instead of writing your own:
+  [HeadingBody](?path=/docs/sanity-text-content-headingbody--docs) for a heading and rich text,
+  or [TextContent](?path=/docs/sanity-text-content-textcontent--docs) for the same with up to two
+  buttons. Both support left or centred alignment.
+- **`stegaClean()` any string the code decides with** (a layout, an alignment, a button
+  variant). In Sanity's Presentation tool those strings carry hidden characters for
+  click-to-edit and wouldn't match otherwise.
+- The step-by-step guide for adding a block is `docs/page-builder.md` at the repo root.
+
+## Colours
+
+Components use the **semantic** names (`bg-primary`, `text-accent`), so a rebrand means changing
+`app/globals.css`, not every component. Each background is paired with the text colour meant to
+sit on it in `surfaces` (`lib/styles.ts`).
+
+<ColorPalette>
+  <ColorItem
+    title="primary"
+    subtitle="navy: sections, primary buttons"
+    colors={{ navy: "#1d3557" }}
+  />
+  <ColorItem
+    title="secondary"
+    subtitle="steel: secondary surfaces and buttons"
+    colors={{ steel: "#477c9e" }}
+  />
+  <ColorItem
+    title="accent"
+    subtitle="crimson: calls to action (white text passes AA)"
+    colors={{ crimson: "#e32634" }}
+  />
+  <ColorItem
+    title="highlight"
+    subtitle="marigold: eyebrows and highlight chips; too light for text on white"
+    colors={{ marigold: "#ffc65c" }}
+  />
+  <ColorItem
+    title="muted"
+    subtitle="cream: quiet section backgrounds"
+    colors={{ cream: "#f2f8ee" }}
+  />
+  <ColorItem
+    title="other brand colours"
+    subtitle="powder: loading skeletons · silver: borders"
+    colors={{ powder: "#a8dadc", silver: "#aeaeae" }}
+  />
+</ColorPalette>
+
+## Accessibility
+
+Every story runs the accessibility checks when you test it. Interactive components are built on
+React Aria, so keyboard focus shows a ring (`focusRing` in `lib/styles.ts`) whose colour each
+surface sets so it stays visible.

@@ -86,6 +86,13 @@ Tips:
 
 - Reuse existing types: `accessibleImage` for images, `blockContent` for rich text, `link` for
   buttons.
+- For a heading with rich text, spread the shared fields from
+  [`objects/text-content.ts`](../studio/schemaTypes/objects/text-content.ts) instead of
+  writing them: `...defineHeadingBodyFields()` (heading, body, alignment) or
+  `...defineTextContentFields()` (the same plus up to two buttons). Project them with
+  `${headingBodyFields}` / `${textContentFields}` and render them with `<HeadingBody content={block} />`
+  / `<TextContent content={block} />` from `web/components/sanity/text-content`. `mediaText` and
+  the hero use these.
 - For a choice the code acts on (a layout, alignment, columns), use a `string` with
   `options.list` and `layout: "radio"`, plus an `initialValue`. Typegen turns the list into a
   union type.

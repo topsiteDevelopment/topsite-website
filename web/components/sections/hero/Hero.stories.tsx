@@ -1,12 +1,14 @@
 import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
 import Hero, { type HeroData } from "./Hero";
+import { paragraph } from "@/components/sanity/page-builder/fixtures";
 
 // Shapes match what `heroFields` returns from Sanity (see HeroData).
 const baseHero: HeroData = {
   eyebrow: "Social advertising",
-  title: "Get your business in front of more people",
-  subtitle: "Paid Facebook and Instagram campaigns, planned and run for you.",
+  heading: "Get your business in front of more people",
+  body: [paragraph("sub", "Paid Facebook and Instagram campaigns, planned and run for you.")],
+  align: "left",
   image: null,
   links: [
     { _key: "contact", label: "Contact for pricing", variant: "accent", href: "/contact" },
@@ -37,9 +39,7 @@ export default meta;
 
 export const Default = meta.story({
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("heading", { level: 1, name: baseHero.title! }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("heading", { level: 1, name: baseHero.heading! })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Contact for pricing" })).toHaveAttribute(
       "href",
       "/contact",
@@ -66,13 +66,28 @@ export const WithImage = meta.story({
   },
 });
 
-export const TitleOnly = meta.story({
+export const HeadingOnly = meta.story({
   args: {
-    hero: { eyebrow: null, title: baseHero.title, subtitle: null, image: null, links: null },
+    hero: {
+      eyebrow: null,
+      heading: baseHero.heading,
+      body: null,
+      align: null,
+      image: null,
+      links: null,
+    },
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
+  },
+});
+
+export const Centered = meta.story({
+  // Heading, text and buttons centred in their column (Text alignment: Centre).
+  args: { hero: { ...baseHero, align: "center" }, chip: "Social Advertising" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { level: 1 }).closest(".text-center")).not.toBeNull();
   },
 });
 

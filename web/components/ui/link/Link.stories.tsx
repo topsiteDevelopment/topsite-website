@@ -4,6 +4,7 @@ import { Link } from "./Link";
 
 const meta = preview.meta({
   component: Link,
+  tags: ["autodocs"],
   args: { children: "About us" },
 });
 

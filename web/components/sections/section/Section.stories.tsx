@@ -4,6 +4,7 @@ import Section from "./Section";
 
 const meta = preview.meta({
   component: Section,
+  tags: ["autodocs"],
   // Sections run edge to edge on the page, so show them without the canvas padding.
   parameters: { layout: "fullscreen" },
   args: {

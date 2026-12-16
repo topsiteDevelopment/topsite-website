@@ -4,6 +4,7 @@ import { Button } from "./Button";
 
 const meta = preview.meta({
   component: Button,
+  tags: ["autodocs"],
   args: { children: "Contact for Pricing", onPress: fn() },
   argTypes: {
     variant: { control: "select", options: ["primary", "secondary", "accent"] },

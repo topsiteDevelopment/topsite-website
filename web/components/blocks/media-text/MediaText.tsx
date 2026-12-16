@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { PortableText } from "next-sanity";
 import { stegaClean } from "@sanity/client/stega";
-import { Link } from "@/components/ui/link/Link";
+import { TextContent } from "@/components/sanity/text-content/TextContent";
 import { urlFor } from "@/sanity/image";
 import { BlockOf } from "@/components/sanity/page-builder/types";
 
@@ -14,7 +13,7 @@ export interface MediaTextProps {
  * page builder wraps it in a `Section` for the background and waves.
  */
 export function MediaText({ block }: MediaTextProps) {
-  const { image, heading, body, links } = block;
+  const { image } = block;
   // A layout decision, so clean it: in draft mode it may carry stega characters.
   const imageRight = stegaClean(block.imagePosition) === "right";
 
@@ -35,29 +34,7 @@ export function MediaText({ block }: MediaTextProps) {
           />
         </div>
       )}
-      <div className="flex flex-col gap-6">
-        {heading && <h2 className="text-2xl font-semibold md:text-3xl">{heading}</h2>}
-        {body?.length ? (
-          <div className="flex flex-col gap-4 text-sm leading-relaxed opacity-90 md:text-base">
-            <PortableText value={body} />
-          </div>
-        ) : null}
-        {links?.length ? (
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            {links.map((link) =>
-              link.href ? (
-                <Link
-                  key={link._key}
-                  href={link.href}
-                  variant={stegaClean(link.variant) ?? "primary"}
-                >
-                  {link.label}
-                </Link>
-              ) : null,
-            )}
-          </div>
-        ) : null}
-      </div>
+      <TextContent content={block} />
     </div>
   );
 }

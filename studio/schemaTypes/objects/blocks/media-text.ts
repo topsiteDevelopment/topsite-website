@@ -1,8 +1,9 @@
-import { defineArrayMember, defineField } from "sanity";
+import { defineField } from "sanity";
 import { SplitHorizontalIcon } from "@sanity/icons/SplitHorizontal";
 import { defineSectionBlock } from "./define-section-block";
+import { defineTextContentFields } from "../text-content";
 
-/** An image beside a heading, rich text and optional buttons. */
+/** An image beside a heading, rich text and optional buttons (the shared text-content fields). */
 export const mediaText = defineSectionBlock({
   name: "mediaText",
   title: "Image + text",
@@ -27,19 +28,7 @@ export const mediaText = defineSectionBlock({
       initialValue: "left",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "heading",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({ name: "body", type: "blockContent" }),
-    defineField({
-      name: "links",
-      title: "Buttons",
-      type: "array",
-      of: [defineArrayMember({ type: "link" })],
-      validation: (rule) => rule.max(2),
-    }),
+    ...defineTextContentFields(),
   ],
   preview: { title: "heading", media: "image" },
 });
