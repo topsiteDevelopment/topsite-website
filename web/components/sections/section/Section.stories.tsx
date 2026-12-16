@@ -62,3 +62,18 @@ export const Secondary = meta.story({
 export const MutedWithPrimaryText = meta.story({
   args: { background: "muted", foreground: "primary" },
 });
+
+export const WaveOverNavy = meta.story({
+  // A steel blue band right after a navy one: its top wave sits on navy, not the page's white.
+  render: (args) => (
+    <>
+      <Section background="primary" top={false} bottom={false}>
+        {args.children}
+      </Section>
+      <Section {...args} background="secondary" top="left" topBackdrop="primary" bottom="left" />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector("svg.bg-primary")).not.toBeNull();
+  },
+});

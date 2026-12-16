@@ -10,6 +10,7 @@ import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
 import { getDynamicFetchOptions, SanityLive, sanityFetchMetadata } from "@/sanity/live";
 import { SITE_SETTINGS_QUERY } from "@/sanity/queries";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <DisableDraftMode />
           </>
         )}
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -37,7 +37,8 @@ export const sectionSettings = defineType({
     defineField({
       name: "top",
       title: "Top edge",
-      description: "The wave is drawn in this section's colour, above it.",
+      description:
+        "The wave is drawn in this section's colour, over the bottom of the section above.",
       type: "string",
       options: { list: curveOptions, layout: "radio", direction: "horizontal" },
       initialValue: "none",
@@ -46,7 +47,7 @@ export const sectionSettings = defineType({
     defineField({
       name: "bottom",
       title: "Bottom edge",
-      description: "The wave is drawn in this section's colour, below it.",
+      description: "The wave is drawn in this section's colour, over the top of the section below.",
       type: "string",
       options: { list: curveOptions, layout: "radio", direction: "horizontal" },
       initialValue: "none",

@@ -1,6 +1,6 @@
 import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
-import { paragraph, sampleMediaText } from "./fixtures";
+import { paragraph, sampleMediaText, sampleMediaTextList, sampleTextBlock } from "./fixtures";
 import { PageBuilder } from "./PageBuilder";
 
 const meta = preview.meta({
@@ -65,5 +65,29 @@ export const Empty = meta.story({
   args: { sections: null },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("section")).toBeNull();
+  },
+});
+
+export const HowWeRunThenPackages = meta.story({
+  // The service page design: navy rows, then a steel blue band whose top wave runs over the navy.
+  args: {
+    sections: [
+      sampleMediaTextList,
+      {
+        ...sampleTextBlock,
+        _key: "packages",
+        heading: "You can get social advertising on its own or with another Topsite service.",
+        body: null,
+        links: [{ _key: "all", label: "See All Packages", variant: "accent", href: "/packages" }],
+        settings: { background: "secondary", top: "left", bottom: "left" },
+      },
+    ],
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Setup on Your First Month" }),
+    ).toBeVisible();
+    // The steel blue band's top wave is backed with navy.
+    await expect(canvasElement.querySelector("svg.fill-secondary.bg-primary")).not.toBeNull();
   },
 });

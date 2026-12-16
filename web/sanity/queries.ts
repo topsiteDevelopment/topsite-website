@@ -97,9 +97,20 @@ const heroFields = `
 /* ------------------------------------------------------------------ */
 
 // One projection per block type (see studio/schemaTypes/objects/blocks).
+// Also each row of mediaTextList: both render with <MediaText />.
 const mediaTextFields = `
   image { ${imageFields} },
   imagePosition,
+  imageSize,
+  ${textContentFields}
+`;
+
+const mediaTextListFields = `
+  ${headingBodyFields},
+  rows[] { _key, ${mediaTextFields} }
+`;
+
+const textBlockFields = `
   ${textContentFields}
 `;
 
@@ -115,6 +126,14 @@ const iconCardGridFields = `
   footer { ${headingBodyFields} }
 `;
 
+const imageGalleryFields = `
+  ${headingBodyFields},
+  images[] { _key, ${imageFields} },
+  layout,
+  columns,
+  imageShape
+`;
+
 // The `sections` array. Settings are projected once for every block; each
 // block type adds its own fields. New block: add one `_type == ...` line here.
 const sectionsFields = `
@@ -123,7 +142,10 @@ const sectionsFields = `
     _type,
     settings { background, top, bottom },
     _type == "mediaText" => { ${mediaTextFields} },
-    _type == "iconCardGrid" => { ${iconCardGridFields} }
+    _type == "mediaTextList" => { ${mediaTextListFields} },
+    _type == "textBlock" => { ${textBlockFields} },
+    _type == "iconCardGrid" => { ${iconCardGridFields} },
+    _type == "imageGallery" => { ${imageGalleryFields} }
   }
 `;
 
