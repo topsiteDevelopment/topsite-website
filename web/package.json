@@ -17,6 +17,7 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/image-url": "catalog:",
+    "@vercel/speed-insights": "^2.1.1",
     "chrome-devtools-mcp": "^1.16.0",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
