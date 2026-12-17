@@ -11,16 +11,13 @@ export interface SiteFooterProps {
   year: number;
 }
 
-
 function withHref<T extends NavLinkData>(links: T[] | null | undefined): T[] {
   return (links ?? []).filter((link) => link.href);
 }
 
-
 function telHref(phone: string) {
   return `tel:${stegaClean(phone).replace(/[^\d+]/g, "")}`;
 }
-
 
 export function SiteFooter({ settings, menu, year }: SiteFooterProps) {
   const menuHeadingId = useId();

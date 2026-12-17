@@ -27,6 +27,7 @@
     "next-sanity": "catalog:",
     "react": "catalog:",
     "react-aria-components": "^1.23.0",
+    "react-compare-slider": "^4.0.0",
     "react-dom": "catalog:",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.1.0"

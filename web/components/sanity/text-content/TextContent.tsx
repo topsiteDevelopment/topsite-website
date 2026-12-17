@@ -11,7 +11,6 @@ export interface TextContentProps extends Omit<HeadingBodyProps, "children"> {
   links?: TextContentLink[];
 }
 
-
 export function TextContent({ links, ...props }: TextContentProps) {
   const centered = (props.align ?? "left") !== "left";
 
