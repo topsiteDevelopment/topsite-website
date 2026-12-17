@@ -14,14 +14,57 @@ export interface CarouselProps {
   /** `"desktop"` hides the arrows on phones, where people swipe. */
   showArrows?: boolean | "desktop";
   showDots?: boolean;
+  /** A carousel below `breakpoint`; from there up the carousel switches off and the slides wrap into a centred grid. */
   mobileOnly?: boolean;
+  /** Where a `mobileOnly` carousel becomes a grid. Defaults to "md". */
+  breakpoint?: GridBreakpoint;
+  /** Space between slides in the grid: "wide" (32px, the default) or "normal" (16px, the same as the carousel). */
+  gridGap?: "normal" | "wide";
   label?: string;
   className?: string;
   slideClassName?: string;
 }
 
-/** Matches Tailwind's `md`: where a `mobileOnly` carousel becomes a grid. */
-const DESKTOP_QUERY = "(min-width: 768px)";
+export type GridBreakpoint = "md" | "lg";
+
+/**
+ * Per breakpoint: the media query Embla switches off at, and the grid's classes.
+ * Whole class names, written out, so Tailwind finds them.
+ */
+const GRID = {
+  md: {
+    query: "(min-width: 768px)",
+    track: "md:flex-wrap md:justify-center",
+    gap: { normal: "md:gap-y-4", wide: "md:-ml-8 md:gap-y-8" },
+    slideGap: { normal: "", wide: "md:pl-8" },
+    hideControls: "md:hidden",
+  },
+  lg: {
+    query: "(min-width: 1024px)",
+    track: "lg:flex-wrap lg:justify-center",
+    gap: { normal: "lg:gap-y-4", wide: "lg:-ml-8 lg:gap-y-8" },
+    slideGap: { normal: "", wide: "lg:pl-8" },
+    hideControls: "lg:hidden",
+  },
+} as const;
+
+/** Whether a media query matches. False on the server and before hydration (phones first). */
+function useMediaQuery(query: string, enabled: boolean) {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!enabled) return () => {};
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    [query, enabled],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => enabled && window.matchMedia(query).matches,
+    () => false,
+  );
+}
 
 /**
  * One value read from Embla, kept up to date as it scrolls or re-initialises.
@@ -66,15 +109,20 @@ export function Carousel({
   showArrows = false,
   showDots = false,
   mobileOnly = false,
+  breakpoint = "md",
+  gridGap = "wide",
   label = "Carousel",
   className = "",
   slideClassName = "",
 }: CarouselProps) {
   const slides = Children.toArray(children);
   const plugins = autoplay ? [Autoplay(autoplay === true ? {} : autoplay)] : [];
+  const grid = GRID[breakpoint];
   const emblaOptions: EmblaOptionsType | undefined = mobileOnly
-    ? { ...options, breakpoints: { ...options?.breakpoints, [DESKTOP_QUERY]: { active: false } } }
+    ? { ...options, breakpoints: { ...options?.breakpoints, [grid.query]: { active: false } } }
     : options;
+  // As a grid it's just a list of items: no carousel roles or "1 of 5" labels.
+  const isGrid = useMediaQuery(grid.query, mobileOnly);
   const [emblaRef, emblaApi] = useEmblaCarousel(emblaOptions, plugins);
   const { snapCount, selectedIndex, canPrev, canNext } = useCarouselState(emblaApi, slides.length);
 
@@ -94,25 +142,25 @@ export function Carousel({
 
   return (
     <div
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={label}
+      role={isGrid ? undefined : "region"}
+      aria-roledescription={isGrid ? undefined : "carousel"}
+      aria-label={isGrid ? undefined : label}
       className={`relative ${className}`}
     >
       <div className="overflow-hidden" ref={emblaRef}>
         {/* Gaps are padding on each slide, offset by the container's negative margin (Embla's recommended way). */}
         <div
           className={`-ml-4 flex touch-pan-y touch-pinch-zoom ${
-            mobileOnly ? "md:-ml-8 md:flex-wrap md:justify-center md:gap-y-8" : ""
+            mobileOnly ? `${grid.track} ${grid.gap[gridGap]}` : ""
           }`}
         >
           {slides.map((child, index) => (
             <div
               key={index}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${slides.length}`}
-              className={`min-w-0 shrink-0 grow-0 basis-full pl-4 ${mobileOnly ? "md:pl-8" : ""} ${slideClassName}`}
+              role={isGrid ? undefined : "group"}
+              aria-roledescription={isGrid ? undefined : "slide"}
+              aria-label={isGrid ? undefined : `${index + 1} of ${slides.length}`}
+              className={`min-w-0 shrink-0 grow-0 basis-full pl-4 ${mobileOnly ? grid.slideGap[gridGap] : ""} ${slideClassName}`}
             >
               {child}
             </div>
@@ -122,7 +170,7 @@ export function Carousel({
 
       {(showArrows || showDots) && snapCount > 1 && (
         <div
-          className={`mt-6 flex items-center justify-center gap-4 ${mobileOnly ? "md:hidden" : ""}`}
+          className={`mt-6 flex items-center justify-center gap-4 ${mobileOnly ? grid.hideControls : ""}`}
         >
           {showArrows && (
             <ArrowButton
