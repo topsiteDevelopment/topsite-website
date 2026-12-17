@@ -26,6 +26,7 @@ const sanityImage: HeroData["image"] = {
   hotspot: null,
   crop: null,
   alt: "Cocktail shaker on a bar counter",
+  lqip: null,
 };
 
 const meta = preview.meta({

@@ -6,6 +6,8 @@ export interface ServiceCardProps {
   description?: string;
   href: string;
   imageSrc: string;
+  /** A tiny blurred copy (e.g. Sanity's LQIP), shown while the photo loads. */
+  blurDataURL?: string;
   sizes?: string;
   headingLevel?: 2 | 3 | 4;
 }
@@ -21,6 +23,7 @@ export function ServiceCard({
   description,
   href,
   imageSrc,
+  blurDataURL,
   sizes = SERVICE_CARD_SIZES,
   headingLevel = 3,
 }: ServiceCardProps) {
@@ -37,6 +40,8 @@ export function ServiceCard({
         alt=""
         fill
         sizes={sizes}
+        placeholder={blurDataURL ? "blur" : "empty"}
+        blurDataURL={blurDataURL}
         className="object-cover transition-transform duration-300 group-data-hovered/card:scale-105"
       />
       {/* Darkens the bottom so the white text reads on any photo. The fade is on this

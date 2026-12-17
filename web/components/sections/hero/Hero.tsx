@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { StegaBranded } from "@sanity/client/stega";
 import Section from "@/components/sections/section/Section";
 import { Chip } from "@/components/ui/chip/Chip";
 import { SanityTextContent } from "@/components/sanity/text-content/SanityTextContent";
-import { urlFor } from "@/sanity/image";
+import { SanityImage } from "@/components/sanity/image/SanityImage";
 import type { HERO_FRAGMENT_RESULT } from "@/sanity.types";
 
 /** A hero as `heroFields` in sanity/queries.ts projects it, on any page. */
@@ -38,14 +37,12 @@ export default function Hero({ hero, chip }: HeroProps) {
         {image?.asset && (
           // Height comes from the width (aspect-square), so `fill` has a real box to cover.
           <div className="relative aspect-square w-full max-w-120 md:justify-self-end">
-            <Image
-              className="rounded-xl object-cover"
-              // Same shape as the box; Sanity crops around the editor's hotspot.
-              src={urlFor(image).width(1200).height(1200).url()}
-              alt={image.alt ?? ""}
+            <SanityImage
+              image={image}
               fill
               sizes="(min-width: 768px) 480px, 100vw"
               preload
+              className="rounded-xl object-cover"
             />
           </div>
         )}

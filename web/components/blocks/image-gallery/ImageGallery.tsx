@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { stegaClean } from "@sanity/client/stega";
 import { Carousel } from "@/components/sections/carousel/Carousel";
 import { SanityHeadingBody } from "@/components/sanity/text-content/SanityHeadingBody";
 import type { BlockOf } from "@/components/sanity/page-builder/types";
-import { urlFor } from "@/sanity/image";
+import { SanityImage } from "@/components/sanity/image/SanityImage";
 
 export interface ImageGalleryProps {
   block: BlockOf<"imageGallery">;
@@ -14,9 +13,9 @@ type ImageShape = keyof typeof shapes;
 type Columns = keyof typeof columnWidths;
 
 const shapes = {
-  portrait: { aspect: "aspect-2/3", crop: [800, 1200] },
-  square: { aspect: "aspect-square", crop: [1000, 1000] },
-  landscape: { aspect: "aspect-3/2", crop: [1200, 800] },
+  portrait: { aspect: "aspect-2/3" },
+  square: { aspect: "aspect-square" },
+  landscape: { aspect: "aspect-3/2" },
 } as const;
 
 /** Each image's width from `md` up, and the matching `sizes` hint. Phones show 80% (carousel) or 100% (grid). */
@@ -49,16 +48,14 @@ export function ImageGallery({ block }: ImageGalleryProps) {
   const columns = columnWidths[toColumns(Number(stegaClean(block.columns)))];
   const layout = stegaClean(block.layout);
   const images = block.images?.filter((image) => image.asset) ?? [];
-  const [width, height] = shape.crop;
 
   const renderImage = (image: GalleryImage, mobileSize: string) => (
     <div className={`relative overflow-hidden rounded-xl shadow-md ${shape.aspect}`}>
-      <Image
-        className="object-cover"
-        src={urlFor(image).width(width).height(height).url()}
-        alt={image.alt ?? ""}
+      <SanityImage
+        image={image}
         fill
         sizes={`${columns.sizes}, ${mobileSize}`}
+        className="object-cover"
       />
     </div>
   );
