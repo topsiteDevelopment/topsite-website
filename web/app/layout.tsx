@@ -5,7 +5,7 @@ import { LOCALE } from "@/lib/locale";
 import { Providers } from "./providers";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
-import { DisableDraftMode } from "@/components/sanity/DisableDraftMode";
+import { LazyDisableDraftMode } from "@/components/sanity/LazyDisableDraftMode";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
 import { getDynamicFetchOptions, SanityLive, sanityFetchMetadata } from "@/sanity/live";
@@ -47,10 +47,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {isDraftMode && (
           <>
             <VisualEditing />
-            <DisableDraftMode />
+            <LazyDisableDraftMode />
           </>
         )}
-        <SpeedInsights />
+        {/* Its script is served only on Vercel; elsewhere (local, Lighthouse CI)
+            it 404s and logs a console error. Vercel sets VERCEL=1. */}
+        {process.env.VERCEL && <SpeedInsights />}
       </body>
     </html>
   );

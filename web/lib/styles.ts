@@ -18,7 +18,8 @@ export const surfaces = {
     bg: "bg-secondary",
     fill: "fill-secondary",
     text: "text-secondary-foreground",
-    ring: "[--ring:var(--secondary-foreground)]",
+    // Full-opacity body text: white at 90% on steel is 4.0:1, below WCAG AA.
+    ring: "[--ring:var(--secondary-foreground)] [--body-opacity:1]",
   },
   accent: {
     bg: "bg-accent",

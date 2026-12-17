@@ -34,13 +34,17 @@
 
   --muted: var(--color-cream);
 
-  /* Warm highlight: eyebrows and highlight chips. */
+  /* Warm highlight: highlight chips. Too light for text on white (eyebrows use --secondary). */
   --highlight: var(--color-marigold);
   --highlight-foreground: var(--color-navy);
   --border: var(--color-silver);
 
   /* Focus-ring colour. Coloured surfaces override it so the ring stays visible on them. */
   --ring: var(--primary);
+
+  /* Body text is dimmed slightly for hierarchy. Surfaces where that would drop
+     below WCAG AA contrast (steel: 4.0:1 at 90%) set it back to 1. */
+  --body-opacity: 0.9;
 }
 
 /* 3. Expose the semantic tokens to Tailwind as utilities. */
