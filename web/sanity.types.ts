@@ -239,6 +239,35 @@ export type AccessibleImage = {
   alt?: string;
 };
 
+export type Template = {
+  _id: string;
+  _type: "template";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  appliesTo?: "service";
+  isDefault?: boolean;
+  hero?: Hero;
+  sections?: Array<
+    | ({
+        _key: string;
+      } & MediaText)
+    | ({
+        _key: string;
+      } & MediaTextList)
+    | ({
+        _key: string;
+      } & TextBlock)
+    | ({
+        _key: string;
+      } & IconCardGrid)
+    | ({
+        _key: string;
+      } & ImageGallery)
+  >;
+};
+
 export type Menus = {
   _id: string;
   _type: "menus";
@@ -275,6 +304,7 @@ export type SiteSettings = {
   title?: string;
   description?: string;
   logo?: AccessibleImage;
+  lightLogo?: AccessibleImage;
   secondaryLogo?: AccessibleImage;
   favicon?: {
     asset?: SanityImageAssetReference;
@@ -413,6 +443,32 @@ export type SystemRelease = {
   userId?: string;
 };
 
+export type MediaFolderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+  _id: string;
+  _type: "media.folder";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  parent?: MediaFolderReference;
+};
+
+export type MediaTag = {
+  _id: string;
+  _type: "media.tag";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: Slug;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -530,6 +586,7 @@ export type AllSanitySchemaTypes =
   | Hero
   | BlockContent
   | AccessibleImage
+  | Template
   | Menus
   | SiteSettings
   | SanityImageCrop
@@ -540,6 +597,9 @@ export type AllSanitySchemaTypes =
   | Page
   | SanityReleaseMetadata
   | SystemRelease
+  | MediaFolderReference
+  | MediaFolder
+  | MediaTag
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -558,12 +618,13 @@ export type SLUGS_BY_TYPE_QUERY_RESULT = Array<{
 
 // Source: ../web/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  title,  description,  logo {   _type,  asset,  hotspot,  crop,  alt },  secondaryLogo {   _type,  asset,  hotspot,  crop,  alt },  legalName,  contactInfo { name, streetAddress, city, province, postalCode, phone, email },  favicon { asset }}
+// Query: *[_id == "siteSettings"][0]{  title,  description,  logo {   _type,  asset,  hotspot,  crop,  alt },  lightLogo {   _type,  asset,  hotspot,  crop,  alt },  secondaryLogo {   _type,  asset,  hotspot,  crop,  alt },  legalName,  contactInfo { name, streetAddress, city, province, postalCode, phone, email },  favicon { asset }}
 export type SITE_SETTINGS_QUERY_RESULT =
   | {
       title: null;
       description: null;
       logo: null;
+      lightLogo: null;
       secondaryLogo: null;
       legalName: null;
       contactInfo: null;
@@ -573,6 +634,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
       title: string | null;
       description: null;
       logo: null;
+      lightLogo: null;
       secondaryLogo: null;
       legalName: null;
       contactInfo: null;
@@ -582,6 +644,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
       title: string | null;
       description: string | null;
       logo: null;
+      lightLogo: null;
       secondaryLogo: null;
       legalName: null;
       contactInfo: null;
@@ -591,6 +654,13 @@ export type SITE_SETTINGS_QUERY_RESULT =
       title: string | null;
       description: string | null;
       logo: {
+        _type: "accessibleImage";
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string | null;
+      } | null;
+      lightLogo: {
         _type: "accessibleImage";
         asset: SanityImageAssetReference | null;
         hotspot: SanityImageHotspot | null;
@@ -734,6 +804,73 @@ export type HOME_PAGE_QUERY_RESULT =
           alt: null;
         } | null;
         noIndex: boolean | false;
+      };
+    }
+  | {
+      title: string | null;
+      hero: {
+        eyebrow: string | null;
+        heading: string | null;
+        body: Array<
+          | {
+              _key: string;
+              _type: "accessibleImage";
+              asset: SanityImageAssetReference | null;
+              media?: unknown;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+            }
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+              listItem?: "bullet" | "number";
+              markDefs: Array<{
+                linkType?: "external" | "internal";
+                internalLink?: HomePageReference | PageReference | ServiceReference;
+                url?: string;
+                _type: "link";
+                _key: string;
+                href: string | "/" | null;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+        > | null;
+        align: "center" | "centerHeading" | "left" | null;
+        links: Array<{
+          _key: string;
+          label: string | null;
+          variant: "accent" | "primary" | "secondary" | null;
+          href: string | "/" | null;
+        }> | null;
+        image: {
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+        } | null;
+      } | null;
+      intro: null;
+      featuredServices: null;
+      seo: {
+        title: string | null;
+        description: null;
+        image: {
+          _type: "accessibleImage";
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: string | null;
+        } | null;
+        noIndex: false;
       };
     }
   | {
@@ -1899,7 +2036,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == $type && defined(slug.current)]{ "slug": slug.current }\n': SLUGS_BY_TYPE_QUERY_RESULT;
-    '*[_id == "siteSettings"][0]{\n  title,\n  description,\n  logo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  secondaryLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  legalName,\n  contactInfo { name, streetAddress, city, province, postalCode, phone, email },\n  favicon { asset }\n}': SITE_SETTINGS_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  title,\n  description,\n  logo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  lightLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  secondaryLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  legalName,\n  contactInfo { name, streetAddress, city, province, postalCode, phone, email },\n  favicon { asset }\n}': SITE_SETTINGS_QUERY_RESULT;
     '*[_id == "menus"][0]{\n  header {\n    items[] {\n      _key,\n      _type,\n      label,\n      _type == "navLink" => { \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n },\n      _type == "navGroup" => { links[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n } }\n    },\n    cta { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n  },\n  footer {\n    menu { label, links[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n } },\n    subMenu[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n  }\n}': MENUS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n    title,\n    hero {\n      \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n\n    },\n    intro[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n    "featuredServices": featuredServices[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": seo.description,\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }\n': HOME_PAGE_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": seo.description,\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': PAGE_QUERY_RESULT;

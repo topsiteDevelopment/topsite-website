@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { StegaBranded } from "@sanity/client/stega";
 import Section from "@/components/sections/section/Section";
 import { Chip } from "@/components/ui/chip/Chip";
-import { TextContent } from "@/components/sanity/text-content/TextContent";
+import { SanityTextContent } from "@/components/sanity/text-content/SanityTextContent";
 import { urlFor } from "@/sanity/image";
 import type { HERO_FRAGMENT_RESULT } from "@/sanity.types";
 
@@ -23,7 +23,7 @@ export default function Hero({ hero, chip }: HeroProps) {
     <Section top={false} bottom={false} background="background">
       {/* Two equal columns on desktop; the text is centred vertically against the image. */}
       <div className="grid items-center gap-16 md:grid-cols-2 md:gap-16">
-        <TextContent
+        <SanityTextContent
           content={hero}
           headingLevel={1}
           eyebrow={hero.eyebrow}

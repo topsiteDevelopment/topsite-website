@@ -10,7 +10,10 @@ import {
   sanityFetchMetadata,
   type DynamicFetchOptions,
 } from "@/sanity/live";
-import { HOME_PAGE_QUERY } from "@/sanity/queries";
+import { HOME_PAGE_QUERY, SERVICES_QUERY } from "@/sanity/queries";
+import HomeHero from "@/components/sections/hero/homeHero/HomeHero";
+import Section from "@/components/sections/section/Section";
+import { HeadingBody } from "@/components/sanity/text-content/HeadingBody";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { perspective } = await getDynamicFetchOptions();
@@ -24,6 +27,7 @@ export default function Home() {
 
 async function HomeContent(options: DynamicFetchOptions) {
   const { data } = await cachedSanity({ query: HOME_PAGE_QUERY, ...options });
+  const services = ["SEO", "Websites", "Google Ads", "Social Advertising", "Email Marketing"];
   if (!data) {
     return <main className="p-8">Create the Home page document in Studio.</main>;
   }
@@ -32,20 +36,19 @@ async function HomeContent(options: DynamicFetchOptions) {
 
   return (
     <main>
-      {/* Falls back to the document title until the hero is filled in. */}
-      <Hero hero={toHeroProps(hero, data.title)} />
-
-      {intro?.length ? <RichText value={intro} className="mx-auto max-w-3xl p-8" /> : null}
-
-      {featuredServices?.length ? (
-        <div className="mx-auto grid max-w-5xl gap-6 p-8 md:grid-cols-3">
-          {featuredServices.map((service) => (
-            <div key={service._id} className="rounded-xl border p-6">
-              <h2 className="text-xl font-semibold">{service.title}</h2>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <HomeHero services={services} />
+      <Section top={false} bottom={"right"}>
+        <HeadingBody
+          heading="Marketing Services"
+          align="center"
+          body={
+            <p>
+              We’re a small agency working in the heart of downtown Guelph, helping businesses
+              across Ontario get noticed with digital marketing.
+            </p>
+          }
+        />
+      </Section>
     </main>
   );
 }

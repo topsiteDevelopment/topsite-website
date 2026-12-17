@@ -37,7 +37,8 @@ export function MobileMenu({ children }: MobileMenuProps) {
         aria-label="Main"
         hidden={!open}
         onClickCapture={closeOnLinkClick(() => setOpen(false))}
-        className="absolute inset-x-0 top-full border-b border-border bg-background px-6 pb-6 shadow-lg md:hidden"
+        // Its own text and ring colours: the header above may be the white-on-photo version.
+        className="absolute inset-x-0 top-full border-b border-border bg-background px-6 pb-6 text-foreground shadow-lg [--ring:var(--primary)] md:hidden"
       >
         {children}
       </nav>

@@ -1,25 +1,24 @@
 import type { ReactNode } from "react";
-import { stegaClean, type StegaBranded } from "@sanity/client/stega";
-import { RichText } from "@/components/sanity/rich-text/RichText";
-import type { HEADING_BODY_FRAGMENT_RESULT } from "@/sanity.types";
+import { twMerge } from "tailwind-merge";
 
-// What `headingBodyFields` in sanity/queries.ts returns. Any block with the
-// shared fields (hero, mediaText, ...) has these, so it can be passed whole.
-type HeadingBodyFields = NonNullable<HEADING_BODY_FRAGMENT_RESULT>;
-
-/** Plain (stories) or stega-branded (fetched in draft mode). */
-export type HeadingBodyData = HeadingBodyFields | StegaBranded<HeadingBodyFields>;
+export type TextAlign = "left" | "center" | "centerHeading";
 
 export interface HeadingBodyProps {
-  /** The heading, rich text and alignment, straight from the query. */
-  content: HeadingBodyData;
-  /** 1 for the page's hero (one per page), 2 for sections. Also sets the type scale. */
+  heading?: ReactNode;
+  /** Added to the heading, overriding its default size and weight where they clash. */
+  headingClassName?: string;
+  /** A string becomes one paragraph; pass JSX (e.g. several <p>, or <RichText>) for more. */
+  body?: ReactNode;
+  align?: TextAlign;
   headingLevel?: 1 | 2;
-  /** Short line above the heading. Only the hero has one in Studio. */
-  eyebrow?: string | null;
+  eyebrow?: ReactNode;
+  /** Added to the eyebrow, overriding its default size, weight and colour where they clash. */
+  eyebrowClassName?: string;
   /** Rendered first, aligned with the text, e.g. the hero's chip. */
   before?: ReactNode;
-  /** Rendered after the body, aligned with the text, e.g. buttons (see `TextContent`). */
+  /** Rendered between the heading and the body. */
+  afterHeading?: ReactNode;
+  /** Rendered after the body, aligned with the text, e.g. buttons. */
   children?: ReactNode;
 }
 
@@ -36,28 +35,24 @@ const levels = {
   },
 } as const;
 
-export type TextAlign = "left" | "center" | "centerHeading";
-
-export function textAlign(align: string | null | undefined): TextAlign {
-  const value = stegaClean(align);
-  return value === "center" || value === "centerHeading" ? value : "left";
-}
-
 /**
- * A text column: optional eyebrow, a heading and rich text, left-aligned,
- * centred, or with the heading centred over left-aligned text (for lists),
- * as the editor chose. Sets no colour, so it reads on any Section
- * background. For buttons too, use `TextContent`.
+ * A text column: optional eyebrow, a heading and body text, left-aligned,
+ * centred, or with the heading centred over left-aligned text (for lists).
+ * Takes plain props; for Sanity content use `SanityHeadingBody`. Sets no
+ * colour, so it reads on any Section background. For buttons too, use `TextContent`.
  */
 export function HeadingBody({
-  content,
+  heading,
+  headingClassName,
+  body,
+  align = "left",
   headingLevel = 2,
   eyebrow,
+  eyebrowClassName,
   before,
+  afterHeading,
   children,
 }: HeadingBodyProps) {
-  const { heading, body } = content;
-  const align = textAlign(content.align);
   const level = levels[headingLevel];
   const Heading = headingLevel === 1 ? "h1" : "h2";
 
@@ -68,18 +63,25 @@ export function HeadingBody({
       {before}
       {(eyebrow || heading) && (
         <div className="flex flex-col gap-4">
-          {eyebrow && <p className="text-sm font-semibold text-secondary">{eyebrow}</p>}
-          {heading && <Heading className={level.heading}>{heading}</Heading>}
+          {eyebrow && (
+            <p className={twMerge("text-sm font-semibold text-secondary", eyebrowClassName)}>
+              {eyebrow}
+            </p>
+          )}
+          {heading && (
+            <Heading className={twMerge(level.heading, headingClassName)}>{heading}</Heading>
+          )}
         </div>
       )}
-      {body?.length ? (
-        <RichText
-          value={body}
-          centered={align === "center"}
-          // Centre heading, left text: the parent's items-center centres this
-          // block as a whole (it shrinks to fit); text-left starts its lines on the left.
-          className={`${level.body} ${align === "centerHeading" ? "text-left" : ""}`}
-        />
+      {afterHeading}
+      {body ? (
+        // Centre heading, left text: the parent's items-center centres this
+        // block as a whole (it shrinks to fit); text-left starts its lines on the left.
+        <div
+          className={`flex flex-col gap-4 ${level.body} ${align === "centerHeading" ? "text-left" : ""}`}
+        >
+          {typeof body === "string" ? <p>{body}</p> : body}
+        </div>
       ) : null}
       {children}
     </div>

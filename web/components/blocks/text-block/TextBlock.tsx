@@ -1,4 +1,4 @@
-import { TextContent } from "@/components/sanity/text-content/TextContent";
+import { SanityTextContent } from "@/components/sanity/text-content/SanityTextContent";
 import type { BlockOf } from "@/components/sanity/page-builder/types";
 
 export interface TextBlockProps {
@@ -13,7 +13,7 @@ export function TextBlock({ block }: TextBlockProps) {
   return (
     // Narrower than the page, so lines stay readable without an image beside them.
     <div className="mx-auto w-full max-w-4xl">
-      <TextContent content={block} />
+      <SanityTextContent content={block} />
     </div>
   );
 }

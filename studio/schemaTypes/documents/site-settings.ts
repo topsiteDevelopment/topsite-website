@@ -37,6 +37,13 @@ export const siteSettings = defineType({
       description: "Shown in the header. Set the alternative text to the site name.",
     }),
     defineField({
+      name: "lightLogo",
+      title: "White logo",
+      type: "accessibleImage",
+      description:
+        "A white version for dark backgrounds: shown in the header while it sits over the home page photo. Leave empty to use the site logo. Set the alternative text to the site name.",
+    }),
+    defineField({
       name: "secondaryLogo",
       title: "Secondary logo",
       type: "accessibleImage",

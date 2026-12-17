@@ -3,6 +3,7 @@ import { menus } from "./documents/menus";
 import { page } from "./documents/page";
 import { service } from "./documents/service";
 import { siteSettings } from "./documents/site-settings";
+import { template } from "./documents/template";
 import { accessibleImage } from "./objects/accessible-image";
 import { blockContent } from "./objects/block-content";
 import { hero } from "./objects/hero";
@@ -19,6 +20,7 @@ export const schemaTypes = [
   service,
   siteSettings,
   menus,
+  template,
   // Objects
   accessibleImage,
   blockContent,

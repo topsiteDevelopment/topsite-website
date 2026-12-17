@@ -43,9 +43,13 @@ pnpm dev:web          # Next.js on localhost:3000 and Storybook on localhost:600
 - **Text inherits its colour** from the `Section` it sits on, so the same block reads on navy and
   on white. Stories show both.
 - **Heading and text?** Use the shared text column instead of writing your own:
-  [HeadingBody](?path=/docs/sanity-text-content-headingbody--docs) for a heading and rich text,
-  or [TextContent](?path=/docs/sanity-text-content-textcontent--docs) for the same with up to two
-  buttons. Both support left or centred alignment.
+  [HeadingBody](?path=/docs/sanity-text-content-headingbody--docs) for a heading and body text,
+  or [TextContent](?path=/docs/sanity-text-content-textcontent--docs) for the same with buttons.
+  Both take plain props (handy for building a section statically first) and support left or
+  centred alignment. For Sanity content, use the wrappers
+  [SanityHeadingBody](?path=/docs/sanity-text-content-sanityheadingbody--docs) and
+  [SanityTextContent](?path=/docs/sanity-text-content-sanitytextcontent--docs): pass the
+  query result as `content` and they map it onto the plain props.
 - **`stegaClean()` any string the code decides with** (a layout, an alignment, a button
   variant). In Sanity's Presentation tool those strings carry hidden characters for
   click-to-edit and wouldn't match otherwise.

@@ -1,7 +1,7 @@
 import { stegaClean } from "@sanity/client/stega";
 import { CardGrid } from "@/components/cards/card-grid/CardGrid";
 import { ICON_CARD_ROWS, IconCard } from "@/components/cards/icon-card/IconCard";
-import { HeadingBody } from "@/components/sanity/text-content/HeadingBody";
+import { SanityHeadingBody } from "@/components/sanity/text-content/SanityHeadingBody";
 import type { BlockOf } from "@/components/sanity/page-builder/types";
 import { urlFor } from "@/sanity/image";
 
@@ -19,7 +19,7 @@ export function IconCardGrid({ block }: IconCardGridProps) {
 
   return (
     <div className="flex flex-col gap-10 md:gap-14">
-      <HeadingBody content={block} />
+      <SanityHeadingBody content={block} />
       {block.cards?.length ? (
         <CardGrid columns={columns} rowsPerCard={ICON_CARD_ROWS}>
           {block.cards.map((card) => (
@@ -32,7 +32,7 @@ export function IconCardGrid({ block }: IconCardGridProps) {
           ))}
         </CardGrid>
       ) : null}
-      {block.footer?.heading && <HeadingBody content={block.footer} />}
+      {block.footer?.heading && <SanityHeadingBody content={block.footer} />}
     </div>
   );
 }

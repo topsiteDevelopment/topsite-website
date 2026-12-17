@@ -1,44 +1,33 @@
-import { stegaClean, type StegaBranded } from "@sanity/client/stega";
-import { Link } from "@/components/ui/link/Link";
-import type { TEXT_CONTENT_FRAGMENT_RESULT } from "@/sanity.types";
-import { HeadingBody, textAlign, type HeadingBodyProps } from "./HeadingBody";
+import { Link, type LinkProps } from "@/components/ui/link/Link";
+import { HeadingBody, type HeadingBodyProps } from "./HeadingBody";
 
-// What `textContentFields` in sanity/queries.ts returns: heading-body plus buttons.
-type TextContentFields = NonNullable<TEXT_CONTENT_FRAGMENT_RESULT>;
-
-/** Plain (stories) or stega-branded (fetched in draft mode). */
-export type TextContentData = TextContentFields | StegaBranded<TextContentFields>;
-
-export interface TextContentProps extends Omit<HeadingBodyProps, "content" | "children"> {
-  /** The heading, rich text, buttons and alignment, straight from the query. */
-  content: TextContentData;
+export interface TextContentLink {
+  label: string;
+  href: string;
+  variant?: LinkProps["variant"];
 }
 
-/**
- * `HeadingBody` plus up to two buttons, aligned with the text. Shared by `Hero`
- * and page-builder blocks such as `MediaText`.
- */
-export function TextContent({ content, ...props }: TextContentProps) {
-  const { links } = content;
-  // Buttons centre under a centred heading, also when the text stays left.
-  const centered = textAlign(content.align) !== "left";
+export interface TextContentProps extends Omit<HeadingBodyProps, "children"> {
+  links?: TextContentLink[];
+}
+
+
+export function TextContent({ links, ...props }: TextContentProps) {
+  const centered = (props.align ?? "left") !== "left";
 
   return (
-    <HeadingBody content={content} {...props}>
+    <HeadingBody {...props}>
       {links?.length ? (
         <div className={`flex flex-wrap gap-x-8 gap-y-3 ${centered ? "justify-center" : ""}`}>
-          {links.map((link) =>
-            // A button with no destination yet (unfinished in Studio) is skipped.
-            link.href ? (
-              <Link
-                key={link._key}
-                href={link.href}
-                variant={stegaClean(link.variant) ?? "primary"}
-              >
-                {link.label}
-              </Link>
-            ) : null,
-          )}
+          {links.map((link) => (
+            <Link
+              key={`${link.href}-${link.label}`}
+              href={link.href}
+              variant={link.variant ?? "primary"}
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       ) : null}
     </HeadingBody>

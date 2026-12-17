@@ -18,12 +18,12 @@ export const HERO_FRAGMENT = defineQuery(`*[defined(hero)][0].hero {
     ${heroFields}
   }`);
 
-/** HEADING_BODY_FRAGMENT_RESULT: heading, rich text and alignment. Rendered by <HeadingBody>. */
+/** HEADING_BODY_FRAGMENT_RESULT: heading, rich text and alignment. Rendered by <SanityHeadingBody>. */
 export const HEADING_BODY_FRAGMENT = defineQuery(`*[defined(hero)][0].hero {
     ${headingBodyFields}
   }`);
 
-/** TEXT_CONTENT_FRAGMENT_RESULT: the same plus buttons. Rendered by <TextContent>. */
+/** TEXT_CONTENT_FRAGMENT_RESULT: the same plus buttons. Rendered by <SanityTextContent>. */
 export const TEXT_CONTENT_FRAGMENT = defineQuery(`*[defined(hero)][0].hero {
     ${textContentFields}
   }`);
