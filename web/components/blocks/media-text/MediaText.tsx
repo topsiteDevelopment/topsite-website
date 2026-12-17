@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { stegaClean } from "@sanity/client/stega";
-import { TextContent } from "@/components/sanity/text-content/TextContent";
+import { SanityTextContent } from "@/components/sanity/text-content/SanityTextContent";
 import { urlFor } from "@/sanity/image";
 import type { BlockOf } from "@/components/sanity/page-builder/types";
 
@@ -61,7 +61,7 @@ export function MediaText({ block }: MediaTextProps) {
           />
         </div>
       )}
-      <TextContent content={block} />
+      <SanityTextContent content={block} />
     </div>
   );
 }

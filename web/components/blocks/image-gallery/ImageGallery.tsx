@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { stegaClean } from "@sanity/client/stega";
 import { Carousel } from "@/components/sections/carousel/Carousel";
-import { HeadingBody } from "@/components/sanity/text-content/HeadingBody";
+import { SanityHeadingBody } from "@/components/sanity/text-content/SanityHeadingBody";
 import type { BlockOf } from "@/components/sanity/page-builder/types";
 import { urlFor } from "@/sanity/image";
 
@@ -65,7 +65,7 @@ export function ImageGallery({ block }: ImageGalleryProps) {
 
   return (
     <div className="flex flex-col gap-10 md:gap-14">
-      {block.heading && <HeadingBody content={block} />}
+      {block.heading && <SanityHeadingBody content={block} />}
       {images.length ? (
         layout !== "grid" ? (
           <Carousel

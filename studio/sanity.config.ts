@@ -5,6 +5,7 @@ import { presentationTool } from "sanity/presentation";
 import { resolve } from "./presentation/resolve";
 import { schemaTypes } from "./schemaTypes";
 import { structure } from "./structure";
+import { media } from "sanity-plugin-media";
 
 const homePageSingleton = defineSingleton({
   documentId: "homePage",
@@ -30,6 +31,7 @@ export default defineConfig({
 
   plugins: [
     structureTool({ structure }),
+    media(),
     presentationTool({
       resolve,
       previewUrl: {

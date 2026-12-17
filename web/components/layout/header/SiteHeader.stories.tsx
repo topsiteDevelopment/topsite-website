@@ -118,3 +118,28 @@ export const DropdownClosesOnLink = meta.story({
     );
   },
 });
+
+// On an overlay page at the top: glassy, white text, over the hero photo.
+export const OverlayOnPhoto = meta.story({
+  args: { overlayPaths: ["/"] },
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/" } } },
+  decorators: [
+    (Story) => (
+      <div className="min-h-48 bg-linear-to-r from-navy to-steel">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("banner")).toHaveAttribute("data-overlay");
+  },
+});
+
+// The same page on another path: solid white, as before.
+export const NotAnOverlayPage = meta.story({
+  args: { overlayPaths: ["/"] },
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/about" } } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("banner")).not.toHaveAttribute("data-overlay");
+  },
+});

@@ -60,14 +60,14 @@ const serviceCardFields = `
 `;
 
 // Shared text fields (see studio/schemaTypes/objects/text-content.ts).
-// Heading, rich text and alignment: rendered by <HeadingBody />.
+// Heading, rich text and alignment: rendered by <SanityHeadingBody />.
 export const headingBodyFields = `
   heading,
   body[] { ${blockContentFields} },
   align
 `;
 
-// The same plus buttons: rendered by <TextContent />.
+// The same plus buttons: rendered by <SanityTextContent />.
 export const textContentFields = `
   ${headingBodyFields},
   links[] { ${linkFields} }
@@ -153,6 +153,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
   title,
   description,
   logo { ${imageFields} },
+  lightLogo { ${imageFields} },
   secondaryLogo { ${imageFields} },
   legalName,
   contactInfo { name, streetAddress, city, province, postalCode, phone, email },

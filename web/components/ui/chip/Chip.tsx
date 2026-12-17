@@ -2,7 +2,6 @@ import type { HTMLAttributes } from "react";
 import { chipStyles, type ChipVariant } from "@/lib/styles";
 
 export type ChipProps = HTMLAttributes<HTMLSpanElement> & {
-  /** Colour treatment. Defaults to "outline". */
   variant?: ChipVariant;
 };
 

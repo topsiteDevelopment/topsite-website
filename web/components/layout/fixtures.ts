@@ -6,6 +6,7 @@ export const settingsFixture: SettingsQuery = {
   title: "Topsite",
   description: "Social advertising for local businesses.",
   logo: null,
+  lightLogo: null,
   secondaryLogo: null,
   legalName: "Topsite Development",
   contactInfo: {
