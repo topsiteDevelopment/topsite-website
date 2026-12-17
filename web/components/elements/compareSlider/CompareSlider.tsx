@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useSyncExternalStore, type CSSProperties } from "react";
 import {
   ReactCompareSlider,
   ReactCompareSliderDetailedProps,
@@ -42,6 +44,21 @@ function Handle() {
   );
 }
 
+// True in the browser, false while server rendering (and during hydration).
+const noSubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
+}
+
+/**
+ * Rendered only in the browser: react-compare-slider writes different inline
+ * styles on the server than on the client, which breaks hydration. Until then
+ * the same 2:1 box shows the "before" image, so nothing shifts.
+ */
 export default function CompareSlider({
   image1,
   image2,
@@ -55,8 +72,25 @@ export default function CompareSlider({
   image2Style,
   ...props
 }: CompareSliderProps) {
+  const isClient = useIsClient();
+  const frame = `relative aspect-2/1 w-full overflow-hidden rounded-xl bg-mist ${className}`;
+
+  if (!isClient) {
+    return (
+      <div className={frame}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- same plain <img> the slider uses */}
+        <img
+          src={image1}
+          alt={alt1}
+          className="h-full w-full"
+          style={{ objectFit: fit, ...image1Style }}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className={`relative aspect-2/1 w-full overflow-hidden rounded-xl bg-mist ${className}`}>
+    <div className={frame}>
       <ReactCompareSlider
         {...props}
         className="h-full w-full"

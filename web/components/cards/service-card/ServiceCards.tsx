@@ -6,7 +6,6 @@ const MAX_PER_ROW = 5;
 
 export interface ServiceCardsProps {
   services: ServiceCardProps[];
-  /** The carousel's accessible name. */
   label?: string;
 }
 
@@ -26,7 +25,6 @@ export function ServiceCards({ services, label = "Services" }: ServiceCardsProps
       gridGap="normal"
       showDots
       showArrows={fitsInRow ? false : "desktop"}
-      // Phones show the edge of the next card, so it's clear you can swipe.
       slideClassName="basis-[75%] sm:basis-[45%] md:basis-1/3 lg:basis-1/5"
     >
       {services.map((service) => (

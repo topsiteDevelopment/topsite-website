@@ -1,5 +1,6 @@
 import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
+import { TextContent } from "@/components/sanity/text-content/TextContent";
 import { CtaBanner } from "./CtaBanner";
 
 const meta = preview.meta({
@@ -7,9 +8,14 @@ const meta = preview.meta({
   tags: ["autodocs"],
   parameters: { layout: "fullscreen" },
   args: {
-    heading: "Ready to Get Started?",
-    body: "Fill out the form with the details we need and we'll book a short call, confirm your package and send a clear quote.",
-    links: [{ label: "Contact for Pricing", href: "/contact", variant: "accent" }],
+    children: (
+      <TextContent
+        align="center"
+        heading="Ready to Get Started?"
+        body="Fill out the form with the details we need and we'll book a short call, confirm your package and send a clear quote."
+        links={[{ label: "Contact for Pricing", href: "/contact", variant: "accent" }]}
+      />
+    ),
   },
 });
 

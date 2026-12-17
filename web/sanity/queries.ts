@@ -52,10 +52,12 @@ const seoFields = `
   }
 `;
 
+// A service as a card: title, link, one-line summary and its hero image.
 const serviceCardFields = `
   _id,
   title,
   "slug": slug.current,
+  summary,
   "image": hero.image { ${imageFields} }
 `;
 
@@ -195,13 +197,24 @@ export const MENUS_QUERY = defineQuery(`*[_id == "menus"][0]{
 /* Home page                                                          */
 /* ------------------------------------------------------------------ */
 
-export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
+// One section per field, in page order (see studio/schemaTypes/documents/home-page.ts).
+export const HOME_PAGE_QUERY = defineQuery(`*[_type == "homePage" && _id == "homePage"][0]{
     title,
-    hero {
-      ${heroFields}
+    hero { ${heroFields} },
+    services {
+      ${headingBodyFields},
+      "featured": featured[]->{ ${serviceCardFields} }
     },
-    intro[] { ${blockContentFields} },
-    "featuredServices": featuredServices[]->{ ${serviceCardFields} },
+    process {
+      ${headingBodyFields},
+      steps[] { _key, title, description, icon { ${imageFields} } }
+    },
+    caseStudy {
+      ${headingBodyFields},
+      before { image { ${imageFields} }, caption },
+      after { image { ${imageFields} }, caption }
+    },
+    cta { ${textContentFields} },
     ${seoFields}
   }
 `);
