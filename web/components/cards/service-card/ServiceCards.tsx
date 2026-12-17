@@ -1,6 +1,5 @@
 import { Carousel } from "@/components/sections/carousel/Carousel";
 import { ServiceCard, type ServiceCardProps } from "./ServiceCard";
-import Section from "@/components/sections/section/Section";
 
 /** Cards that fit in one row on wide screens (lg and up). */
 const MAX_PER_ROW = 5;

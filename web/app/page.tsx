@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Hero from "@/components/sections/hero/Hero";
-import { toHeroProps } from "@/components/sections/hero/toHeroProps";
-import { RichText } from "@/components/sanity/rich-text/RichText";
 import { buildMetadata } from "@/sanity/metadata";
 import { renderWithDraftMode } from "@/sanity/draft";
 import {
@@ -10,7 +7,7 @@ import {
   sanityFetchMetadata,
   type DynamicFetchOptions,
 } from "@/sanity/live";
-import { HOME_PAGE_QUERY, SERVICES_QUERY } from "@/sanity/queries";
+import { HOME_PAGE_QUERY } from "@/sanity/queries";
 import HomeHero from "@/components/sections/hero/homeHero/HomeHero";
 import Section from "@/components/sections/section/Section";
 import { HeadingBody } from "@/components/sanity/text-content/HeadingBody";
@@ -44,8 +41,6 @@ async function HomeContent(options: DynamicFetchOptions) {
   if (!data) {
     return <main className="p-8">Create the Home page document in Studio.</main>;
   }
-
-  const { hero, intro, featuredServices } = data;
 
   return (
     <main>
