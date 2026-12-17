@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState, type MouseEvent, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button/Button";
+import { closeOnLinkClick } from "./closeOnLinkClick";
 
 export interface MobileMenuProps {
   /** The panel's contents, rendered on the server. */
@@ -16,13 +17,6 @@ export interface MobileMenuProps {
 export function MobileMenu({ children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
-
-  // Children are server-rendered, so they can't take an onPress; listen for a
-  // click on any link inside instead. Capture phase, because React Aria's Link
-  // stops the click from bubbling.
-  const closeOnLinkClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest("a")) setOpen(false);
-  };
 
   return (
     <>
@@ -42,7 +36,7 @@ export function MobileMenu({ children }: MobileMenuProps) {
         id={panelId}
         aria-label="Main"
         hidden={!open}
-        onClickCapture={closeOnLinkClick}
+        onClickCapture={closeOnLinkClick(() => setOpen(false))}
         className="absolute inset-x-0 top-full border-b border-border bg-background px-6 pb-6 shadow-lg md:hidden"
       >
         {children}

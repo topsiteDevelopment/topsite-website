@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineSectionsField } from "../objects/blocks";
 
@@ -33,23 +33,3 @@ export const service = defineType({
     select: { title: "title", subtitle: "slug.current", media: "hero.image" },
   },
 });
-
-/*
- * defineField({
-      name: "summary",
-      type: "text",
-      rows: 3,
-      description: "Short description shown on cards and listings.",
-      group: "content",
-      validation: (rule) => rule.max(200).warning("Keep it under 200 characters"),
-    }),
-    defineField({ name: "body", type: "blockContent", group: "content" }),
-    defineField({
-      name: "links",
-      description: "Buttons shown at the end of the page.",
-      type: "array",
-      group: "content",
-      of: [defineArrayMember({ type: "link" })],
-      validation: (rule) => rule.max(2),
-    }),
- */

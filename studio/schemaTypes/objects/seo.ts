@@ -19,7 +19,7 @@ export const seo = defineType({
       name: "description",
       type: "text",
       description:
-        "Leave empty to use the page's summary (or excerpt / hero subtitle). Fill in only to override it.",
+        "Shown in search results and social shares. Write one for each page; there's no fallback, so leave it empty only if you want search engines to pick their own snippet.",
       rows: 3,
       validation: (rule) => rule.max(160).warning("Keep it under 160 characters"),
     }),
@@ -27,7 +27,7 @@ export const seo = defineType({
       name: "image",
       title: "Social share image",
       type: "image",
-      description: "Leave empty to use the page's main image. Best at 1200 × 630.",
+      description: "Leave empty to use the hero image. Best at 1200 × 630.",
     }),
     defineField({
       name: "noIndex",

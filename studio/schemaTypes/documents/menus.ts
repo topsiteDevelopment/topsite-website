@@ -24,7 +24,8 @@ export const menus = defineType({
           description: "A group becomes a dropdown.",
           type: "array",
           of: [defineArrayMember({ type: "navLink" }), defineArrayMember({ type: "navGroup" })],
-          validation: (rule) => rule.max(7).warning("More than 7 items gets crowded on smaller screens."),
+          validation: (rule) =>
+            rule.max(7).warning("More than 7 items gets crowded on smaller screens."),
         }),
         defineField({
           name: "cta",
@@ -41,18 +42,19 @@ export const menus = defineType({
       options: { collapsible: false },
       fields: [
         defineField({
-          name: "columns",
-          description: "Each group is a column with a heading.",
-          type: "array",
-          of: [defineArrayMember({ type: "navGroup" })],
-          validation: (rule) => rule.max(4),
+          name: "menu",
+          title: "Footer menu",
+          description:
+            "A heading and its links, beside the contact info, e.g. “Marketing Services”.",
+          type: "navGroup",
         }),
         defineField({
-          name: "legal",
-          title: "Bottom links",
-          description: "Small links next to the copyright line, e.g. Privacy policy.",
+          name: "subMenu",
+          title: "Footer sub menu",
+          description: "Small links above the copyright line, e.g. Privacy Policy and Support.",
           type: "array",
           of: [defineArrayMember({ type: "navLink" })],
+          validation: (rule) => rule.max(4),
         }),
       ],
     }),

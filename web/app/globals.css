@@ -7,6 +7,8 @@
 @theme {
   --color-navy: #1d3557;
   --color-steel: #477c9e;
+  --color-steel-dark: #3e6d8c; /* steel for text on light tints: 4.95:1 on mist, where steel is 4.0:1 */
+  --color-mist: #eef2f5; /* pale blue-grey: the footer */
   --color-powder: #a8dadc;
   --color-crimson: #e32634; /* darkened from #e63a47 so white text passes WCAG AA (4.57:1) */
   --color-cream: #f2f8ee;
@@ -77,7 +79,7 @@
   }
 }
 
-h2{
+h2 {
   font-family: var(--font-poppins);
   font-weight: bold;
   font-size: 1.75rem; /* Adjust as needed */

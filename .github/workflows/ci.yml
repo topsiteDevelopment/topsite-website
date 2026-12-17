@@ -2,10 +2,40 @@ name: "CI"
 
 on: push
 
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    name: Run Jest
+  checks:
+    name: Format, lint, typecheck
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    env:
+      # Components build Sanity image URLs, which need the project and dataset.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -19,6 +49,12 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Run Jest
         run: pnpm --filter web test --ci
+      # Story tests run in a real browser through Vitest + Playwright.
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Storybook tests
+        run: pnpm --filter web test:stories
 
   chromatic:
     name: Run Chromatic

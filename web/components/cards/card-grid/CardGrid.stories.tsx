@@ -1,7 +1,11 @@
 import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
 import Section from "@/components/sections/section/Section";
-import { ICON_CARD_ROWS, IconCard, type IconCardProps } from "@/components/cards/icon-card/IconCard";
+import {
+  ICON_CARD_ROWS,
+  IconCard,
+  type IconCardProps,
+} from "@/components/cards/icon-card/IconCard";
 import { CardGrid } from "./CardGrid";
 
 const sampleCards: IconCardProps[] = [

@@ -212,6 +212,15 @@ importers:
         specifier: ^2.11.14
         version: 2.11.14
 
+  packages/routes:
+    devDependencies:
+      '@topsite/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   packages/tsconfig: {}
 
   studio:
@@ -222,6 +231,9 @@ importers:
       '@sanity/vision':
         specifier: ^7.1.0
         version: 7.1.0(@babel/runtime@7.29.19)(@codemirror/theme-one-dark@6.1.3)(@shikijs/themes@4.6.1)(@types/react@19.3.3)(codemirror@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@7.1.0(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@7.29.19)(@noble/hashes@2.5.0)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@7.29.19)(rolldown@1.5.0)(vite@8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@4.1.12))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@4.1.12)
+      '@topsite/routes':
+        specifier: workspace:*
+        version: link:../packages/routes
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -262,6 +274,9 @@ importers:
       '@sanity/image-url':
         specifier: 'catalog:'
         version: 2.2.0
+      '@topsite/routes':
+        specifier: workspace:*
+        version: link:../packages/routes
       '@vercel/speed-insights':
         specifier: ^2.1.1
         version: 2.1.1(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)

@@ -1,3 +1,4 @@
+import { INTERNAL_LINK_HREF_CASES } from "@topsite/routes";
 import { defineQuery } from "next-sanity";
 
 // Shared projections. TypeGen resolves these constants inside the queries below.
@@ -10,14 +11,11 @@ const imageFields = `
 `;
 
 // Turns a link's destination (see linkTargetFields in the Studio) into one URL.
-// Keep the routes in sync with studio/presentation/resolve.ts and web/app/.
+// Internal routes come from the shared @topsite/routes package.
 const hrefField = `
   "href": select(
     linkType == "external" => url,
-    internalLink->_type == "homePage" => "/",
-    internalLink->_type == "page" => "/" + internalLink->slug.current,
-    internalLink->_type == "service" => "/services/" + internalLink->slug.current,
-    internalLink->_type == "post" => "/blog/" + internalLink->slug.current
+    ${INTERNAL_LINK_HREF_CASES}
   )
 `;
 
@@ -42,14 +40,14 @@ const blockContentFields = `
   }
 `;
 
-// Shared by every page type. Each SEO value is an optional override: when it's
-// empty, fall back to the page's own content. A type without one of these
-// fields (e.g. a post has no "summary") just skips to the next fallback.
+// Shared by every page type. Title and image fall back to the page's own title
+// and hero image. The description has no fallback: each page writes its own,
+// and when it's empty Next inherits the site-wide one from the layout.
 const seoFields = `
   "seo": {
     "title": coalesce(seo.title, title),
-    "description": coalesce(seo.description, summary, excerpt, pt::text(hero.body)),
-    "image": coalesce(seo.image, hero.image, mainImage){ ${imageFields} },
+    "description": seo.description,
+    "image": coalesce(seo.image, hero.image){ ${imageFields} },
     "noIndex": seo.noIndex == true
   }
 `;
@@ -58,35 +56,24 @@ const serviceCardFields = `
   _id,
   title,
   "slug": slug.current,
-  summary,
   "image": hero.image { ${imageFields} }
-`;
-
-const postCardFields = `
-  _id,
-  title,
-  "slug": slug.current,
-  publishedAt,
-  excerpt,
-  mainImage { ${imageFields} },
-  author->{ name, role, image { ${imageFields} } }
 `;
 
 // Shared text fields (see studio/schemaTypes/objects/text-content.ts).
 // Heading, rich text and alignment: rendered by <HeadingBody />.
-const headingBodyFields = `
+export const headingBodyFields = `
   heading,
   body[] { ${blockContentFields} },
   align
 `;
 
 // The same plus buttons: rendered by <TextContent />.
-const textContentFields = `
+export const textContentFields = `
   ${headingBodyFields},
   links[] { ${linkFields} }
 `;
 
-const heroFields = `
+export const heroFields = `
   eyebrow,
   ${textContentFields},
   image { ${imageFields} }
@@ -136,7 +123,7 @@ const imageGalleryFields = `
 
 // The `sections` array. Settings are projected once for every block; each
 // block type adds its own fields. New block: add one `_type == ...` line here.
-const sectionsFields = `
+export const sectionsFields = `
   sections[]{
     _key,
     _type,
@@ -153,7 +140,7 @@ const sectionsFields = `
 /* Static params (any type with a slug)                               */
 /* ------------------------------------------------------------------ */
 
-// For generateStaticParams: pass $type ("service", "post", ...).
+// For generateStaticParams: pass $type ("page", "service", ...).
 export const SLUGS_BY_TYPE_QUERY = defineQuery(`
   *[_type == $type && defined(slug.current)]{ "slug": slug.current }
 `);
@@ -165,7 +152,11 @@ export const SLUGS_BY_TYPE_QUERY = defineQuery(`
 export const SITE_SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
   title,
   description,
-  logo { ${imageFields} }
+  logo { ${imageFields} },
+  secondaryLogo { ${imageFields} },
+  legalName,
+  contactInfo { name, streetAddress, city, province, postalCode, phone, email },
+  favicon { asset }
 }`);
 
 /* ------------------------------------------------------------------ */
@@ -180,7 +171,8 @@ const navLinkFields = `
   ${hrefField}
 `;
 
-// Header items are links or groups (dropdowns); footer columns are groups.
+// Header items are links or groups (dropdowns). The footer has one group
+// (heading + links) and a row of small sub-menu links.
 export const MENUS_QUERY = defineQuery(`*[_id == "menus"][0]{
   header {
     items[] {
@@ -193,8 +185,8 @@ export const MENUS_QUERY = defineQuery(`*[_id == "menus"][0]{
     cta { ${linkFields} }
   },
   footer {
-    columns[] { _key, label, links[] { ${navLinkFields} } },
-    legal[] { ${navLinkFields} }
+    menu { label, links[] { ${navLinkFields} } },
+    subMenu[] { ${navLinkFields} }
   }
 }`);
 
@@ -209,10 +201,6 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     },
     intro[] { ${blockContentFields} },
     "featuredServices": featuredServices[]->{ ${serviceCardFields} },
-    "featuredPosts": coalesce(
-      featuredPosts[]->{ ${postCardFields} },
-      *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{ ${postCardFields} }
-    ),
     ${seoFields}
   }
 `);
@@ -240,32 +228,9 @@ export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current =
     _id,
     title,
     "slug": slug.current,
-    summary,
     hero {
       ${heroFields}
     },
     ${sectionsFields},
     ${seoFields}
   }`);
-
-/* ------------------------------------------------------------------ */
-/* Blog                                                               */
-/* ------------------------------------------------------------------ */
-
-export const POSTS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)] | order(publishedAt desc){ ${postCardFields} }
-`);
-
-export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
-    _id,
-    title,
-    "slug": slug.current,
-    publishedAt,
-    excerpt,
-    mainImage { ${imageFields} },
-    author->{ name, role, bio, image { ${imageFields} } },
-    "relatedServices": relatedServices[]->{ ${serviceCardFields} },
-    body[] { ${blockContentFields} },
-    ${seoFields}
-  }
-`);

@@ -27,14 +27,6 @@ export const homePage = defineType({
       of: [defineArrayMember({ type: "reference", to: [{ type: "service" }] })],
       validation: (rule) => rule.unique(),
     }),
-    defineField({
-      name: "featuredPosts",
-      description: "Leave empty to show the latest blog posts.",
-      type: "array",
-      group: "content",
-      of: [defineArrayMember({ type: "reference", to: [{ type: "post" }] })],
-      validation: (rule) => rule.unique().max(3),
-    }),
     defineField({ name: "seo", type: "seo", group: "seo" }),
   ],
   preview: {

@@ -8,6 +8,7 @@ managed with pnpm workspaces and Turborepo.
 ├── web/                 Next.js app (localhost:3000)
 ├── studio/              Sanity Studio, standalone (localhost:3333)
 └── packages/
+    ├── routes/          The site's URL map, shared by web and studio (@topsite/routes)
     └── tsconfig/        Shared TypeScript configs (@topsite/tsconfig)
 ```
 
@@ -40,17 +41,20 @@ Target a single package with `--filter`, for example `pnpm --filter web storyboo
   `"catalog:"` as the version in a `package.json` to share one.
 - **TypeScript** settings extend `@topsite/tsconfig/{nextjs,sanity-studio}.json`.
 - **Formatting** uses the single root `.prettierrc`.
+- **Routes**: which document type lives at which URL is defined once, in `packages/routes`.
+  The web app resolves links with it and the Studio's Presentation tool uses it for previews.
+  Adding a routed type means updating `ROUTES` and its GROQ in that file and adding the page
+  under `web/app/`; `web/__tests__/routes.test.ts` fails until all three agree.
 - **Content types**: the Studio schema is the source of truth. After changing a schema in
   `studio/schemaTypes` or a query in `web/sanity/queries.ts`, run `pnpm typegen`, and deploy
   the schema with `pnpm --filter studio exec sanity schemas deploy`.
 
 ## Content model
 
-| Type       | Route              | Notes                                |
-| ---------- | ------------------ | ------------------------------------ |
-| `homePage` | `/`                | Singleton (fixed ID `homePage`)      |
-| `service`  | `/services/[slug]` | All services share one template      |
-| `post`     | `/blog/[slug]`     | Blog posts, with `author` references |
+| Type       | Route              | Notes                           |
+| ---------- | ------------------ | ------------------------------- |
+| `homePage` | `/`                | Singleton (fixed ID `homePage`) |
+| `service`  | `/services/[slug]` | All services share one template |
 
 ## Page builder
 

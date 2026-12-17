@@ -1,8 +1,6 @@
-import { author } from "./documents/author";
 import { homePage } from "./documents/home-page";
 import { menus } from "./documents/menus";
 import { page } from "./documents/page";
-import { post } from "./documents/post";
 import { service } from "./documents/service";
 import { siteSettings } from "./documents/site-settings";
 import { accessibleImage } from "./objects/accessible-image";
@@ -19,8 +17,6 @@ export const schemaTypes = [
   homePage,
   page,
   service,
-  post,
-  author,
   siteSettings,
   menus,
   // Objects

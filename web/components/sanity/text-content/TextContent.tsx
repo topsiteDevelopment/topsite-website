@@ -1,11 +1,10 @@
 import { stegaClean, type StegaBranded } from "@sanity/client/stega";
 import { Link } from "@/components/ui/link/Link";
-import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
+import type { TEXT_CONTENT_FRAGMENT_RESULT } from "@/sanity.types";
 import { HeadingBody, textAlign, type HeadingBodyProps } from "./HeadingBody";
 
 // What `textContentFields` in sanity/queries.ts returns: heading-body plus buttons.
-type HeroQueryResult = NonNullable<NonNullable<HOME_PAGE_QUERY_RESULT>["hero"]>;
-type TextContentFields = Pick<HeroQueryResult, "heading" | "body" | "align" | "links">;
+type TextContentFields = NonNullable<TEXT_CONTENT_FRAGMENT_RESULT>;
 
 /** Plain (stories) or stega-branded (fetched in draft mode). */
 export type TextContentData = TextContentFields | StegaBranded<TextContentFields>;

@@ -104,7 +104,11 @@ const whoPays: HeadingBodyData = {
   body: [
     bulletItem("fee", " covers the work on the checklist above.", "Our fee"),
     bulletItem("spend", " is paid by you directly to Meta, separate from our fee.", "Ad spend"),
-    bulletItem("account", " is yours. You own it, and you can see what's being spent at all times.", "The ad account"),
+    bulletItem(
+      "account",
+      " is yours. You own it, and you can see what's being spent at all times.",
+      "The ad account",
+    ),
   ],
   align: "centerHeading",
 };

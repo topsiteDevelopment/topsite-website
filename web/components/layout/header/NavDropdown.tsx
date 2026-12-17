@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type MouseEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Button as AriaButton } from "react-aria-components/Button";
 import { Dialog, DialogTrigger } from "react-aria-components/Dialog";
 import { Popover } from "react-aria-components/Popover";
 import { navLinkStyles } from "@/lib/styles";
+import { closeOnLinkClick } from "./closeOnLinkClick";
 
 export interface NavDropdownProps {
   /** Button text and the dropdown's accessible name, e.g. "Services". Plain text, no stega. */
@@ -38,13 +39,6 @@ export function NavDropdown({ label, hrefs, children }: NavDropdownProps) {
   const pathname = usePathname();
   const containsCurrent = hrefs.includes(pathname);
 
-  // Children are server-rendered, so they can't take an onPress; listen for a
-  // click on any link inside instead. Capture phase, because React Aria's Link
-  // stops the click from bubbling.
-  const closeOnLinkClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest("a")) setOpen(false);
-  };
-
   return (
     <DialogTrigger isOpen={open} onOpenChange={setOpen}>
       <AriaButton
@@ -62,7 +56,7 @@ export function NavDropdown({ label, hrefs, children }: NavDropdownProps) {
       >
         <Dialog aria-label={label} className="outline-hidden">
           {/* Not interactive itself: it only listens for clicks on the links inside. */}
-          <div onClickCapture={closeOnLinkClick}>{children}</div>
+          <div onClickCapture={closeOnLinkClick(() => setOpen(false))}>{children}</div>
         </Dialog>
       </Popover>
     </DialogTrigger>

@@ -12,9 +12,6 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem("service").title("Services"),
       S.divider(),
-      S.documentTypeListItem("post").title("Blog posts"),
-      S.documentTypeListItem("author").title("Authors"),
-      S.divider(),
       S.listItem().title("Site settings").icon(CogIcon).singleton("siteSettings"),
       S.listItem().title("Menus").icon(MenuIcon).singleton("menus"),
     ]);

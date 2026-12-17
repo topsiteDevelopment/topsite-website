@@ -11,12 +11,10 @@ export interface CardGridProps {
 /** Space between columns. Also used to work out each column's width. */
 const COLUMN_GAP = "2rem";
 
-
 function gridColumns(columns: number, minCardWidth: string) {
   const columnWidth = `calc((100% - ${columns - 1} * ${COLUMN_GAP}) / ${columns})`;
   return `repeat(auto-fill, minmax(max(${minCardWidth}, ${columnWidth}), 1fr))`;
 }
-
 
 export function CardGrid({
   columns = 3,

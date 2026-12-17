@@ -9,6 +9,7 @@ import { LazyDisableDraftMode } from "@/components/sanity/LazyDisableDraftMode";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
 import { getDynamicFetchOptions, SanityLive, sanityFetchMetadata } from "@/sanity/live";
+import { buildIcons } from "@/sanity/metadata";
 import { SITE_SETTINGS_QUERY } from "@/sanity/queries";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -20,7 +21,7 @@ const poppins = Poppins({
 });
 
 // Site-wide defaults from Site settings. Pages set only their own part of the
-// title; "| <site title>" is added here once.
+// title; "| <site title>" is added here once. The favicon is set here too.
 export async function generateMetadata(): Promise<Metadata> {
   const { perspective } = await getDynamicFetchOptions();
   const { data } = await sanityFetchMetadata({ query: SITE_SETTINGS_QUERY, perspective });
@@ -28,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { template: `%s | ${siteTitle}`, default: siteTitle },
     description: data?.description ?? undefined,
+    icons: buildIcons(data?.favicon),
   };
 }
 

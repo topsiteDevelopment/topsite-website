@@ -51,11 +51,7 @@ export const IncompleteCards = meta.story({
   args: {
     block: {
       ...sampleIconCardGrid,
-      cards: [
-        { ...cards[0], icon: null },
-        { ...cards[1], description: null },
-        cards[2],
-      ],
+      cards: [{ ...cards[0], icon: null }, { ...cards[1], description: null }, cards[2]],
     },
   },
   play: async ({ canvas, canvasElement }) => {
@@ -106,7 +102,12 @@ export const WithTextBelowCards = meta.story({
       align: "center",
       footer: {
         heading: "Who pays for what?",
-        body: [paragraph("p1", "Our fee covers the work above. Ad spend is paid by you directly to Meta.")],
+        body: [
+          paragraph(
+            "p1",
+            "Our fee covers the work above. Ad spend is paid by you directly to Meta.",
+          ),
+        ],
         align: "center",
       },
     },

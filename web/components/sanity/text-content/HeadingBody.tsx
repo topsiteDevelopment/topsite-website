@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { stegaClean, type StegaBranded } from "@sanity/client/stega";
 import { RichText } from "@/components/sanity/rich-text/RichText";
-import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
+import type { HEADING_BODY_FRAGMENT_RESULT } from "@/sanity.types";
 
 // What `headingBodyFields` in sanity/queries.ts returns. Any block with the
 // shared fields (hero, mediaText, ...) has these, so it can be passed whole.
-type HeroQueryResult = NonNullable<NonNullable<HOME_PAGE_QUERY_RESULT>["hero"]>;
-type HeadingBodyFields = Pick<HeroQueryResult, "heading" | "body" | "align">;
+type HeadingBodyFields = NonNullable<HEADING_BODY_FRAGMENT_RESULT>;
 
 /** Plain (stories) or stega-branded (fetched in draft mode). */
 export type HeadingBodyData = HeadingBodyFields | StegaBranded<HeadingBodyFields>;
@@ -37,9 +36,7 @@ const levels = {
   },
 } as const;
 
-
 export type TextAlign = "left" | "center" | "centerHeading";
-
 
 export function textAlign(align: string | null | undefined): TextAlign {
   const value = stegaClean(align);
