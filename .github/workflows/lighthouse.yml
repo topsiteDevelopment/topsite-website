@@ -44,4 +44,6 @@ jobs:
         with:
           name: lighthouse-reports
           path: web/.lighthouseci/
+          # upload-artifact skips dot-folders by default, and .lighthouseci is one.
+          include-hidden-files: true
           if-no-files-found: ignore

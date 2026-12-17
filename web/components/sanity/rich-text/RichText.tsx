@@ -1,8 +1,7 @@
 import type { ComponentProps } from "react";
-import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "next-sanity";
+import { SanityImage, type SanityImageValue } from "@/components/sanity/image/SanityImage";
 import { Link } from "@/components/ui/link/Link";
-import { urlFor } from "@/sanity/image";
 
 /** Portable Text from a query (the `blockContent` type), plain or stega-branded. */
 export type RichTextValue = ComponentProps<typeof PortableText>["value"];
@@ -14,10 +13,7 @@ export interface RichTextProps {
 }
 
 /** An `accessibleImage` block, as `blockContentFields` in sanity/queries.ts returns it. */
-interface RichTextImage {
-  asset?: { _ref?: string } | null;
-  alt?: string | null;
-}
+type RichTextImage = SanityImageValue;
 
 /**
  * An image's size, read from its asset ID: Sanity writes it there, as in
@@ -68,23 +64,18 @@ const components: PortableTextComponents = {
   },
   types: {
     accessibleImage: ({ value }: { value: RichTextImage }) => {
-      const size = imageSize(value.asset?._ref);
-      if (!value.asset || !size) return null;
+      const size = imageSize(value.asset?._ref ?? undefined);
+      if (!size) return null;
+      // Never wider than the original. The height follows the image's (cropped) shape.
       const width = Math.min(size.width, IMAGE_MAX_WIDTH);
-      const height = Math.round((size.height / size.width) * width);
 
       return (
-        <Image
+        <SanityImage
+          image={value}
+          width={width}
+          sizes={`(min-width: ${IMAGE_MAX_WIDTH}px) ${width}px, 100vw`}
           className="h-auto w-full max-w-(--image-max) rounded-2xl not-first:mt-2"
           style={{ ["--image-max" as string]: `${width}px` }}
-          // 2x the drawn width, for sharp images on high-density screens.
-          src={urlFor(value)
-            .width(width * 2)
-            .url()}
-          alt={value.alt ?? ""}
-          width={width}
-          height={height}
-          sizes={`(min-width: ${IMAGE_MAX_WIDTH}px) ${width}px, 100vw`}
         />
       );
     },

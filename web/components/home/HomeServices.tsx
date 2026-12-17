@@ -2,6 +2,7 @@ import { pathFor } from "@topsite/routes";
 import { ServiceCards } from "@/components/cards/service-card/ServiceCards";
 import type { ServiceCardProps } from "@/components/cards/service-card/ServiceCard";
 import { SanityHeadingBody } from "@/components/sanity/text-content/SanityHeadingBody";
+import { blurPlaceholder } from "@/sanity/blur";
 import { urlFor } from "@/sanity/image";
 import type { HomeSection } from "./types";
 
@@ -16,6 +17,7 @@ export function HomeServices({ content }: { content: HomeSection<"services"> }) 
         href,
         description: service.summary ?? undefined,
         imageSrc: urlFor(service.image).width(600).height(800).auto("format").url(),
+        blurDataURL: blurPlaceholder(service.image).blurDataURL,
       },
     ];
   });

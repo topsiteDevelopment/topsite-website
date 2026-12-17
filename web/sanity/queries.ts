@@ -2,12 +2,15 @@ import { INTERNAL_LINK_HREF_CASES } from "@topsite/routes";
 import { defineQuery } from "next-sanity";
 
 // Shared projections. TypeGen resolves these constants inside the queries below.
+// `lqip`: a tiny blurred copy Sanity makes on upload, shown while photos load
+// (see `blurPlaceholder` in sanity/image.ts).
 const imageFields = `
   _type,
   asset,
   hotspot,
   crop,
-  alt
+  alt,
+  "lqip": asset->metadata.lqip
 `;
 
 // Turns a link's destination (see linkTargetFields in the Studio) into one URL.
@@ -41,12 +44,14 @@ const blockContentFields = `
 `;
 
 // Shared by every page type. Title and image fall back to the page's own title
-// and hero image. The description has no fallback: each page writes its own,
-// and when it's empty Next inherits the site-wide one from the layout.
+// and hero image; the description to the site-wide one in Site settings. The
+// fallback is here, not left to Next: a page's metadata doesn't reliably inherit
+// the layout's description, and its openGraph/twitter objects replace the
+// layout's whole, so social previews would lose it either way.
 const seoFields = `
   "seo": {
     "title": coalesce(seo.title, title),
-    "description": seo.description,
+    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),
     "image": coalesce(seo.image, hero.image){ ${imageFields} },
     "noIndex": seo.noIndex == true
   }

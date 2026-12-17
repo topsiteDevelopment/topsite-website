@@ -1,8 +1,7 @@
-import Image from "next/image";
 import { SanityTextContent } from "@/components/sanity/text-content/SanityTextContent";
 import { Chip } from "@/components/ui/chip/Chip";
 import { Wave } from "@/components/sections/wave/Wave";
-import { urlFor } from "@/sanity/image";
+import { SanityImage } from "@/components/sanity/image/SanityImage";
 import type { HeroData } from "@/components/sections/hero/Hero";
 
 export interface HomeHeroProps {
@@ -22,9 +21,12 @@ export default function HomeHero({ hero, services = [] }: HomeHeroProps) {
     <section className="relative -mt-20 flex min-h-[clamp(36rem,100svh,64rem)] items-center overflow-hidden bg-navy text-white">
       {image?.asset && (
         <div className="absolute inset-y-0 left-1/2 w-full max-w-625 -translate-x-1/2 min-[2500px]:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <Image
-            src={urlFor(image).width(2500).auto("format").url()}
+          {/* Decorative, under the overlay: no alt text and no blur. A hotspot set in Studio
+              replaces the default object-position below. */}
+          <SanityImage
+            image={image}
             alt=""
+            blur={false}
             fill
             sizes="(min-width: 2500px) 2500px, 100vw"
             preload

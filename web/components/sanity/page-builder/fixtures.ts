@@ -16,6 +16,7 @@ export const sampleImage: NonNullable<MediaTextBlock["image"]> = {
   hotspot: null,
   crop: null,
   alt: "Analytics dashboard showing campaign reach",
+  lqip: null,
 };
 
 /** One plain paragraph of Portable Text. */
@@ -72,6 +73,7 @@ const sampleIcon: NonNullable<NonNullable<IconCardGridBlock["cards"]>[number]["i
   asset: sampleImage.asset,
   hotspot: null,
   crop: null,
+  lqip: null,
   alt: null,
 };
 

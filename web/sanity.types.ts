@@ -664,7 +664,7 @@ export type SLUGS_BY_TYPE_QUERY_RESULT = Array<{
 
 // Source: ../web/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  title,  description,  logo {   _type,  asset,  hotspot,  crop,  alt },  lightLogo {   _type,  asset,  hotspot,  crop,  alt },  secondaryLogo {   _type,  asset,  hotspot,  crop,  alt },  legalName,  contactInfo { name, streetAddress, city, province, postalCode, phone, email },  favicon { asset }}
+// Query: *[_id == "siteSettings"][0]{  title,  description,  logo {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  lightLogo {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  secondaryLogo {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  legalName,  contactInfo { name, streetAddress, city, province, postalCode, phone, email },  favicon { asset }}
 export type SITE_SETTINGS_QUERY_RESULT =
   | {
       title: null;
@@ -705,6 +705,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
       lightLogo: {
         _type: "accessibleImage";
@@ -712,6 +713,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
       secondaryLogo: {
         _type: "accessibleImage";
@@ -719,6 +721,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
       legalName: string | null;
       contactInfo: {
@@ -808,7 +811,7 @@ export type MENUS_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage" && _id == "homePage"][0]{    title,    hero {   eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt } },    services {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      "featured": featured[]->{   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt } }    },    process {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      steps[] { _key, title, description, icon {   _type,  asset,  hotspot,  crop,  alt } }    },    caseStudy {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      before { image {   _type,  asset,  hotspot,  crop,  alt }, caption },      after { image {   _type,  asset,  hotspot,  crop,  alt }, caption }    },    cta {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },      "seo": {    "title": coalesce(seo.title, title),    "description": seo.description,    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
+// Query: *[_type == "homePage" && _id == "homePage"][0]{    title,    hero {   eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip } },    services {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      "featured": featured[]->{   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip } }    },    process {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      steps[] { _key, title, description, icon {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip } }    },    caseStudy {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,      before { image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip }, caption },      after { image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip }, caption }    },    cta {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },    "noIndex": seo.noIndex == true  }  }
 export type HOME_PAGE_QUERY_RESULT = {
   title: string | null;
   hero: {
@@ -823,6 +826,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -859,6 +863,7 @@ export type HOME_PAGE_QUERY_RESULT = {
       hotspot: SanityImageHotspot | null;
       crop: SanityImageCrop | null;
       alt: string | null;
+      lqip: string | null;
     } | null;
   } | null;
   services: {
@@ -872,6 +877,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -907,6 +913,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
     }> | null;
   } | null;
@@ -921,6 +928,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -955,6 +963,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: null;
+        lqip: string | null;
       } | null;
     }> | null;
   } | null;
@@ -969,6 +978,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -1000,6 +1010,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
       caption: string | null;
     } | null;
@@ -1010,6 +1021,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       } | null;
       caption: string | null;
     } | null;
@@ -1025,6 +1037,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -1066,6 +1079,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           _type: "image";
@@ -1073,6 +1087,7 @@ export type HOME_PAGE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: null;
+          lqip: string | null;
         }
       | null;
     noIndex: boolean | false;
@@ -1081,7 +1096,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: ../web/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,      "seo": {    "title": coalesce(seo.title, title),    "description": seo.description,    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
+// Query: *[_type == "page" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },    "noIndex": seo.noIndex == true  }  }
 export type PAGE_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -1095,6 +1110,7 @@ export type PAGE_QUERY_RESULT = {
       hotspot: SanityImageHotspot | null;
       crop: SanityImageCrop | null;
       alt: null;
+      lqip: string | null;
     } | null;
     noIndex: boolean | false;
   };
@@ -1102,7 +1118,7 @@ export type PAGE_QUERY_RESULT = {
 
 // Source: ../web/sanity/queries.ts
 // Variable: SERVICES_QUERY
-// Query: *[_type == "service" && defined(slug.current)] | order(title asc){   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt } }
+// Query: *[_type == "service" && defined(slug.current)] | order(title asc){   _id,  title,  "slug": slug.current,  summary,  "image": hero.image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip } }
 export type SERVICES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -1114,12 +1130,13 @@ export type SERVICES_QUERY_RESULT = Array<{
     hotspot: SanityImageHotspot | null;
     crop: SanityImageCrop | null;
     alt: string | null;
+    lqip: string | null;
   } | null;
 }>;
 
 // Source: ../web/sanity/queries.ts
 // Variable: SERVICE_QUERY
-// Query: *[_type == "service" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    hero {        eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt }    },      sections[]{    _key,    _type,    settings { background, top, bottom },    _type == "mediaText" => {   image {   _type,  asset,  hotspot,  crop,  alt },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "mediaTextList" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  rows[] { _key,   image {   _type,  asset,  hotspot,  crop,  alt },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } } },    _type == "textBlock" => {       heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "iconCardGrid" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  cards[] {    _key,    icon {   _type,  asset,  hotspot,  crop,  alt },    title,    description  },  columns,  footer {   heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align } },    _type == "imageGallery" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  images[] { _key,   _type,  asset,  hotspot,  crop,  alt },  layout,  columns,  imageShape }  },      "seo": {    "title": coalesce(seo.title, title),    "description": seo.description,    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt },    "noIndex": seo.noIndex == true  }  }
+// Query: *[_type == "service" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    hero {        eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip }    },      sections[]{    _key,    _type,    settings { background, top, bottom },    _type == "mediaText" => {   image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "mediaTextList" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  rows[] { _key,   image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } } },    _type == "textBlock" => {       heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "iconCardGrid" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  cards[] {    _key,    icon {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },    title,    description  },  columns,  footer {   heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align } },    _type == "imageGallery" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  images[] { _key,   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  layout,  columns,  imageShape }  },      "seo": {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),    "image": coalesce(seo.image, hero.image){   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },    "noIndex": seo.noIndex == true  }  }
 export type SERVICE_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -1136,6 +1153,7 @@ export type SERVICE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           children?: Array<{
@@ -1172,6 +1190,7 @@ export type SERVICE_QUERY_RESULT = {
       hotspot: SanityImageHotspot | null;
       crop: SanityImageCrop | null;
       alt: string | null;
+      lqip: string | null;
     } | null;
   } | null;
   sections: Array<
@@ -1193,6 +1212,7 @@ export type SERVICE_QUERY_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1225,6 +1245,7 @@ export type SERVICE_QUERY_RESULT = {
             hotspot: SanityImageHotspot | null;
             crop: SanityImageCrop | null;
             alt: null;
+            lqip: string | null;
           } | null;
           title: string | null;
           description: string | null;
@@ -1241,6 +1262,7 @@ export type SERVICE_QUERY_RESULT = {
                 hotspot: SanityImageHotspot | null;
                 crop: SanityImageCrop | null;
                 alt: string | null;
+                lqip: string | null;
               }
             | {
                 children?: Array<{
@@ -1285,6 +1307,7 @@ export type SERVICE_QUERY_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1316,6 +1339,7 @@ export type SERVICE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }> | null;
         layout: "carousel" | "carouselOnMobile" | "grid" | null;
         columns: 2 | 3 | 4 | null;
@@ -1335,6 +1359,7 @@ export type SERVICE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         } | null;
         imagePosition: "left" | "right" | null;
         imageSize: "large" | "medium" | "small" | null;
@@ -1348,6 +1373,7 @@ export type SERVICE_QUERY_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1397,6 +1423,7 @@ export type SERVICE_QUERY_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1429,6 +1456,7 @@ export type SERVICE_QUERY_RESULT = {
             hotspot: SanityImageHotspot | null;
             crop: SanityImageCrop | null;
             alt: string | null;
+            lqip: string | null;
           } | null;
           imagePosition: "left" | "right" | null;
           imageSize: "large" | "medium" | "small" | null;
@@ -1442,6 +1470,7 @@ export type SERVICE_QUERY_RESULT = {
                 hotspot: SanityImageHotspot | null;
                 crop: SanityImageCrop | null;
                 alt: string | null;
+                lqip: string | null;
               }
             | {
                 children?: Array<{
@@ -1492,6 +1521,7 @@ export type SERVICE_QUERY_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1534,6 +1564,7 @@ export type SERVICE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }
       | {
           _type: "image";
@@ -1541,6 +1572,7 @@ export type SERVICE_QUERY_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: null;
+          lqip: string | null;
         }
       | null;
     noIndex: boolean | false;
@@ -1549,7 +1581,7 @@ export type SERVICE_QUERY_RESULT = {
 
 // Source: ../web/sanity/typeQueries.ts
 // Variable: HERO_FRAGMENT
-// Query: *[defined(hero)][0].hero {      eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt }  }
+// Query: *[defined(hero)][0].hero {      eyebrow,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) },  image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip }  }
 export type HERO_FRAGMENT_RESULT = {
   eyebrow: string | null;
   heading: string | null;
@@ -1562,6 +1594,7 @@ export type HERO_FRAGMENT_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       }
     | {
         children?: Array<{
@@ -1598,12 +1631,13 @@ export type HERO_FRAGMENT_RESULT = {
     hotspot: SanityImageHotspot | null;
     crop: SanityImageCrop | null;
     alt: string | null;
+    lqip: string | null;
   } | null;
 } | null;
 
 // Source: ../web/sanity/typeQueries.ts
 // Variable: HEADING_BODY_FRAGMENT
-// Query: *[defined(hero)][0].hero {      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align  }
+// Query: *[defined(hero)][0].hero {      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align  }
 export type HEADING_BODY_FRAGMENT_RESULT = {
   heading: string | null;
   body: Array<
@@ -1615,6 +1649,7 @@ export type HEADING_BODY_FRAGMENT_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       }
     | {
         children?: Array<{
@@ -1643,7 +1678,7 @@ export type HEADING_BODY_FRAGMENT_RESULT = {
 
 // Source: ../web/sanity/typeQueries.ts
 // Variable: TEXT_CONTENT_FRAGMENT
-// Query: *[defined(hero)][0].hero {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }  }
+// Query: *[defined(hero)][0].hero {        heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }  }
 export type TEXT_CONTENT_FRAGMENT_RESULT = {
   heading: string | null;
   body: Array<
@@ -1655,6 +1690,7 @@ export type TEXT_CONTENT_FRAGMENT_RESULT = {
         hotspot: SanityImageHotspot | null;
         crop: SanityImageCrop | null;
         alt: string | null;
+        lqip: string | null;
       }
     | {
         children?: Array<{
@@ -1689,7 +1725,7 @@ export type TEXT_CONTENT_FRAGMENT_RESULT = {
 
 // Source: ../web/sanity/typeQueries.ts
 // Variable: SECTIONS_FRAGMENT
-// Query: *[defined(sections)][0]{      sections[]{    _key,    _type,    settings { background, top, bottom },    _type == "mediaText" => {   image {   _type,  asset,  hotspot,  crop,  alt },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "mediaTextList" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  rows[] { _key,   image {   _type,  asset,  hotspot,  crop,  alt },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } } },    _type == "textBlock" => {       heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "iconCardGrid" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  cards[] {    _key,    icon {   _type,  asset,  hotspot,  crop,  alt },    title,    description  },  columns,  footer {   heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align } },    _type == "imageGallery" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  images[] { _key,   _type,  asset,  hotspot,  crop,  alt },  layout,  columns,  imageShape }  }  }
+// Query: *[defined(sections)][0]{      sections[]{    _key,    _type,    settings { background, top, bottom },    _type == "mediaText" => {   image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "mediaTextList" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  rows[] { _key,   image {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  imagePosition,  imageSize,      heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } } },    _type == "textBlock" => {       heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  links[] {   _key,  label,  variant,    "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) } },    _type == "iconCardGrid" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  cards[] {    _key,    icon {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },    title,    description  },  columns,  footer {   heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align } },    _type == "imageGallery" => {     heading,  body[] {   ...,  _type == "accessibleImage" => {   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  _type == "block" => {    markDefs[]{      ...,      _type == "link" => { _key, _type,   "href": select(    linkType == "external" => url,      internalLink->_type == "homePage" => "/",  internalLink->_type == "page" => "/" + internalLink->slug.current,  internalLink->_type == "service" => "/services/" + internalLink->slug.current  ) }    }  } },  align,  images[] { _key,   _type,  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip },  layout,  columns,  imageShape }  }  }
 export type SECTIONS_FRAGMENT_RESULT = {
   sections: Array<
     | {
@@ -1710,6 +1746,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1742,6 +1779,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
             hotspot: SanityImageHotspot | null;
             crop: SanityImageCrop | null;
             alt: null;
+            lqip: string | null;
           } | null;
           title: string | null;
           description: string | null;
@@ -1758,6 +1796,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
                 hotspot: SanityImageHotspot | null;
                 crop: SanityImageCrop | null;
                 alt: string | null;
+                lqip: string | null;
               }
             | {
                 children?: Array<{
@@ -1802,6 +1841,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1833,6 +1873,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         }> | null;
         layout: "carousel" | "carouselOnMobile" | "grid" | null;
         columns: 2 | 3 | 4 | null;
@@ -1852,6 +1893,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
           hotspot: SanityImageHotspot | null;
           crop: SanityImageCrop | null;
           alt: string | null;
+          lqip: string | null;
         } | null;
         imagePosition: "left" | "right" | null;
         imageSize: "large" | "medium" | "small" | null;
@@ -1865,6 +1907,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1914,6 +1957,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -1946,6 +1990,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
             hotspot: SanityImageHotspot | null;
             crop: SanityImageCrop | null;
             alt: string | null;
+            lqip: string | null;
           } | null;
           imagePosition: "left" | "right" | null;
           imageSize: "large" | "medium" | "small" | null;
@@ -1959,6 +2004,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
                 hotspot: SanityImageHotspot | null;
                 crop: SanityImageCrop | null;
                 alt: string | null;
+                lqip: string | null;
               }
             | {
                 children?: Array<{
@@ -2009,6 +2055,7 @@ export type SECTIONS_FRAGMENT_RESULT = {
               hotspot: SanityImageHotspot | null;
               crop: SanityImageCrop | null;
               alt: string | null;
+              lqip: string | null;
             }
           | {
               children?: Array<{
@@ -2047,16 +2094,16 @@ export type SECTIONS_FRAGMENT_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == $type && defined(slug.current)]{ "slug": slug.current }\n': SLUGS_BY_TYPE_QUERY_RESULT;
-    '*[_id == "siteSettings"][0]{\n  title,\n  description,\n  logo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  lightLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  secondaryLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  legalName,\n  contactInfo { name, streetAddress, city, province, postalCode, phone, email },\n  favicon { asset }\n}': SITE_SETTINGS_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  title,\n  description,\n  logo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  lightLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  secondaryLogo { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  legalName,\n  contactInfo { name, streetAddress, city, province, postalCode, phone, email },\n  favicon { asset }\n}': SITE_SETTINGS_QUERY_RESULT;
     '*[_id == "menus"][0]{\n  header {\n    items[] {\n      _key,\n      _type,\n      label,\n      _type == "navLink" => { \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n },\n      _type == "navGroup" => { links[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n } }\n    },\n    cta { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n  },\n  footer {\n    menu { label, links[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n } },\n    subMenu[] { \n  _key,\n  _type,\n  label,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n  }\n}': MENUS_QUERY_RESULT;
-    '*[_type == "homePage" && _id == "homePage"][0]{\n    title,\n    hero { \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n },\n    services {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      "featured": featured[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n }\n    },\n    process {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      steps[] { _key, title, description, icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n } }\n    },\n    caseStudy {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      before { image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }, caption },\n      after { image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }, caption }\n    },\n    cta { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n },\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": seo.description,\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }\n': HOME_PAGE_QUERY_RESULT;
-    '*[_type == "page" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": seo.description,\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': PAGE_QUERY_RESULT;
-    '*[_type == "service" && defined(slug.current)] | order(title asc){ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n }': SERVICES_QUERY_RESULT;
-    '*[_type == "service" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    hero {\n      \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n\n    },\n    \n  sections[]{\n    _key,\n    _type,\n    settings { background, top, bottom },\n    _type == "mediaText" => { \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "mediaTextList" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  rows[] { _key, \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n }\n },\n    _type == "textBlock" => { \n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "iconCardGrid" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  cards[] {\n    _key,\n    icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    title,\n    description\n  },\n  columns,\n  footer { \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n }\n },\n    _type == "imageGallery" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  images[] { _key, \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  layout,\n  columns,\n  imageShape\n }\n  }\n,\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": seo.description,\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': SERVICE_QUERY_RESULT;
-    '*[defined(hero)][0].hero {\n    \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n }\n\n  }': HERO_FRAGMENT_RESULT;
-    '*[defined(hero)][0].hero {\n    \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n\n  }': HEADING_BODY_FRAGMENT_RESULT;
-    '*[defined(hero)][0].hero {\n    \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n  }': TEXT_CONTENT_FRAGMENT_RESULT;
-    '*[defined(sections)][0]{\n    \n  sections[]{\n    _key,\n    _type,\n    settings { background, top, bottom },\n    _type == "mediaText" => { \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "mediaTextList" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  rows[] { _key, \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n }\n },\n    _type == "textBlock" => { \n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "iconCardGrid" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  cards[] {\n    _key,\n    icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n    title,\n    description\n  },\n  columns,\n  footer { \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n }\n },\n    _type == "imageGallery" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  images[] { _key, \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt\n },\n  layout,\n  columns,\n  imageShape\n }\n  }\n\n  }': SECTIONS_FRAGMENT_RESULT;
+    '*[_type == "homePage" && _id == "homePage"][0]{\n    title,\n    hero { \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }\n },\n    services {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      "featured": featured[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }\n }\n    },\n    process {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      steps[] { _key, title, description, icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n } }\n    },\n    caseStudy {\n      \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n      before { image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }, caption },\n      after { image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }, caption }\n    },\n    cta { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n },\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '*[_type == "page" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': PAGE_QUERY_RESULT;
+    '*[_type == "service" && defined(slug.current)] | order(title asc){ \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  "image": hero.image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }\n }': SERVICES_QUERY_RESULT;
+    '*[_type == "service" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    hero {\n      \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }\n\n    },\n    \n  sections[]{\n    _key,\n    _type,\n    settings { background, top, bottom },\n    _type == "mediaText" => { \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "mediaTextList" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  rows[] { _key, \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n }\n },\n    _type == "textBlock" => { \n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "iconCardGrid" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  cards[] {\n    _key,\n    icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n    title,\n    description\n  },\n  columns,\n  footer { \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n }\n },\n    _type == "imageGallery" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  images[] { _key, \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  layout,\n  columns,\n  imageShape\n }\n  }\n,\n    \n  "seo": {\n    "title": coalesce(seo.title, title),\n    "description": coalesce(seo.description, *[_id == "siteSettings"][0].description),\n    "image": coalesce(seo.image, hero.image){ \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n    "noIndex": seo.noIndex == true\n  }\n\n  }': SERVICE_QUERY_RESULT;
+    '*[defined(hero)][0].hero {\n    \n  eyebrow,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n,\n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n }\n\n  }': HERO_FRAGMENT_RESULT;
+    '*[defined(hero)][0].hero {\n    \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n\n  }': HEADING_BODY_FRAGMENT_RESULT;
+    '*[defined(hero)][0].hero {\n    \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n  }': TEXT_CONTENT_FRAGMENT_RESULT;
+    '*[defined(sections)][0]{\n    \n  sections[]{\n    _key,\n    _type,\n    settings { background, top, bottom },\n    _type == "mediaText" => { \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "mediaTextList" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  rows[] { _key, \n  image { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  imagePosition,\n  imageSize,\n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n }\n },\n    _type == "textBlock" => { \n  \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  links[] { \n  _key,\n  label,\n  variant,\n  \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n\n }\n\n },\n    _type == "iconCardGrid" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  cards[] {\n    _key,\n    icon { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n    title,\n    description\n  },\n  columns,\n  footer { \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n }\n },\n    _type == "imageGallery" => { \n  \n  heading,\n  body[] { \n  ...,\n  _type == "accessibleImage" => { \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "link" => { _key, _type, \n  "href": select(\n    linkType == "external" => url,\n    \n  internalLink->_type == "homePage" => "/",\n  internalLink->_type == "page" => "/" + internalLink->slug.current,\n  internalLink->_type == "service" => "/services/" + internalLink->slug.current\n\n  )\n }\n    }\n  }\n },\n  align\n,\n  images[] { _key, \n  _type,\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip\n },\n  layout,\n  columns,\n  imageShape\n }\n  }\n\n  }': SECTIONS_FRAGMENT_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
