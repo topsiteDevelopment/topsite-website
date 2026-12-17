@@ -32,8 +32,6 @@ export function ServiceCards({ services, label = "Services" }: ServiceCardsProps
       {services.map((service) => (
         <ServiceCard key={service.href} {...service} />
       ))}
-
     </Carousel>
-    
   );
 }

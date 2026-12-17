@@ -61,16 +61,11 @@ async function HomeContent(options: DynamicFetchOptions) {
         </div>
       </Section>
 
-
       <Section top={false} bottom={false}>
         <HeadingBody
           heading="Compare Our Work"
           align="center"
-          body={
-            <p>
-              See the difference our marketing services can make for your business.
-            </p>
-          }
+          body={<p>See the difference our marketing services can make for your business.</p>}
         />
         <div className="mt-12">
           <CompareSlider
@@ -92,9 +87,6 @@ async function HomeContent(options: DynamicFetchOptions) {
         }
         links={[{ label: "Contact for Pricing", href: "/contact", variant: "accent" }]}
       />
-
-
-    
     </main>
   );
 }
