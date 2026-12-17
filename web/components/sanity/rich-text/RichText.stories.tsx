@@ -7,7 +7,11 @@ import { RichText } from "./RichText";
 const whoPays = [
   bulletItem("fee", " covers the work on the checklist above.", "Our fee"),
   bulletItem("spend", " is paid by you directly to Meta, separate from our fee.", "Ad spend"),
-  bulletItem("account", " is yours. You own it, and you can see what's being spent at all times.", "The ad account"),
+  bulletItem(
+    "account",
+    " is yours. You own it, and you can see what's being spent at all times.",
+    "The ad account",
+  ),
 ];
 
 /** A block in one of the heading or quote styles. */
@@ -100,12 +104,18 @@ export const Headings = meta.story({
     ],
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 2, name: "How we run your ads" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "How we run your ads" }),
+    ).toBeVisible();
     await expect(canvas.getByRole("heading", { level: 3, name: "Setup" })).toBeVisible();
-    await expect(canvas.getByRole("heading", { level: 4, name: "What we need from you" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 4, name: "What we need from you" }),
+    ).toBeVisible();
     // Headings are back to their own size (Tailwind's base styles reset them to body size).
     const h2Size = parseFloat(getComputedStyle(canvas.getByRole("heading", { level: 2 })).fontSize);
-    const bodySize = parseFloat(getComputedStyle(canvas.getByText(/set up your campaigns/)).fontSize);
+    const bodySize = parseFloat(
+      getComputedStyle(canvas.getByText(/set up your campaigns/)).fontSize,
+    );
     await expect(h2Size).toBeGreaterThan(bodySize);
   },
 });
@@ -126,11 +136,19 @@ export const Links = meta.story({
   args: {
     value: [
       withLink("internal", "Read more about ", "our packages", "/packages"),
-      withLink("external", "Ad spend is paid directly to ", "Meta", "https://www.facebook.com/business"),
+      withLink(
+        "external",
+        "Ad spend is paid directly to ",
+        "Meta",
+        "https://www.facebook.com/business",
+      ),
     ],
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "our packages" })).toHaveAttribute("href", "/packages");
+    await expect(canvas.getByRole("link", { name: "our packages" })).toHaveAttribute(
+      "href",
+      "/packages",
+    );
     await expect(canvas.getByRole("link", { name: "Meta" })).toHaveAttribute(
       "href",
       "https://www.facebook.com/business",

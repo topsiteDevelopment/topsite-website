@@ -8,6 +8,10 @@ const localeOptimization = optimizeLocales.turbopack({
 });
 
 const nextConfig: NextConfig = {
+  // @topsite/routes: a workspace package shipped as TypeScript source.
+  // @sanity/image-url: ships only as ES modules; listing it here also makes
+  // next/jest transform it, so Jest can load code that builds image URLs.
+  transpilePackages: ["@topsite/routes", "@sanity/image-url"],
   experimental: {
     agentFeedback: true,
   },

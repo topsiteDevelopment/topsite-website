@@ -19,6 +19,7 @@
   "dependencies": {
     "@sanity/icons": "^5.4.1",
     "@sanity/vision": "^7.1.0",
+    "@topsite/routes": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "^7.1.0",

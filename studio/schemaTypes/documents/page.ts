@@ -2,7 +2,7 @@ import { defineField, defineType } from "sanity";
 import { DocumentIcon } from "@sanity/icons/Document";
 
 // Top-level paths the site already uses, so a page slug can't shadow them.
-const RESERVED_SLUGS = ["api", "services", "blog", "studio"];
+const RESERVED_SLUGS = ["api", "services", "studio"];
 
 /** A standalone page at /[slug], e.g. About or Contact. Content fields come later. */
 export const page = defineType({
@@ -27,11 +27,13 @@ export const page = defineType({
       description: "The page's address, e.g. “about” for /about.",
       options: { source: "title", maxLength: 96 },
       validation: (rule) =>
-        rule.required().custom((value) =>
-          value?.current && RESERVED_SLUGS.includes(value.current)
-            ? `“${value.current}” is already used by another part of the site`
-            : true,
-        ),
+        rule
+          .required()
+          .custom((value) =>
+            value?.current && RESERVED_SLUGS.includes(value.current)
+              ? `“${value.current}” is already used by another part of the site`
+              : true,
+          ),
     }),
     defineField({ name: "seo", type: "seo", group: "seo" }),
   ],

@@ -45,3 +45,6 @@ storybook-static
 
 # Committed template for env vars
 !.env.example
+
+# Lighthouse CI reports (uploaded as a workflow artifact instead)
+.lighthouseci

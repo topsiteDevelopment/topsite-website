@@ -1,8 +1,7 @@
 // Sample Sanity-shaped data for stories, matching what the queries return.
-import type { SERVICE_QUERY_RESULT } from "@/sanity.types";
+import type { QueryBlock } from "./types";
 
 // The plain (not stega-branded) blocks, as typegen generates them.
-type QueryBlock = NonNullable<NonNullable<SERVICE_QUERY_RESULT>["sections"]>[number];
 type MediaTextBlock = Extract<QueryBlock, { _type: "mediaText" }>;
 type MediaTextListBlock = Extract<QueryBlock, { _type: "mediaTextList" }>;
 type IconCardGridBlock = Extract<QueryBlock, { _type: "iconCardGrid" }>;

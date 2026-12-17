@@ -20,6 +20,23 @@ const eslintConfig = defineConfig([
     "storybook-static/**",
   ]),
   ...storybook.configs["flat/recommended"],
+  {
+    rules: {
+      // sanity/typeQueries.ts exists only for TypeGen and is never fetched.
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)typeQueries$",
+              message:
+                "Types only: import the generated *_FRAGMENT_RESULT types from @/sanity.types instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

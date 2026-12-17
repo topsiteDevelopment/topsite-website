@@ -1,4 +1,3 @@
-
 name: Lighthouse CI
 
 on:
@@ -11,6 +10,11 @@ jobs:
   lighthouse:
     name: Lighthouse Audit
     runs-on: ubuntu-latest
+    # Needed by both the build and `pnpm start` (which Lighthouse audits).
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
+      SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
 
     steps:
       - name: Checkout
@@ -30,9 +34,6 @@ jobs:
 
       - name: Build Next.js
         run: pnpm --filter web build
-        env:
-          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
-          NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
 
       - name: Run Lighthouse CI
         working-directory: web

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Hero from "@/components/sections/hero/Hero";
-import HeroSkeleton from "@/components/sections/hero/HeroSkeleton";
+import { toHeroProps } from "@/components/sections/hero/toHeroProps";
 import { renderWithDraftMode } from "@/sanity/draft";
 import {
   cachedSanity,
@@ -35,25 +34,23 @@ export async function generateMetadata({
   return buildMetadata(data?.seo);
 }
 
-// `params` is URL data, so it's read inside <Suspense>: the layout, header and
-// footer stay in the App Shell that all links to this route share, and
-// navigation is instant. Menu links use `prefetch`, which loads this page's
-// cached content before the click, so the fallback rarely shows. On a direct
-// visit, pages from generateStaticParams have the content in their static HTML.
+export const instant = false;
+
 export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
   return (
     <main>
-      <Suspense fallback={<HeroSkeleton />}>
-        {renderWithDraftMode(async (options) => {
-          const { slug } = await params;
-          return <Service slug={slug} {...options} />;
-        })}
-      </Suspense>
+      {renderWithDraftMode(async (options) => {
+        return <Service params={params} {...options} />;
+      })}
     </main>
   );
 }
 
-async function Service({ slug, ...options }: { slug: string } & DynamicFetchOptions) {
+async function Service({
+  params,
+  ...options
+}: { params: Promise<{ slug: string }> } & DynamicFetchOptions) {
+  const { slug } = await params;
   const { data } = await cachedSanity({ query: SERVICE_QUERY, params: { slug }, ...options });
   if (!data) notFound();
 
@@ -61,17 +58,7 @@ async function Service({ slug, ...options }: { slug: string } & DynamicFetchOpti
 
   return (
     <>
-      <Hero
-        chip={title}
-        hero={{
-          eyebrow: hero?.eyebrow ?? null,
-          heading: hero?.heading ?? title,
-          body: hero?.body ?? null,
-          align: hero?.align ?? null,
-          image: hero?.image ?? null,
-          links: hero?.links ?? null,
-        }}
-      />
+      <Hero chip={title} hero={toHeroProps(hero, title)} />
 
       <PageBuilder sections={sections} />
     </>

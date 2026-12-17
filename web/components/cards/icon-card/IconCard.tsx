@@ -36,7 +36,9 @@ export function IconCard({ title, description, iconUrl, headingLevel = 3 }: Icon
         <Heading className="text-lg font-semibold text-balance">{title}</Heading>
       </div>
       {description && (
-        <p className="text-sm leading-relaxed opacity-(--body-opacity) text-center text-balance">{description}</p>
+        <p className="text-sm leading-relaxed opacity-(--body-opacity) text-center text-balance">
+          {description}
+        </p>
       )}
     </li>
   );

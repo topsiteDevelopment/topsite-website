@@ -47,3 +47,32 @@ export function buildMetadata(seo: SeoFields | null | undefined): Metadata {
     robots: seo.noIndex ? { index: false, follow: false } : undefined,
   };
 }
+
+/**
+ * Favicon links from Site settings' favicon: PNGs cropped square by Sanity, so
+ * an editor uploads one image and every size is made from it. Undefined when
+ * none is set, so browsers fall back to public/favicon.ico.
+ *
+ * The URLs include the asset ID, so a new upload gets a new URL and browsers
+ * can't keep showing the old icon from their cache.
+ */
+export function buildIcons(
+  favicon: { asset?: unknown } | null | undefined,
+): Metadata["icons"] | undefined {
+  if (!favicon?.asset) return undefined;
+  const png = (size: number) =>
+    urlFor(favicon as SanityImageSource)
+      .width(size)
+      .height(size)
+      .fit("crop")
+      .format("png");
+
+  return {
+    icon: [
+      { url: png(32).url(), sizes: "32x32", type: "image/png" },
+      { url: png(192).url(), sizes: "192x192", type: "image/png" },
+    ],
+    // iOS shows transparent areas as black: give the home-screen icon a white background.
+    apple: [{ url: png(180).bg("ffffff").url(), sizes: "180x180", type: "image/png" }],
+  };
+}

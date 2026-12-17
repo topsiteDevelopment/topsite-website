@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/hero/Hero";
+import { toHeroProps } from "@/components/sections/hero/toHeroProps";
 import { RichText } from "@/components/sanity/rich-text/RichText";
 import { buildMetadata } from "@/sanity/metadata";
 import { renderWithDraftMode } from "@/sanity/draft";
@@ -32,27 +33,15 @@ async function HomeContent(options: DynamicFetchOptions) {
   return (
     <main>
       {/* Falls back to the document title until the hero is filled in. */}
-      <Hero
-        hero={{
-          eyebrow: hero?.eyebrow ?? null,
-          heading: hero?.heading ?? data.title,
-          body: hero?.body ?? null,
-          align: hero?.align ?? null,
-          image: hero?.image ?? null,
-          links: hero?.links ?? null,
-        }}
-      />
+      <Hero hero={toHeroProps(hero, data.title)} />
 
-      {intro?.length ? (
-        <RichText value={intro} className="mx-auto max-w-3xl p-8" />
-      ) : null}
+      {intro?.length ? <RichText value={intro} className="mx-auto max-w-3xl p-8" /> : null}
 
       {featuredServices?.length ? (
         <div className="mx-auto grid max-w-5xl gap-6 p-8 md:grid-cols-3">
           {featuredServices.map((service) => (
             <div key={service._id} className="rounded-xl border p-6">
               <h2 className="text-xl font-semibold">{service.title}</h2>
-              {service.summary && <p>{service.summary}</p>}
             </div>
           ))}
         </div>

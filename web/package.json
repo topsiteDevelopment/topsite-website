@@ -11,12 +11,14 @@
     "build-storybook": "storybook build",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
-    "typecheck": "tsc --noEmit",
+    "test:stories": "vitest run --project storybook",
+    "typecheck": "next typegen && tsc --noEmit",
     "chromatic": "npx chromatic --project-token=chpt_b3821ed06d2f006"
   },
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/image-url": "catalog:",
+    "@topsite/routes": "workspace:*",
     "@vercel/speed-insights": "^2.1.1",
     "chrome-devtools-mcp": "^1.16.0",
     "embla-carousel-autoplay": "^8.6.0",

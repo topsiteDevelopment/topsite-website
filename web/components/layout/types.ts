@@ -8,7 +8,8 @@ import type { MENUS_QUERY_RESULT, SITE_SETTINGS_QUERY_RESULT } from "@/sanity.ty
 type Menus = NonNullable<MENUS_QUERY_RESULT>;
 type HeaderQuery = NonNullable<Menus["header"]>;
 type FooterQuery = NonNullable<Menus["footer"]>;
-type SettingsQuery = NonNullable<SITE_SETTINGS_QUERY_RESULT>;
+/** Plain (no stega): what fixtures use, so stories can spread and override them. */
+export type SettingsQuery = NonNullable<SITE_SETTINGS_QUERY_RESULT>;
 
 export type HeaderMenu = HeaderQuery | StegaBranded<HeaderQuery>;
 export type FooterMenu = FooterQuery | StegaBranded<FooterQuery>;

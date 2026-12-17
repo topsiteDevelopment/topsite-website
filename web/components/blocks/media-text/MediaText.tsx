@@ -13,7 +13,6 @@ export interface MediaTextProps {
 
 type ImageSize = "large" | "medium" | "small";
 
-
 const imageSizes = {
   large: {
     cols: { left: "md:grid-cols-[3fr_2fr]", right: "md:grid-cols-[2fr_3fr]" },
@@ -38,7 +37,6 @@ const imageSizes = {
 function toImageSize(value: string | null | undefined): ImageSize {
   return value === "large" || value === "small" ? value : "medium";
 }
-
 
 export function MediaText({ block }: MediaTextProps) {
   const { image } = block;

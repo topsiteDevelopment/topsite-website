@@ -4,9 +4,10 @@ import Section from "@/components/sections/section/Section";
 import { Chip } from "@/components/ui/chip/Chip";
 import { TextContent } from "@/components/sanity/text-content/TextContent";
 import { urlFor } from "@/sanity/image";
-import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
+import type { HERO_FRAGMENT_RESULT } from "@/sanity.types";
 
-type HeroQueryResult = NonNullable<NonNullable<HOME_PAGE_QUERY_RESULT>["hero"]>;
+/** A hero as `heroFields` in sanity/queries.ts projects it, on any page. */
+export type HeroQueryResult = NonNullable<HERO_FRAGMENT_RESULT>;
 export type HeroData = HeroQueryResult | StegaBranded<HeroQueryResult>;
 
 export interface HeroProps {

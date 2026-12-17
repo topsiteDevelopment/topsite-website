@@ -1,8 +1,8 @@
 import type { StegaBranded } from "@sanity/client/stega";
-import type { SERVICE_QUERY_RESULT } from "@/sanity.types";
+import type { SECTIONS_FRAGMENT_RESULT } from "@/sanity.types";
 
 /** One item of a `sections` array, as `sectionsFields` in sanity/queries.ts returns it. */
-type QueryBlock = NonNullable<NonNullable<SERVICE_QUERY_RESULT>["sections"]>[number];
+export type QueryBlock = NonNullable<NonNullable<SECTIONS_FRAGMENT_RESULT>["sections"]>[number];
 
 /**
  * A page-builder block, plain (stories) or stega-branded (fetched in draft

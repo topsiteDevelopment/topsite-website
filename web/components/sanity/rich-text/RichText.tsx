@@ -78,7 +78,9 @@ const components: PortableTextComponents = {
           className="h-auto w-full max-w-(--image-max) rounded-2xl not-first:mt-2"
           style={{ ["--image-max" as string]: `${width}px` }}
           // 2x the drawn width, for sharp images on high-density screens.
-          src={urlFor(value).width(width * 2).url()}
+          src={urlFor(value)
+            .width(width * 2)
+            .url()}
           alt={value.alt ?? ""}
           width={width}
           height={height}

@@ -1,7 +1,7 @@
 import { defineArrayMember, defineType } from "sanity";
 import { linkTargetFields } from "./link";
 
-/** Rich text shared by service pages, blog posts and the home page. */
+/** Rich text shared by service pages and the home page. */
 export const blockContent = defineType({
   name: "blockContent",
   type: "array",

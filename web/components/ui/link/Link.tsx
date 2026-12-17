@@ -1,10 +1,7 @@
 "use client";
 
 import NextLink, { type LinkProps as NextLinkProps } from "next/link";
-import {
-  Link as AriaLink,
-  type LinkProps as AriaLinkProps,
-} from "react-aria-components/Link";
+import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components/Link";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import {
   buttonStyles,
@@ -25,15 +22,7 @@ export type LinkProps = AriaLinkProps &
     size?: ButtonSize;
   };
 
-
-export function Link({
-  prefetch,
-  replace,
-  scroll,
-  variant = "inline",
-  size,
-  ...props
-}: LinkProps) {
+export function Link({ prefetch, replace, scroll, variant = "inline", size, ...props }: LinkProps) {
   return (
     <AriaLink
       {...props}
