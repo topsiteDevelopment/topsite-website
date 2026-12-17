@@ -21,8 +21,6 @@ export default function HomeHero({ hero, services = [] }: HomeHeroProps) {
     <section className="relative -mt-20 flex min-h-[clamp(36rem,100svh,64rem)] items-center overflow-hidden bg-navy text-white">
       {image?.asset && (
         <div className="absolute inset-y-0 left-1/2 w-full max-w-625 -translate-x-1/2 min-[2500px]:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          {/* Decorative, under the overlay: no alt text and no blur. A hotspot set in Studio
-              replaces the default object-position below. */}
           <SanityImage
             image={image}
             alt=""
@@ -30,6 +28,7 @@ export default function HomeHero({ hero, services = [] }: HomeHeroProps) {
             fill
             sizes="(min-width: 2500px) 2500px, 100vw"
             preload
+            fetchPriority="high"
             className="object-cover object-[100%_60%]"
           />
         </div>
