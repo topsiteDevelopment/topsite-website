@@ -15,6 +15,10 @@ export const resolve: PresentationPluginOptions["resolve"] = {
       message: "This document is the home page",
       locations: [{ title: "Home", href: ROUTES.homePage }],
     }),
+    contactPage: defineLocations({
+      message: "This document is the contact page",
+      locations: [{ title: "Contact", href: ROUTES.contactPage }],
+    }),
     siteSettings: everyPage("Used on every page"),
     menus: everyPage("The header and footer on every page"),
     page: defineLocations({

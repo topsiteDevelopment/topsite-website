@@ -11,7 +11,10 @@ const meta = preview.meta({
   component: ContactForm,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
-  args: { action: fn(async () => ({ ok: true as const, data: undefined, message: "Thanks!" })) },
+  args: {
+    privacyPolicyHref: "/privacy-policy",
+    action: fn(async () => ({ ok: true as const, data: undefined, message: "Thanks!" })),
+  },
   decorators: [
     (Story) => (
       // Cancels the -my-32 the form uses to overlap the sections around it.

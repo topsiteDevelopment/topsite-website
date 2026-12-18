@@ -34,9 +34,14 @@ const DEFAULT_VALUES: DefaultValues<ContactFormInput> = {
 export type ContactFormProps = {
   /** The server action to submit to. Swappable for stories and tests. */
   action?: (input: ContactFormData) => Promise<FormActionResult>;
+  /** Where the privacy note links to. Without it the note shows without a link. */
+  privacyPolicyHref?: string;
 };
 
-export default function ContactForm({ action = submitContactForm }: ContactFormProps) {
+export default function ContactForm({
+  action = submitContactForm,
+  privacyPolicyHref,
+}: ContactFormProps) {
   const { form, onSubmit, result, isSubmitting } = useActionForm({
     schema: contactFormSchema,
     action,
@@ -280,8 +285,13 @@ export default function ContactForm({ action = submitContactForm }: ContactFormP
           {isSubmitting ? "Sending…" : "Submit"}
         </Button>
         <p className="text-xs">
-          We&apos;ll only use your details to respond to your request. See our{" "}
-          <Link href="/privacy-policy">Privacy Policy</Link>.
+          We&apos;ll only use your details to respond to your request.
+          {privacyPolicyHref && (
+            <>
+              {" "}
+              See our <Link href={privacyPolicyHref}>Privacy Policy</Link>.
+            </>
+          )}
         </p>
       </div>
     </form>

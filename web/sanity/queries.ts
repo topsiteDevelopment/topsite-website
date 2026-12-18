@@ -253,3 +253,16 @@ export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current =
     ${sectionsFields},
     ${seoFields}
   }`);
+
+// The contact page singleton. The phone number comes from Site settings, so
+// it's edited in one place for the footer and this page.
+export const CONTACT_PAGE_QUERY = defineQuery(`*[_type == "contactPage" && _id == "contactPage"][0]{
+    title,
+    intro { ${headingBodyFields} },
+    "privacyPolicyHref": "/" + privacyPolicy->slug.current,
+    nextSteps { ${headingBodyFields} },
+    talk { ${headingBodyFields} },
+    "phone": *[_id == "siteSettings"][0].contactInfo.phone,
+    ${seoFields}
+  }
+`);

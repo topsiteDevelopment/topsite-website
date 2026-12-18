@@ -12,6 +12,11 @@ const homePageSingleton = defineSingleton({
   schemaType: "homePage",
 });
 
+const contactPageSingleton = defineSingleton({
+  documentId: "contactPage",
+  schemaType: "contactPage",
+});
+
 const siteSettingsSingleton = defineSingleton({
   documentId: "siteSettings",
   schemaType: "siteSettings",
@@ -47,6 +52,6 @@ export default defineConfig({
   },
 
   document: {
-    singletons: [homePageSingleton, siteSettingsSingleton, menusSingleton],
+    singletons: [homePageSingleton, contactPageSingleton, siteSettingsSingleton, menusSingleton],
   },
 });

@@ -23,8 +23,14 @@ async function fillRequired() {
 const submit = () => user.click(screen.getByRole("button", { name: "Submit" }));
 
 describe("ContactForm", () => {
-  it("renders both sections and every field", () => {
+  it("shows the privacy note without a link when no policy page is set", () => {
     render(<ContactForm action={jest.fn()} />);
+    expect(screen.getByText(/only use your details/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Privacy Policy" })).not.toBeInTheDocument();
+  });
+
+  it("renders both sections and every field", () => {
+    render(<ContactForm action={jest.fn()} privacyPolicyHref="/privacy-policy" />);
 
     expect(screen.getByRole("heading", { name: "Organization Details" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Contact Info" })).toBeInTheDocument();

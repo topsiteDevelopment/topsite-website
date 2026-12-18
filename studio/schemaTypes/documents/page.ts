@@ -2,9 +2,9 @@ import { defineField, defineType } from "sanity";
 import { DocumentIcon } from "@sanity/icons/Document";
 
 // Top-level paths the site already uses, so a page slug can't shadow them.
-const RESERVED_SLUGS = ["api", "services", "studio"];
+const RESERVED_SLUGS = ["api", "contact", "services", "studio"];
 
-/** A standalone page at /[slug], e.g. About or Contact. Content fields come later. */
+/** A standalone page at /[slug], e.g. About. Content fields come later. */
 export const page = defineType({
   name: "page",
   type: "document",
