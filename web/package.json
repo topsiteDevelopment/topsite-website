@@ -16,6 +16,7 @@
     "chromatic": "npx chromatic --project-token=chpt_b3821ed06d2f006"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.21",
     "@sanity/client": "catalog:",
     "@sanity/image-url": "catalog:",
     "@topsite/routes": "workspace:*",
@@ -29,8 +30,10 @@
     "react-aria-components": "^1.23.0",
     "react-compare-slider": "^4.0.0",
     "react-dom": "catalog:",
+    "react-hook-form": "^7.93.0",
     "tailwind-merge": "^3.7.3",
-    "tailwind-variants": "^4.1.0"
+    "tailwind-variants": "^4.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
@@ -45,6 +48,7 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@topsite/tsconfig": "workspace:*",
     "@types/jest": "^30.0.0",
     "@types/node": "catalog:",

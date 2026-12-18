@@ -1,3 +1,4 @@
+import { contactPage } from "./documents/contact-page";
 import { homePage } from "./documents/home-page";
 import { menus } from "./documents/menus";
 import { page } from "./documents/page";
@@ -16,6 +17,7 @@ import { seo } from "./objects/seo";
 export const schemaTypes = [
   // Documents
   homePage,
+  contactPage,
   page,
   service,
   siteSettings,

@@ -10,6 +10,7 @@
  */
 export const ROUTES = {
   homePage: "/",
+  contactPage: "/contact",
   page: "/:slug",
   service: "/services/:slug",
 } as const;
@@ -39,6 +40,7 @@ export function pathFor(type: string, slug?: string | null): string | null {
  */
 export const INTERNAL_LINK_HREF_CASES = `
   internalLink->_type == "homePage" => "/",
+  internalLink->_type == "contactPage" => "/contact",
   internalLink->_type == "page" => "/" + internalLink->slug.current,
   internalLink->_type == "service" => "/services/" + internalLink->slug.current
 `;
